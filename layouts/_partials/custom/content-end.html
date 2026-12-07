@@ -1,0 +1,44 @@
+{{- with partial "cite-data.html" . }}
+{{- $esc := dict "&" "\\&" "%" "\\%" "#" "\\#" "_" "\\_" -}}
+{{- $bibTitle := .title }}{{ range $k, $v := $esc }}{{ $bibTitle = replace $bibTitle $k $v }}{{ end -}}
+{{- $bibPart := .part }}{{ range $k, $v := $esc }}{{ $bibPart = replace $bibPart $k $v }}{{ end -}}
+{{- $apa := printf "Shevade, A. (%s). %s. In %s (%s). %s" .year .title .book .part .url -}}
+{{- $bib := slice
+  (printf "@incollection{%s," .key)
+  "  author    = {Shevade, Aditya},"
+  (printf "  title     = {{%s}}," $bibTitle)
+  "  booktitle = {rnic.io: {RDMA} {NIC} architecture, block by block},"
+  (printf "  note      = {Part: %s}," $bibPart)
+  (printf "  year      = {%s}," .year)
+  (printf "  url       = {%s}," .url)
+-}}
+{{- with .doi }}{{ $bib = $bib | append (printf "  doi       = {%s}," .) }}{{ end -}}
+{{- $bib = $bib | append "}" -}}
+<details class="rnic-cite not-prose">
+  <summary>Cite this chapter</summary>
+  <div class="rnic-cite-body">
+    <div class="rnic-cite-head"><span>APA</span><button type="button" data-cite-copy="apa">Copy</button></div>
+    <p class="rnic-cite-text" data-cite="apa">Shevade, A. ({{ .year }}). {{ .title }}. In <i>{{ .book }}</i> ({{ .part }}). <a href="{{ .url }}">{{ .url }}</a></p>
+    <div class="rnic-cite-head"><span>BibTeX</span><button type="button" data-cite-copy="bibtex">Copy</button></div>
+    <pre class="rnic-cite-text" data-cite="bibtex">{{ delimit $bib "\n" }}</pre>
+    <p class="rnic-cite-note">Chapters are revised in place, so add the date you read it.</p>
+  </div>
+</details>
+<script>
+  (function () {
+    var plain = { apa: {{ $apa }}, bibtex: {{ delimit $bib "\n" }} };
+    document.querySelectorAll("[data-cite-copy]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var fmt = btn.getAttribute("data-cite-copy");
+        var done = function () {
+          btn.textContent = "Copied";
+          setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+        };
+        if (navigator.clipboard) navigator.clipboard.writeText(plain[fmt]).then(done, function () {});
+        // The one signal analytics can give about citing: someone took the reference.
+        if (window.gtag) window.gtag("event", "cite_copy", { cite_format: fmt });
+      });
+    });
+  })();
+</script>
+{{- end }}

@@ -1,0 +1,26 @@
+{{- /* One place that decides what a chapter's citation says, shared by the
+     visible cite box and the citation_* meta tags so the two can't drift.
+     Returns false for anything that isn't a book chapter. */ -}}
+{{- $p := . -}}
+{{- $out := false -}}
+{{- if and (eq $p.Kind "page") (ne $p.Section "") (ne $p.Section "blog") -}}
+  {{- $book := "rnic.io: RDMA NIC architecture, block by block" -}}
+  {{- $date := $p.PublishDate -}}
+  {{- if $date.IsZero }}{{ $date = $p.Date }}{{ end -}}
+  {{- $year := $date.Format "2006" -}}
+  {{- $slug := path.Base (strings.TrimSuffix "/" $p.RelPermalink) -}}
+  {{- /* Slugs repeat across Parts (two eviction-policy chapters); the
+       section keeps the key unique. */ -}}
+  {{- $key := printf "shevade%s_%s_%s" $year $p.Section (replace $slug "-" "_") | replaceRE "[^A-Za-z0-9_]" "_" -}}
+  {{- $out = dict
+    "title" $p.Title
+    "part" $p.Parent.Title
+    "book" $book
+    "year" $year
+    "date" $date
+    "url" $p.Permalink
+    "key" $key
+    "doi" (site.Params.doi | default "")
+  -}}
+{{- end -}}
+{{- return $out -}}

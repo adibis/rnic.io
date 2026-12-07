@@ -19,6 +19,10 @@ params:
   author:
     name: Aditya Shevade
 
+  # The Zenodo concept DOI (always resolves to the latest release). Once set,
+  # every chapter's cite box and citation_doi meta tag carry it.
+  doi: ""
+
   navbar:
     displayTitle: true
     displayLogo: false

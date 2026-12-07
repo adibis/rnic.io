@@ -59,3 +59,15 @@
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $items | jsonify | safeJS }}</script>
 {{- end }}
 {{- end }}
+{{- /* Highwire-style citation tags: Zotero and Mendeley build a correct
+     chapter reference from these in one click. */ -}}
+{{- with partial "cite-data.html" . }}
+<meta name="citation_title" content="{{ .title }}" />
+<meta name="citation_author" content="Shevade, Aditya" />
+<meta name="citation_publication_date" content="{{ .date.Format "2006/01/02" }}" />
+<meta name="citation_inbook_title" content="{{ .book }}" />
+<meta name="citation_public_url" content="{{ .url }}" />
+{{- with .doi }}
+<meta name="citation_doi" content="{{ . }}" />
+{{- end }}
+{{- end }}
