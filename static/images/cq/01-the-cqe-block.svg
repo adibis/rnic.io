@@ -62,7 +62,7 @@ text { font-family: 'Tecnico Fino', 'IBM Plex Mono', ui-monospace, Menlo, monosp
 <text x="700" y="308" font-size="6.5" fill="#334155" text-anchor="middle">this CQE actually carries</text>
 
 <text x="450" y="336" font-size="8" fill="#334155" text-anchor="middle">a receive-side completion's opcode has values a Work Request's opcode never does --</text>
-<text x="450" y="350" font-size="7" fill="#64748b" text-anchor="middle">there's no WQE on the receive side for it to echo, only an RQ entry that got consumed</text>
+<text x="450" y="350" font-size="7" fill="#64748b" text-anchor="middle">a receive request carries no opcode for it to echo -- the peer chose the operation</text>
 
-<text x="450" y="380" font-size="8" fill="#64748b" text-anchor="middle">only "opcode" and "byte count" differ meaningfully between a send-side and a receive-side completion</text>
+<text x="450" y="380" font-size="8" fill="#64748b" text-anchor="middle">receive opcodes start at bit 7, so one AND tells a receive completion from a send completion</text>
 </svg>
