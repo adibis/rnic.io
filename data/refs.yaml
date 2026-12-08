@@ -8,3 +8,138 @@
 # pointing at the code the chapter describes.
 #
 # kind: paper | preprint | patent | kernel | spec
+
+# ---------------------------------------------------------------- papers
+kalia-atc16:
+  kind: paper
+  authors: "A. Kalia, M. Kaminsky, and D. G. Andersen"
+  title: "Design Guidelines for High Performance RDMA Systems"
+  venue: "Proc. USENIX Annual Technical Conference (ATC)"
+  year: 2016
+  url: "https://www.usenix.org/conference/atc16/technical-sessions/presentation/kalia"
+
+fasst-osdi16:
+  kind: paper
+  authors: "A. Kalia, M. Kaminsky, and D. G. Andersen"
+  title: "FaSST: Fast, Scalable and Simple Distributed Transactions with Two-Sided (RDMA) Datagram RPCs"
+  venue: "Proc. 12th USENIX Symposium on Operating Systems Design and Implementation (OSDI)"
+  year: 2016
+  url: "https://www.usenix.org/conference/osdi16/technical-sessions/presentation/kalia"
+
+erpc-nsdi19:
+  kind: paper
+  authors: "A. Kalia, M. Kaminsky, and D. G. Andersen"
+  title: "Datacenter RPCs can be General and Fast"
+  venue: "Proc. 16th USENIX Symposium on Networked Systems Design and Implementation (NSDI)"
+  year: 2019
+  url: "https://www.usenix.org/conference/nsdi19/presentation/kalia"
+
+srnic-nsdi23:
+  kind: paper
+  authors: "Z. Wang, L. Luo, Q. Ning, et al."
+  title: "SRNIC: A Scalable Architecture for RDMA NICs"
+  venue: "Proc. 20th USENIX Symposium on Networked Systems Design and Implementation (NSDI)"
+  year: 2023
+  url: "https://www.usenix.org/conference/nsdi23/presentation/wang-zilong"
+
+husky-nsdi23:
+  kind: paper
+  authors: "X. Kong, J. Chen, W. Bai, et al."
+  title: "Understanding RDMA Microarchitecture Resources for Performance Isolation"
+  venue: "Proc. 20th USENIX Symposium on Networked Systems Design and Implementation (NSDI)"
+  year: 2023
+  url: "https://www.usenix.org/conference/nsdi23/presentation/kong"
+
+storm-systor19:
+  kind: paper
+  authors: "S. Novakovic, Y. Shan, A. Kolli, et al."
+  title: "Storm: a fast transactional dataplane for remote data structures"
+  venue: "Proc. 12th ACM International Conference on Systems and Storage (SYSTOR)"
+  year: 2019
+  doi: "10.1145/3319647.3325827"
+  url: "https://arxiv.org/abs/1902.02411"
+
+# ---------------------------------------------------------------- preprints
+csaud-arxiv26:
+  kind: preprint
+  authors: "X. Hua, T. Zhang, Z. Dong, et al."
+  title: "Communication-Semantic-Aware RDMA Loss Recovery for QP-scalable Hyperscale AI Training"
+  venue: "arXiv:2606.20582"
+  year: 2026
+  url: "https://arxiv.org/abs/2606.20582"
+
+# ---------------------------------------------------------------- patents
+us7152122:
+  kind: patent
+  authors: "M. Kagan, D. Crupnicoff, B. Koren, M. Milo, and A. Shachar"
+  title: "Queue pair context cache"
+  venue: "U.S. Patent 7,152,122, assigned to Mellanox Technologies"
+  year: 2006
+  date: "Dec. 19, 2006"
+  url: "https://patents.google.com/patent/US7152122B2/en"
+
+us8804752:
+  kind: patent
+  authors: "B. E. Manula, M. V. Sandven, and H. O. Bugge"
+  title: "Method and system for temporary data unit storage on InfiniBand host channel adaptor"
+  venue: "U.S. Patent 8,804,752, assigned to Oracle International"
+  year: 2014
+  date: "Aug. 12, 2014"
+  url: "https://patents.google.com/patent/US8804752B2/en"
+
+# ---------------------------------------------------------------- Linux kernel (v7.3)
+linux-mlx4-qp-icm:
+  kind: kernel
+  title: "__mlx4_qp_alloc_icm()"
+  path: "drivers/net/ethernet/mellanox/mlx4/qp.c"
+  tag: "v7.3"
+  lines: [313, 355]
+  driver: "mlx4 (NVIDIA/Mellanox ConnectX-3)"
+
+linux-mlx4-table-get:
+  kind: kernel
+  title: "mlx4_table_get()"
+  path: "drivers/net/ethernet/mellanox/mlx4/icm.c"
+  tag: "v7.3"
+  lines: [257, 291]
+  driver: "mlx4 (NVIDIA/Mellanox ConnectX-3)"
+
+linux-mlx5-pagealloc:
+  kind: kernel
+  title: "req_pages_handler() and the MANAGE_PAGES flow"
+  path: "drivers/net/ethernet/mellanox/mlx5/core/pagealloc.c"
+  tag: "v7.3"
+  lines: [674, 721]
+  driver: "mlx5 (NVIDIA ConnectX-4 and later)"
+
+linux-mthca-memfree:
+  kind: kernel
+  title: "mthca_map_memfree()"
+  path: "drivers/infiniband/hw/mthca/mthca_qp.c"
+  tag: "v7.3"
+  lines: [1092, 1122]
+  driver: "mthca (Mellanox InfiniHost III, mem-free mode)"
+
+linux-hns-alloc-qpc:
+  kind: kernel
+  title: "alloc_qpc()"
+  path: "drivers/infiniband/hw/hns/hns_roce_qp.c"
+  tag: "v7.3"
+  lines: [354, 411]
+  driver: "hns_roce (HiSilicon)"
+
+linux-irdma-hmc:
+  kind: kernel
+  title: "enum irdma_hmc_rsrc_type"
+  path: "drivers/infiniband/hw/irdma/hmc.h"
+  tag: "v7.3"
+  lines: [30, 46]
+  driver: "irdma (Intel E810 / X722)"
+
+linux-bnxt-qplib-ctx:
+  kind: kernel
+  title: "struct bnxt_qplib_ctx"
+  path: "drivers/infiniband/hw/bnxt_re/qplib_res.h"
+  tag: "v7.3"
+  lines: [296, 310]
+  driver: "bnxt_re (Broadcom NetXtreme-E)"
