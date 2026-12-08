@@ -560,6 +560,23 @@ linux-mlx5-dereg-order:
   must: ["Stop DMA"]
   driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
 
+linux-mlx4-hw2sw-mpt:
+  kind: kernel
+  title: "mlx4_HW2SW_MPT in mlx4_mr_free_reserved()"
+  path: "drivers/net/ethernet/mellanox/mlx4/mr.c"
+  tag: "v7.3"
+  lines: [546, 565]
+  must: ["MR has MWs bound"]
+  driver: "mlx4 driver, NVIDIA/Mellanox ConnectX-3"
+
+linux-mlx5-umr-qp:
+  kind: kernel
+  title: "MLX5_IB_QPT_REG_UMR, the driver's sync UMR QP"
+  path: "drivers/infiniband/hw/mlx5/umr.c"
+  tag: "v7.3"
+  lines: [145, 180]
+  driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
+
 linux-rxe-req-loc-prot:
   kind: kernel
   title: "IB_WC_LOC_PROT_ERR from finish_packet()"
