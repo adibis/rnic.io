@@ -1722,3 +1722,27 @@ linux-mlx5-eq-comp-int:
   lines: [106, 146]
   must: ["while ((eqe = next_eqe_sw(eq))) {", "cqn = be32_to_cpu(eqe->data.comp.cqn) & 0xffffff;", "if (++num_eqes >= MLX5_EQ_POLLING_BUDGET)"]
   driver: "mlx5 driver, NVIDIA ConnectX"
+
+rdmacore-destroy-cq:
+  kind: rdmacore
+  title: "ibv_destroy_cq(3): refused while a queue pair is associated"
+  path: "libibverbs/man/ibv_create_cq.3"
+  tag: "v66.0"
+  lines: [38, 52]
+  must: ["fails if any queue pair is still associated with this CQ."]
+
+rdmacore-mlx5-cq-clean:
+  kind: rdmacore
+  title: "__mlx5_cq_clean(): removing one QP's entries from a shared ring"
+  path: "providers/mlx5/cq.c"
+  tag: "v66.0"
+  lines: [1807, 1860]
+  must: ["removing CQ entries", "that match our QP by copying older entries on top of them.", "memcpy(dest, cqe, cq->cqe_sz);"]
+
+rdmacore-mlx5-destroy-qp:
+  kind: rdmacore
+  title: "mlx5_destroy_qp(): cleaning the QP's completion queues"
+  path: "providers/mlx5/verbs.c"
+  tag: "v66.0"
+  lines: [2998, 3028]
+  must: ["mlx5_lock_cqs(ibqp);", "__mlx5_cq_clean(to_mcq(ibqp->recv_cq), qp->rsc.rsn,"]
