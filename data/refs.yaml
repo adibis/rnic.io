@@ -1275,3 +1275,30 @@ rdmacore-srq-limit:
   tag: "v66.0"
   lines: [54, 56]
   must: ["low watermark"]
+
+linux-rxe-flush-rq:
+  kind: kernel
+  title: "flush_recv_wqe() and flush_recv_queue()"
+  path: "drivers/infiniband/sw/rxe/rxe_resp.c"
+  tag: "v7.3"
+  lines: [1514, 1569]
+  must: ["status = IB_WC_WR_FLUSH_ERR", "IB_EVENT_QP_LAST_WQE_REACHED", "qp->resp.wqe = NULL"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-receiver-flush:
+  kind: kernel
+  title: "rxe_receiver(): flushing with completions in the error state, without them in reset"
+  path: "drivers/infiniband/sw/rxe/rxe_resp.c"
+  tag: "v7.3"
+  lines: [1571, 1590]
+  must: ["bool notify = qp->valid && (qp_state(qp) == IB_QPS_ERR)", "drain_req_pkts(qp)", "flush_recv_queue(qp, notify)"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-recv-consume:
+  kind: kernel
+  title: "do_complete(): a receive WQE consumed when its message completes"
+  path: "drivers/infiniband/sw/rxe/rxe_resp.c"
+  tag: "v7.3"
+  lines: [1118, 1213]
+  must: ["queue_advance_consumer(qp->rq.queue, QUEUE_TYPE_FROM_CLIENT)"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
