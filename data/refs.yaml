@@ -1436,3 +1436,21 @@ linux-rxe-requester-retry:
   lines: [642, 701]
   must: ["if (unlikely(qp->req.need_retry && !qp->req.wait_for_rnr_timer)) {", "wqe = req_next_wqe(qp);"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-max-unacked:
+  kind: kernel
+  title: "RXE_MAX_UNACKED_PSNS"
+  path: "drivers/infiniband/sw/rxe/rxe_param.h"
+  tag: "v7.3"
+  lines: [106, 106]
+  must: ["RXE_MAX_UNACKED_PSNS\t\t= 128"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-unacked-gate:
+  kind: kernel
+  title: "rxe_requester(): holding back past the unacknowledged-PSN window"
+  path: "drivers/infiniband/sw/rxe/rxe_req.c"
+  tag: "v7.3"
+  lines: [642, 745]
+  must: ["RXE_MAX_UNACKED_PSNS)) > 0)) {", "qp->req.wait_psn = 1;", "RXE_INFLIGHT_SKBS_PER_QP_HIGH"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"

@@ -118,9 +118,10 @@ steps:
       - 'closed: no free entry'
   chapter: /reliability/replay-buffer-capacity-and-backpressure
 - predict: Could the gate free a slot by evicting entry 1 instead?
-  caption: No. Entry 1 is the only way to resend WQE 1 if it was lost. Unlike
-    a cache line, it has no backing copy to fetch again, so evicting it would
-    break the reliability contract rather than cost latency.
+  caption: Not usefully. Header state could be rebuilt from WQE 1, which stays
+    in host memory until it completes, but WQE 1 is still outstanding either way,
+    and the gate counts outstanding packets. Only an ACK makes room; dropping
+    the WQE itself would break the reliability contract.
   lit:
   - block-entry-1
   state:
