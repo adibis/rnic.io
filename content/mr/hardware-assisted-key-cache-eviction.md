@@ -21,7 +21,7 @@ seoTitle: "Hardware-Assisted Key Cache Eviction"
 
 ## Block diagram
 
-![Two panels: a smaller, desaturated copy of Queue Pair Management's fixed-function/programmable/software-driven eviction-engine spectrum on the left, captioned as identical and not re-derived; on the right, a deregistration call sending a thick global-invalidate arrow straight through the entire Key Cache bar, with several in-flight-lookup tokens along the bar connected by a dashed rail to a red question mark where the arrow crosses it, asking whether the flush waits for them or runs through them.](/images/mr/08-hardware-assisted-key-cache-eviction-block.svg)
+![Two panels: a smaller, desaturated copy of Queue Pair Management's fixed-function/programmable/software-driven eviction-engine spectrum on the left, captioned as identical and not re-derived; on the right, a deregister(key N) call reaching the Key Cache by one of two paths the drivers show -- mlx4's firmware command handing the MPT entry back to software, or mlx5's work request on the driver's key-update QP -- retiring only key N's slot, with an in-flight lookup token on that slot and a red question mark asking whether retirement waits for it; Soft-RoCE waits for every holder, and no hardware vendor documents its answer.](/images/mr/08-hardware-assisted-key-cache-eviction-block.svg)
 
 ## Deep walkthrough
 
