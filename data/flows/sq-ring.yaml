@@ -310,7 +310,8 @@ steps:
     it?
   caption: No. The producer index would become 3, equal to the consumer index,
     and the ring would read as empty with eight WQEs in it. The full test is (PI
-    + 1 - CI) & 7 = 0, so one slot always stays unused.
+    + 1 - CI) & 7 = 0, so one slot always stays unused. Counters that run free
+    and are masked only to address a slot avoid that, and use all eight.
   lit:
   - block-slot-3
   - block-slot-4

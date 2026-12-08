@@ -736,3 +736,113 @@ linux-rxe-post-send-state:
   lines: [930, 943]
   must: ["qp not ready to send", "IB_QPS_RTS"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-queue-design:
+  kind: kernel
+  title: "The Soft-RoCE queue: capacity, trust and index ownership"
+  path: "drivers/infiniband/sw/rxe/rxe_queue.h"
+  tag: "v7.3"
+  lines: [10, 32]
+  must: ["one less than the number of element slots", "not trusted", "local copy is used", "lock free"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-queue-producer:
+  kind: kernel
+  title: "queue_get_producer()"
+  path: "drivers/infiniband/sw/rxe/rxe_queue.h"
+  tag: "v7.3"
+  lines: [100, 125]
+  must: ["smp_load_acquire", "client owns the index"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-queue-full:
+  kind: kernel
+  title: "queue_next_index() and queue_full()"
+  path: "drivers/infiniband/sw/rxe/rxe_queue.h"
+  tag: "v7.3"
+  lines: [95, 168]
+  must: ["(index + 1) & q->index_mask", "((prod + 1 - cons) & q->index_mask) == 0"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-queue-init:
+  kind: kernel
+  title: "rxe_queue_init()"
+  path: "drivers/infiniband/sw/rxe/rxe_queue.c"
+  tag: "v7.3"
+  lines: [55, 98]
+  must: ["num_slots = *num_elem + 1", "roundup_pow_of_two(num_slots)", "*num_elem = num_slots - 1"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-req-retry:
+  kind: kernel
+  title: "req_retry()"
+  path: "drivers/infiniband/sw/rxe/rxe_req.c"
+  tag: "v7.3"
+  lines: [36, 60]
+  must: ["qp->req.wqe_index\t= cons", "qp->req.psn\t\t= qp->comp.psn"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+rdmacore-mlx5-wq-overflow:
+  kind: rdmacore
+  title: "mlx5_wq_overflow(): free-running head and tail"
+  path: "providers/mlx5/qp.c"
+  tag: "v66.0"
+  lines: [187, 200]
+  must: ["cur = wq->head - wq->tail", "cur + nreq >= wq->max_post"]
+
+rdmacore-mlx5-sq-ring:
+  kind: rdmacore
+  title: "Send-queue size: a power of two, every slot usable (max_post)"
+  path: "providers/mlx5/verbs.c"
+  tag: "v66.0"
+  lines: [1819, 1830]
+  must: ["roundup_pow_of_two", "qp->sq.max_post = wq_size / wqe_size"]
+
+rdmacore-mlx5-wqe-index:
+  kind: rdmacore
+  title: "Masking the producer counter into a slot (wqe_cnt)"
+  path: "providers/mlx5/qp.c"
+  tag: "v66.0"
+  lines: [858, 864]
+  must: ["idx = qp->sq.cur_post & (qp->sq.wqe_cnt - 1)"]
+
+rdmacore-mlx5-sq-tail:
+  kind: rdmacore
+  title: "Advancing the send queue's tail on a completion"
+  path: "providers/mlx5/cq.c"
+  tag: "v66.0"
+  lines: [795, 803]
+  must: ["wq->tail = wq->wqe_head[idx] + 1"]
+
+rdmacore-mlx5-bf-copy:
+  kind: rdmacore
+  title: "mlx5_bf_copy()"
+  path: "providers/mlx5/qp.c"
+  tag: "v66.0"
+  lines: [296, 312]
+  must: ["do not guarantee order of copying", "mmio_memcpy_x64(dst, src, 64)", "src = qp->sq_start"]
+
+rdmacore-mlx5-bf-regs:
+  kind: rdmacore
+  title: "BlueFlame registers: two halves of bf_reg_size each"
+  path: "providers/mlx5/mlx5.c"
+  tag: "v66.0"
+  lines: [2543, 2556]
+  must: ["context->bfs[bfi].buf_size = context->bf_reg_size / 2"]
+
+rdmacore-mlx5-bf-env:
+  kind: rdmacore
+  title: "get_always_bf() and get_shut_up_bf()"
+  path: "providers/mlx5/mlx5.c"
+  tag: "v66.0"
+  lines: [679, 699]
+  must: ["MLX5_POST_SEND_PREFER_BF", "MLX5_SHUT_UP_BF"]
+
+linux-mlx5-bf-reg-size:
+  kind: kernel
+  title: "bf_reg_size, reported only where write-combining works"
+  path: "drivers/infiniband/hw/mlx5/main.c"
+  tag: "v7.3"
+  lines: [2129, 2132]
+  must: ["mlx5_wc_support_get", "log_bf_reg_size"]
+  driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
