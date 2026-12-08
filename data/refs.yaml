@@ -2007,3 +2007,30 @@ linux-rxe-read-response-opcodes:
   lines: [118, 320]
   must: ["[IB_OPCODE_RC_RDMA_READ_RESPONSE_MIDDLE]", ".mask\t= RXE_PAYLOAD_MASK | RXE_ACK_MASK | RXE_MIDDLE_MASK,", ".mask\t= RXE_AETH_MASK | RXE_PAYLOAD_MASK | RXE_ACK_MASK |"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-do-atomic:
+  kind: kernel
+  title: "rxe_mr_do_atomic_op(): an aligned read, compare or add, and write under one lock"
+  path: "drivers/infiniband/sw/rxe/rxe_mr.c"
+  tag: "v7.3"
+  lines: [565, 620]
+  must: ["return RESPST_ERR_MISALIGNED_ATOMIC;", "spin_lock_bh(&atomic_ops_lock);", "value = *orig_val = va[page_offset >> 3];", "spin_unlock_bh(&atomic_ops_lock);"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-atomic-replay:
+  kind: kernel
+  title: "duplicate_request(): a repeated atomic is answered from the saved result"
+  path: "drivers/infiniband/sw/rxe/rxe_resp.c"
+  tag: "v7.3"
+  lines: [1346, 1440]
+  must: ["res = find_resource(qp, pkt->psn);", "RESPST_ATOMIC_REPLY :", "/* SEND. Ack again and cleanup. C9-105. */"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-mlx5-atomic-cap:
+  kind: kernel
+  title: "get_atomic_caps(): ConnectX reports atomicity within the device"
+  path: "drivers/infiniband/hw/mlx5/main.c"
+  tag: "v7.3"
+  lines: [742, 761]
+  must: ["props->atomic_cap = IB_ATOMIC_HCA;"]
+  driver: "mlx5 driver, NVIDIA ConnectX"
