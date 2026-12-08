@@ -11,7 +11,7 @@ text { font-family: 'Tecnico Fino', 'IBM Plex Mono', ui-monospace, Menlo, monosp
   <marker id="arrKE2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ce8d8d"/></marker>
 </defs>
 
-<text x="525" y="20" font-size="14" font-weight="500" fill="#ccd0d7" text-anchor="middle">Key Cache Eviction: two independent mechanisms, two different blast radii</text>
+<text x="525" y="20" font-size="14" font-weight="500" fill="#ccd0d7" text-anchor="middle">Key Cache Eviction: capacity pressure, and what deregistration actually costs</text>
 
 <line x1="530" y1="36" x2="530" y2="235" stroke="#606976" stroke-width="1"/>
 
@@ -53,21 +53,30 @@ text { font-family: 'Tecnico Fino', 'IBM Plex Mono', ui-monospace, Menlo, monosp
 <text x="320" y="205" font-size="9" fill="#cea98d" text-anchor="middle">DRAM/HBM</text>
 
 <!-- RIGHT: deregistration -->
-<rect x="580" y="60" width="200" height="55" rx="6" fill="#273b49" stroke="#8db7ce" stroke-width="1.5"/>
-<text x="680" y="92" font-size="11" font-weight="500" fill="#8db7ce" text-anchor="middle">deregister()</text>
+<rect x="560" y="55" width="160" height="50" rx="6" fill="#273b49" stroke="#8db7ce" stroke-width="1.5"/>
+<text x="640" y="78" font-size="11" font-weight="500" fill="#8db7ce" text-anchor="middle">deregister()</text>
+<text x="640" y="93" font-size="8" fill="#8db7ce" text-anchor="middle">a neighbour, in a loop</text>
 
-<line x1="780" y1="88" x2="806" y2="90" stroke="#949ca8" stroke-width="1.5" marker-end="url(#arrKE1)"/>
-<text x="810" y="76" font-size="7" fill="#949ca8" text-anchor="middle">deregister lkey/rkey N</text>
+<line x1="720" y1="80" x2="816" y2="85" stroke="#949ca8" stroke-width="1.5" marker-end="url(#arrKE1)"/>
+<text x="768" y="73" font-size="7" fill="#949ca8" text-anchor="middle">retire key N</text>
 
 <rect x="820" y="55" width="200" height="60" rx="6" fill="#494227" stroke="#ceb38d" stroke-width="1.5"/>
 <rect x="830" y="65" width="40" height="34" fill="#2b2d31" stroke="#ceb38d"/>
 <rect x="874" y="65" width="40" height="34" fill="#2b2d31" stroke="#ceb38d"/>
-<rect x="918" y="65" width="40" height="34" fill="#2b2d31" stroke="#ceb38d"/>
+<rect x="918" y="65" width="40" height="34" fill="#492727" stroke="#ce8d8d" stroke-width="2.5"/>
+<text x="938" y="86" font-size="10" font-weight="500" fill="#ce8d8d" text-anchor="middle">N</text>
 <rect x="962" y="65" width="40" height="34" fill="#2b2d31" stroke="#ceb38d"/>
+<text x="920" y="130" font-size="8" fill="#949ca8" text-anchor="middle">one key retired; the other entries stay</text>
 
-<rect x="810" y="45" width="220" height="80" rx="8" fill="none" stroke="#ce8d8d" stroke-width="3"/>
+<line x1="640" y1="105" x2="640" y2="156" stroke="#949ca8" stroke-width="1.5" marker-end="url(#arrKE1)"/>
+<rect x="560" y="160" width="160" height="50" rx="6" fill="#272f49" stroke="#928dce" stroke-width="1.5"/>
+<text x="640" y="182" font-size="11" font-weight="500" fill="#8f8dce" text-anchor="middle">Adapter scheduler</text>
+<text x="640" y="197" font-size="8" fill="#928dce" text-anchor="middle">deregistrations served first</text>
 
-<text x="920" y="142" font-size="9" font-weight="500" fill="#ce8d8d" text-anchor="middle">entire cache invalidated, not just entry N</text>
-<text x="920" y="160" font-size="7" fill="#949ca8" text-anchor="middle">Kong et al.: confirmed victim-throughput collapse</text>
-<text x="920" y="171" font-size="7" fill="#949ca8" text-anchor="middle">once deregistration starts (ConnectX-5, tested config)</text>
+<line x1="720" y1="185" x2="796" y2="185" stroke="#ce8d8d" stroke-width="1.5" marker-end="url(#arrKE2)"/>
+<rect x="800" y="160" width="230" height="50" rx="6" fill="#492727" stroke="#ce8d8d" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="915" y="181" font-size="10" font-weight="500" fill="#ce8d8d" text-anchor="middle">a victim's work waits behind it</text>
+<text x="915" y="197" font-size="8" fill="#ce8d8d" text-anchor="middle">96.6 to 48.0 Gbps; MTT misses 17.2% to 49.1%</text>
+
+<text x="795" y="232" font-size="7" fill="#949ca8" text-anchor="middle">Kong et al. (NSDI 2023), ConnectX-5; cause per NVIDIA's analysis reported in the same paper</text>
 </svg>

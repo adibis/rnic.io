@@ -21,7 +21,7 @@ seoTitle: "RDMA Key Cache Eviction Policy"
 
 ## Block diagram
 
-![Two side-by-side panels: capacity pressure, where an Eviction Policy weighs recency, priority, and dashed error-state input to pick one victim slot in a full Key Cache and write it back to the MR/Key Table, versus deregistration, where a software deregistration call triggers a thick red outline enclosing every slot in the cache at once -- the whole working set invalidated, not just the one entry being retired, with Kong et al.'s confirmed victim-throughput collapse once deregistration starts.](/images/mr/07-key-cache-eviction-policy-block.svg)
+![Two side-by-side panels: capacity pressure, where an Eviction Policy weighs recency, priority, and dashed error-state input to pick one victim slot in a full Key Cache and write it back to the MR/Key Table if dirty; and deregistration, where a neighbour's deregister() call retires one key's entry while the others stay, and the same calls pass through the adapter's scheduler, which serves them first, so a victim's work waits behind them -- 96.6 to 48.0 Gbps and an MTT miss rate of 17.2% to 49.1% in Kong et al.'s ConnectX-5 measurement, with the cause as NVIDIA's analysis gives it.](/images/mr/07-key-cache-eviction-policy-block.svg)
 
 {{< flow "shared-cache" >}}
 
