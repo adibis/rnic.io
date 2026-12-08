@@ -16,12 +16,12 @@ text { font-family: 'Tecnico Fino', 'IBM Plex Mono', ui-monospace, Menlo, monosp
 
 <rect x="30" y="55" width="170" height="46" rx="6" fill="#273b49" stroke="#8db7ce" stroke-width="1.5"/>
 <text x="115" y="75" font-size="10" font-weight="500" fill="#8db7ce" text-anchor="middle">Send Queue about</text>
-<text x="115" y="89" font-size="10" font-weight="500" fill="#8db7ce" text-anchor="middle">to post a request</text>
+<text x="115" y="89" font-size="10" font-weight="500" fill="#8db7ce" text-anchor="middle">to transmit a request</text>
 
 <line x1="200" y1="78" x2="248" y2="78" stroke="#8db7ce" stroke-width="1.5" marker-end="url(#arrBP1)"/>
 <rect x="250" y="53" width="220" height="50" rx="6" fill="#272f49" stroke="#928dce" stroke-width="1.5"/>
 <text x="360" y="73" font-size="10" font-weight="500" fill="#8f8dce" text-anchor="middle">capacity check</text>
-<text x="360" y="88" font-size="8" fill="#928dce" text-anchor="middle">this QP's Replay Buffer allocation</text>
+<text x="360" y="88" font-size="8" fill="#928dce" text-anchor="middle">outstanding packets against a window</text>
 
 <line x1="360" y1="103" x2="360" y2="141" stroke="#928dce" stroke-width="1.5" marker-end="url(#arrBP2)"/>
 <text x="280" y="125" font-size="8" font-weight="500" fill="#928dce" text-anchor="middle">room available</text>
@@ -40,6 +40,6 @@ text { font-family: 'Tecnico Fino', 'IBM Plex Mono', ui-monospace, Menlo, monosp
 <rect x="620" y="162" width="200" height="34" rx="5" fill="#492727" stroke="#ce8d8d" stroke-width="1.3"/>
 <text x="720" y="183" font-size="8.5" fill="#ce8d8d" text-anchor="middle">released once an ACK retires an entry</text>
 
-<text x="440" y="245" font-size="9" fill="#949ca8" text-anchor="middle">No eviction path exists anywhere in this diagram, deliberately -- the gate sits before transmission,</text>
-<text x="440" y="258" font-size="9" fill="#949ca8" text-anchor="middle">not after allocation, so there is never a resident entry left needing a victim-selection decision.</text>
+<text x="440" y="245" font-size="9" fill="#949ca8" text-anchor="middle">No eviction path exists here, deliberately -- the gate sits before transmission. Soft-RoCE's version:</text>
+<text x="440" y="258" font-size="9" fill="#949ca8" text-anchor="middle">nothing goes out more than 128 PSNs past the oldest unacknowledged packet until an ACK arrives.</text>
 </svg>
