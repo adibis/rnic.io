@@ -1810,3 +1810,21 @@ linux-rxe-resp-invalidate:
   lines: [1035, 1097]
   must: ["if (pkt->mask & RXE_IETH_MASK) {", "err = invalidate_rkey(qp, rkey);"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-req-payload:
+  kind: kernel
+  title: "rxe_requester(): a packet's payload is the smaller of the MTU and what remains"
+  path: "drivers/infiniband/sw/rxe/rxe_req.c"
+  tag: "v7.3"
+  lines: [642, 782]
+  must: ["mtu = get_mtu(qp);", "if (payload > mtu) {", "payload = mtu;"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-finish-packet:
+  kind: kernel
+  title: "finish_packet(): inline bytes copied from the WQE, others gathered"
+  path: "drivers/infiniband/sw/rxe/rxe_req.c"
+  tag: "v7.3"
+  lines: [501, 525]
+  must: ["if (wqe->wr.send_flags & IB_SEND_INLINE) {", "err = copy_data(qp->pd, 0, &wqe->dma,"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"

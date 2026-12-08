@@ -28,9 +28,9 @@ Gather is this engine's TX-side job: reading local memory, one already-translate
 
 ## Deep walkthrough
 
-**The inline fork happens before this chapter ever starts.** [The WQE and the Send Queue Descriptor](/tx/the-wqe-and-the-send-queue-descriptor) already covers this precisely: a payload within the inline threshold is copied directly into the WQE by software at post time, and never touches a scatter-gather entry or an `lkey` at all. This path exists only for what's left -- a payload that couldn't or wasn't requested to be inlined, and that this engine has to go fetch itself, "a mechanism [The Send Queue Ring](/tx/the-send-queue-ring) picks up from the fetch side and DMA Engine owns in full," in that chapter's own words.
+**The inline fork happens before this chapter ever starts.** [The WQE and the Send Queue Descriptor](/tx/the-wqe-and-the-send-queue-descriptor) already covers this precisely: a payload within the inline threshold is copied directly into the WQE by software at post time, and never touches a scatter-gather entry or an `lkey` at all. This path exists only for what's left -- a payload that couldn't or wasn't requested to be inlined, and that this engine has to go fetch itself, "a mechanism [The Send Queue Ring](/tx/the-send-queue-ring) picks up from the fetch side and DMA Engine owns in full," in that chapter's own words. Soft-RoCE's packet builder makes the same fork: inline bytes are copied out of the WQE itself, everything else is gathered through the scatter-gather list {{< cite "linux-rxe-finish-packet" >}}.
 
-**Each segment is its own lookup.** A scatter-gather entry carries its own address, length, and `lkey` independently -- [The WQE and the Send Queue Descriptor](/tx/the-wqe-and-the-send-queue-descriptor) already established that a single operation can span up to 63 data segments, each potentially naming a different Memory Region entirely. [In-Flight Transfer State](/dma/in-flight-transfer-state)'s scatter-gather cursor is what tracks which segment is active; [Address Translation Handoff](/dma/address-translation-handoff) gets called once per segment, not once per operation, since nothing guarantees consecutive segments even resolve through the same Key Cache entry.
+**Each segment is its own lookup.** A scatter-gather entry carries its own address, length, and `lkey` independently -- A single operation can name many of them, each potentially in a different Memory Region -- on mlx5 the WQE's size field counts 16-byte units and caps a WQE at 63 of them, control segment included {{< cite "linux-mlx5-ctrl-seg" >}}, as [The WQE and the Send Queue Descriptor](/tx/the-wqe-and-the-send-queue-descriptor) covers. [In-Flight Transfer State](/dma/in-flight-transfer-state)'s scatter-gather cursor is what tracks which segment is active; [Address Translation Handoff](/dma/address-translation-handoff) gets called once per segment, not once per operation, since nothing guarantees consecutive segments even resolve through the same Key Cache entry. Soft-RoCE's copy routine looks up each entry's `lkey` as its cursor reaches that entry {{< cite "linux-rxe-copy-data" >}}.
 
 **SEND and RDMA WRITE -- reading this side's own memory to build a message.** Both gather from a source their own software named at post time. The bytes this path reads become the message body a SEND carries, or the payload a WRITE's own RETH will tell the far end where to place -- this engine doesn't know or care which opcode it's serving at the byte-movement level; the opcode only decided which SGE list to walk.
 
@@ -44,7 +44,7 @@ Gather is this engine's TX-side job: reading local memory, one already-translate
 > [!CAUTION] Gotcha
 > Don't assume every gather this engine ever runs is TX-only in the sense of "outgoing traffic this local software originated." An RDMA READ response is outgoing, from this side's port, and it's still a gather this side's own software never asked for -- it exists because a remote peer's request demanded it. "Gather" describes a direction of data movement, not a claim about who initiated the operation.
 
-The walk below gathers one 7,680-byte SEND from three buffers at a 4,096-byte path MTU. The first packet ends partway through the second buffer, and the cursor picks up from there for the next one.
+The walk below gathers one 7,680-byte SEND from three buffers at a 4,096-byte path MTU, sizing each packet as Soft-RoCE does, the smaller of the MTU and the bytes left {{< cite "linux-rxe-req-payload" >}}. The first packet ends partway through the second buffer, and the cursor picks up from there for the next one.
 
 {{< flow "sge-gather" >}}
 
@@ -61,5 +61,6 @@ The walk below gathers one 7,680-byte SEND from three buffers at a 4,096-byte pa
 
 ## References
 
-- No IBTA or IETF standard names a "gather path" as its own mechanism -- the opcode behavior above is derived from RETH and SGE-list semantics already covered field by field in [The Operation Catalog](/overview/operation-catalog) and [The WQE and the Send Queue Descriptor](/tx/the-wqe-and-the-send-queue-descriptor).
-- Linux kernel soft-RoCE driver, `drivers/infiniband/sw/rxe/` -- `rxe_req.c` sizes each packet as the smaller of the path MTU and the bytes left in the message, and `copy_data()` in `rxe_mr.c` fills it by walking the WQE's SGE list from a saved cursor (`cur_sge`, `sge_offset`, `resid`), looking up each SGE's `lkey` as the cursor reaches it. The walk's per-packet model follows this driver.
+No standard names a "gather path" as its own mechanism; the opcode behaviour follows from RETH and SGE-list semantics covered in [The Operation Catalog](/overview/operation-catalog) and [The WQE and the Send Queue Descriptor](/tx/the-wqe-and-the-send-queue-descriptor). The per-packet walk -- packet sizing, the inline fork, and the cursor that looks up each entry's key as it reaches it -- follows Soft-RoCE; the WQE size limit is mlx5's.
+
+{{< references >}}
