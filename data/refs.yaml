@@ -412,6 +412,14 @@ rfc768:
   year: 1980
   url: "https://www.rfc-editor.org/rfc/rfc768"
 
+nvidia-rdma-guide:
+  kind: doc
+  authors: "NVIDIA"
+  title: "RDMA-aware Networks Programming Guide"
+  venue: "NVIDIA DOCA documentation, release 3.5.0"
+  year: 2026
+  url: "https://networking-docs.nvidia.com/doca/archive/3-5-0/rdma-aware-networks-programming-guide"
+
 dcqcn-sigcomm15:
   kind: paper
   authors: "Y. Zhu, H. Eran, D. Firestone, C. Guo, M. Lipshteyn, Y. Liron, J. Padhye, S. Raindel, M. Haj Yahia, and M. Zhang"
@@ -1571,3 +1579,20 @@ linux-rxe-unknown-opcode:
   lines: [316, 343]
   must: ["Unknown opcodes have a zero-initialized rxe_opcode[] entry", "goto drop;"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+# ---------------------------------------------------------------- Completion queues
+rdmacore-create-cq:
+  kind: rdmacore
+  title: "ibv_create_cq(3): at least the requested number of entries"
+  path: "libibverbs/man/ibv_create_cq.3"
+  tag: "v66.0"
+  lines: [19, 49]
+  must: ["creates a completion queue (CQ) with at least", "may create a CQ with size greater than or equal to the requested"]
+
+rdmacore-ibv-wc:
+  kind: rdmacore
+  title: "struct ibv_wc"
+  path: "libibverbs/man/ibv_poll_cq.3"
+  tag: "v66.0"
+  lines: [27, 48]
+  must: ["qp_num;         /* Local QP number of completed WR */", "wr_id;          /* ID of the completed Work Request (WR) */"]
