@@ -412,6 +412,14 @@ rfc768:
   year: 1980
   url: "https://www.rfc-editor.org/rfc/rfc768"
 
+rddp-verbs:
+  kind: doc
+  authors: "J. Hilland, P. Culley, J. Pinkerton, and R. Recio"
+  title: "RDMA Protocol Verbs Specification"
+  venue: "IETF Internet-Draft draft-hilland-rddp-verbs-00 (expired)"
+  year: 2003
+  url: "https://www.ietf.org/archive/id/draft-hilland-rddp-verbs-00.txt"
+
 nvidia-rdma-guide:
   kind: doc
   authors: "NVIDIA"
@@ -1658,8 +1666,8 @@ linux-rxe-do-complete:
   title: "do_complete(): whether a send completion is posted"
   path: "drivers/infiniband/sw/rxe/rxe_comp.c"
   tag: "v7.3"
-  lines: [443, 458]
-  must: ["(wqe->wr.send_flags & IB_SEND_SIGNALED) ||", "wqe->status != IB_WC_SUCCESS);"]
+  lines: [443, 461]
+  must: ["(wqe->wr.send_flags & IB_SEND_SIGNALED) ||", "wqe->status != IB_WC_SUCCESS);", "rxe_cq_post(qp->scq, &cqe, 0);"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
 
 linux-rxe-flush-send-wqe:
@@ -1669,4 +1677,30 @@ linux-rxe-flush-send-wqe:
   tag: "v7.3"
   lines: [560, 580]
   must: ["uwc->status = IB_WC_WR_FLUSH_ERR;", "err = rxe_cq_post(qp->scq, &cqe, 0);"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+rdmacore-cq-ignore-overrun:
+  kind: rdmacore
+  title: "ibv_create_cq_attr_flags: ignoring overrun"
+  path: "libibverbs/man/ibv_create_cq_ex.3"
+  tag: "v66.0"
+  lines: [55, 59]
+  must: ["This CQ will not pass to error state if overrun, CQE always will be written to next entry.", "otherwise CQEs might be lost."]
+
+linux-rxe-cq-post:
+  kind: kernel
+  title: "rxe_cq_post(): a full queue raises an asynchronous error"
+  path: "drivers/infiniband/sw/rxe/rxe_cq.c"
+  tag: "v7.3"
+  lines: [54, 75]
+  must: ["full = queue_full(cq->queue, QUEUE_TYPE_TO_CLIENT);", "ev.event = IB_EVENT_CQ_ERR;", "return -EBUSY;"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-resp-cq-overflow:
+  kind: kernel
+  title: "rxe_receiver(): overflow handled as a Class G error"
+  path: "drivers/infiniband/sw/rxe/rxe_resp.c"
+  tag: "v7.3"
+  lines: [1571, 1763]
+  must: ["/* All - Class G */", "rxe_qp_error(qp);"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"

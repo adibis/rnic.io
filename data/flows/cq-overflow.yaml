@@ -2,7 +2,7 @@ title: A flush burst overflows a shared Completion Queue
 diagram: flows/cq-overflow
 description: Three QPs share a Completion Queue sized below the sum of their outstanding
   ceilings. One QP's error flush and another's completions fill it, a third QP's ordinary
-  completion then finds it full and is forced to ERROR under C9-218, and a fourth
+  completion then finds it full and is forced to ERROR, and a fourth
   QP on another CQ is untouched.
 play: Play the overflow
 steps:
@@ -105,9 +105,10 @@ steps:
     - - QP D
       - RTS, CQ 2
   chapter: /cq/cq-overflow
-- caption: 'IBTA C9-218 (C9-225 on the responder side) is mandatory here: the affected
-    QP, QP C, moves to ERROR and an asynchronous error is raised. The WQE that tried
-    to complete, and every one after it, is left in an unknown state.'
+- caption: 'On an InfiniBand or RoCE adapter, the default here is an error: the
+    affected QP, QP C, moves to ERROR and an asynchronous error is raised. Nothing
+    promises what becomes of the completion that found the ring full, or of the
+    work queued behind it.'
   lit:
   - block-qp-c
   - block-async
