@@ -40,11 +40,11 @@ text { font-family: 'Tecnico Fino', 'IBM Plex Mono', ui-monospace, Menlo, monosp
 <rect x="600" y="80" width="260" height="150" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/>
 <text x="730" y="115" font-size="13" font-weight="500" fill="#312e81" text-anchor="middle">Physical address +</text>
 <text x="730" y="133" font-size="13" font-weight="500" fill="#312e81" text-anchor="middle">pass/fail verdict</text>
-<text x="730" y="158" font-size="9.5" fill="#4338ca" text-anchor="middle">one combined lookup --</text>
-<text x="730" y="172" font-size="9.5" fill="#4338ca" text-anchor="middle">no documented separate</text>
-<text x="730" y="186" font-size="9.5" fill="#4338ca" text-anchor="middle">bounds/permission stage</text>
+<text x="730" y="158" font-size="9.5" fill="#4338ca" text-anchor="middle">one call from here --</text>
+<text x="730" y="172" font-size="9.5" fill="#4338ca" text-anchor="middle">hardware's internal</text>
+<text x="730" y="186" font-size="9.5" fill="#4338ca" text-anchor="middle">check order undocumented</text>
 <text x="730" y="205" font-size="9" fill="#4338ca" text-anchor="middle">(Permission and Bounds</text>
 <text x="730" y="218" font-size="9" fill="#4338ca" text-anchor="middle">Violations)</text>
 
-<text x="450" y="290" font-size="9" fill="#64748b" text-anchor="middle">This engine only ever reads this structure -- registration and deregistration are the only two events that ever write it.</text>
+<text x="450" y="290" font-size="9" fill="#64748b" text-anchor="middle">This engine only reads it; registration, deregistration, fast-register, invalidate and window binds write it.</text>
 </svg>
