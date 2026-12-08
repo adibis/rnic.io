@@ -330,3 +330,10 @@ pre.rnic-cite-text {
   text-transform: uppercase;
   opacity: 0.6;
 }
+.rnic-refs-box summary {
+  cursor: pointer;
+  font-size: 0.92rem;
+  opacity: 0.8;
+  padding: 0.3rem 0;
+}
+.rnic-refs-box[open] summary { margin-bottom: 0.4rem; }

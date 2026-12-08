@@ -2,6 +2,14 @@
      them. Only cited entries appear: nothing here goes unsupported. */ -}}
 {{- $keys := partial "cite-keys.html" .Page -}}
 {{- if not $keys }}{{ errorf "%s: references shortcode on a page with no citations" .Position }}{{ end -}}
+{{- $counts := dict -}}
+{{- range $keys }}{{ $k := (index site.Data.refs .).kind }}{{ $counts = merge $counts (dict $k (add 1 (index $counts $k | default 0))) }}{{ end -}}
+{{- $parts := slice -}}
+{{- range $pair := slice (slice "paper" "paper") (slice "preprint" "preprint") (slice "patent" "patent") (slice "spec" "standard") (slice "kernel" "Linux driver reference") -}}
+  {{- with index $counts (index $pair 0) }}{{ $parts = $parts | append (printf "%d %s%s" . (index $pair 1) (cond (gt . 1) "s" "")) }}{{ end -}}
+{{- end -}}
+<details class="rnic-refs-box">
+<summary>{{ len $keys }} sources: {{ delimit $parts ", " }}</summary>
 <ol class="rnic-refs">
 {{- range $keys }}
   {{- $r := index site.Data.refs . }}
@@ -21,3 +29,24 @@
   </li>
 {{- end }}
 </ol>
+</details>
+<script>
+  (function () {
+    // References start collapsed; following an inline [n] must still land
+    // on the entry, so open the list before the browser scrolls to it.
+    function reveal(hash) {
+      if (!/^#ref-/.test(hash)) return;
+      var li = document.getElementById(decodeURIComponent(hash.slice(1)));
+      var box = li && li.closest("details");
+      if (!box) return;
+      box.open = true;
+      li.scrollIntoView({ block: "center" });
+    }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a.rnic-ref");
+      if (a) setTimeout(function () { reveal(a.getAttribute("href")); }, 0);
+    });
+    window.addEventListener("hashchange", function () { reveal(location.hash); });
+    reveal(location.hash);
+  })();
+</script>
