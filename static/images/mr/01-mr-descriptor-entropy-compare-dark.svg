@@ -28,17 +28,17 @@ text { font-family: 'Tecnico Fino', 'IBM Plex Mono', ui-monospace, Menlo, monosp
 
 <rect x="340" y="207" width="90" height="13" fill="#ceb38d"/>
 <text x="385" y="240" font-size="9" font-weight="500" fill="#cea98d" text-anchor="middle">mlx4</text>
-<text x="385" y="252" font-size="8" fill="#cea98d" text-anchor="middle">~1 bit</text>
+<text x="385" y="252" font-size="8" fill="#cea98d" text-anchor="middle">0.14-1 bit</text>
 
 <rect x="480" y="158" width="90" height="62" fill="#ceb38d"/>
 <text x="525" y="240" font-size="9" font-weight="500" fill="#cea98d" text-anchor="middle">rxe (softRoCE)</text>
-<text x="525" y="252" font-size="8" fill="#cea98d" text-anchor="middle">~2.04 bits</text>
+<text x="525" y="252" font-size="8" fill="#cea98d" text-anchor="middle">2.04 bits*</text>
 
 <rect x="620" y="147" width="90" height="73" fill="#928dce"/>
 <text x="665" y="240" font-size="9" font-weight="500" fill="#8f8dce" text-anchor="middle">mlx5</text>
 <text x="665" y="252" font-size="8" fill="#8f8dce" text-anchor="middle">2.16-2.85 bits (strongest tested)</text>
 
 <rect x="60" y="270" width="780" height="42" rx="6" fill="#34383d" stroke="#94a3b8" stroke-width="1.3"/>
-<text x="450" y="288" font-size="8.5" fill="#949ca8" text-anchor="middle">bits of entropy on the key *difference* between successive registrations, not the 32-bit key itself --</text>
-<text x="450" y="301" font-size="8.5" fill="#949ca8" text-anchor="middle">every tested driver's rkey sequence is also strictly increasing, narrowing a neighbor's guess further still</text>
+<text x="450" y="288" font-size="8.5" fill="#949ca8" text-anchor="middle">entropy of the key *difference* between successive registrations (min-entropy to conditional entropy, ReDMArk Table 2) --</text>
+<text x="450" y="301" font-size="8.5" fill="#949ca8" text-anchor="middle">every sequence also strictly increases. *Soft-RoCE's LFSR seed is known, so the next key is computable: 0 bits in practice.</text>
 </svg>
