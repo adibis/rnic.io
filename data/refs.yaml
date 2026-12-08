@@ -534,6 +534,15 @@ linux-rxe-check-rkey:
   must: ["use the stored value of mr", "mr_check_range", "lookup_mr"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
 
+linux-rxe-cleanup:
+  kind: kernel
+  title: "__rxe_cleanup()"
+  path: "drivers/infiniband/sw/rxe/rxe_pool.c"
+  tag: "v7.3"
+  lines: [177, 237]
+  must: ["xa_erase", "wait_for_completion_timeout"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
 rdmacore-optional-access:
   kind: rdmacore
   title: "IBV_ACCESS_OPTIONAL_RANGE in ibv_reg_mr_iova2()"
@@ -557,6 +566,23 @@ linux-rxe-comp-read:
   tag: "v7.3"
   lines: [357, 393]
   must: ["IB_WC_LOC_PROT_ERR", "IB_ACCESS_LOCAL_WRITE"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+rdmacore-inc-rkey:
+  kind: rdmacore
+  title: "ibv_inc_rkey(3)"
+  path: "libibverbs/man/ibv_inc_rkey.3.md"
+  tag: "v66.0"
+  lines: [25, 38]
+  must: ["same index", "Memory window"]
+
+linux-rxe-bind-mw:
+  kind: kernel
+  title: "rxe_do_bind_mw()"
+  path: "drivers/infiniband/sw/rxe/rxe_mw.c"
+  tag: "v7.3"
+  lines: [139, 146]
+  must: ["& 0xff", "RXE_MW_STATE_VALID"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
 
 linux-rxe-comp-nak:
