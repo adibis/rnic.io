@@ -241,14 +241,6 @@ linux-rxe-hdr-check:
   lines: [135, 180]
   driver: "rxe driver, Soft-RoCE: the kernel's software RoCEv2"
 
-linux-rxe-qp-reset:
-  kind: kernel
-  title: "rxe_qp_reset()"
-  path: "drivers/infiniband/sw/rxe/rxe_qp.c"
-  tag: "v7.3"
-  lines: [563, 601]
-  driver: "rxe driver, Soft-RoCE: the kernel's software RoCEv2"
-
 linux-hns-mhop:
   kind: kernel
   title: "hns_roce_check_whether_mhop()"
@@ -345,14 +337,6 @@ linux-ib-qp-attr:
   tag: "v7.3"
   lines: [1325, 1353]
   driver: "RDMA core, shared by every RNIC driver"
-
-linux-rxe-check-resource:
-  kind: kernel
-  title: "check_resource()"
-  path: "drivers/infiniband/sw/rxe/rxe_resp.c"
-  tag: "v7.3"
-  lines: [336, 360]
-  driver: "rxe driver, Soft-RoCE: the kernel's software RoCEv2"
 
 linux-rxe-class-c:
   kind: kernel
@@ -1501,8 +1485,8 @@ linux-rxe-qp-reset:
   title: "rxe_qp_reset()"
   path: "drivers/infiniband/sw/rxe/rxe_qp.c"
   tag: "v7.3"
-  lines: [562, 600]
-  must: ["rxe_queue_reset(qp->sq.queue)", "qp->req.need_retry = 0;", "cleanup_rd_atomic_resources(qp)"]
+  lines: [563, 600]
+  must: ["rxe_disable_task(&qp->send_task);", "rxe_queue_reset(qp->sq.queue)", "qp->req.need_retry = 0;", "cleanup_rd_atomic_resources(qp)", "rxe_enable_task(&qp->send_task);"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
 
 linux-rxe-retransmit-timer:
@@ -1826,15 +1810,6 @@ linux-rxe-req-payload:
   tag: "v7.3"
   lines: [642, 782]
   must: ["mtu = get_mtu(qp);", "if (payload > mtu) {", "payload = mtu;"]
-  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
-
-linux-rxe-finish-packet:
-  kind: kernel
-  title: "finish_packet(): inline bytes copied from the WQE, others gathered"
-  path: "drivers/infiniband/sw/rxe/rxe_req.c"
-  tag: "v7.3"
-  lines: [501, 525]
-  must: ["if (wqe->wr.send_flags & IB_SEND_INLINE) {", "err = copy_data(qp->pd, 0, &wqe->dma,"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
 
 linux-rxe-send-data-in:
