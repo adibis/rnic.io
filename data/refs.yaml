@@ -389,6 +389,14 @@ rfc5040:
   year: 2007
   url: "https://www.rfc-editor.org/rfc/rfc5040"
 
+rdmamojo-dereg-mr:
+  kind: doc
+  authors: "D. Barak"
+  title: "ibv_dereg_mr()"
+  venue: "RDMAmojo"
+  year: 2012
+  url: "https://www.rdmamojo.com/2012/09/14/ibv_dereg_mr/"
+
 rdmacore-reg-mr:
   kind: rdmacore
   title: "IBV_ACCESS_LOCAL_WRITE through the implicit ODP recipe"
@@ -412,6 +420,22 @@ linux-umem-pin:
   tag: "v7.3"
   lines: [174, 260]
   must: ["FOLL_LONGTERM"]
+
+linux-umem-odp-map:
+  kind: kernel
+  title: "ib_umem_odp_map_dma_and_lock() and hmm_range_fault"
+  path: "drivers/infiniband/core/umem_odp.c"
+  tag: "v7.3"
+  lines: [305, 370]
+
+linux-mlx5-odp-rdma-pfault:
+  kind: kernel
+  title: "mlx5_ib_mr_rdma_pfault_handler()"
+  path: "drivers/infiniband/hw/mlx5/odp.c"
+  tag: "v7.3"
+  lines: [1483, 1527]
+  must: ["mlx5_ib_page_fault_resume", "rkey"]
+  driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
 
 linux-mlx4-key-index:
   kind: kernel
@@ -455,6 +479,32 @@ linux-mlx5-enable-mkey:
   tag: "v7.3"
   lines: [779, 791]
   must: ["left disabled", "MLX5_IB_UPD_XLT_ENABLE"]
+  driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
+
+linux-mlx5-rereg-revoke:
+  kind: kernel
+  title: "mlx5r_umr_revoke_mr in umr_rereg_pas()"
+  path: "drivers/infiniband/hw/mlx5/mr.c"
+  tag: "v7.3"
+  lines: [1121, 1160]
+  driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
+
+linux-mlx5-revoke-mr:
+  kind: kernel
+  title: "mlx5r_umr_revoke_mr()"
+  path: "drivers/infiniband/hw/mlx5/umr.c"
+  tag: "v7.3"
+  lines: [423, 442]
+  must: ["free, 1"]
+  driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
+
+linux-mlx5-dmabuf-pgsz:
+  kind: kernel
+  title: "mlx5r_umr_dmabuf_update_pgsz()"
+  path: "drivers/infiniband/hw/mlx5/umr.c"
+  tag: "v7.3"
+  lines: [1053, 1076]
+  must: ["partially updated"]
   driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
 
 linux-rxe-mr-init:
