@@ -1186,3 +1186,66 @@ linux-rxe-check-psn:
   lines: [71, 113]
   must: ["if (qp->resp.sent_psn_nak)", "return RESPST_DUPLICATE_REQUEST", "qp->resp.sent_psn_nak = 0"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-resp-from-reth:
+  kind: kernel
+  title: "qp_resp_from_reth()"
+  path: "drivers/infiniband/sw/rxe/rxe_resp.c"
+  tag: "v7.3"
+  lines: [428, 440]
+  must: ["qp->resp.va = reth_va(pkt)", "qp->resp.resid = length"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-write-data-in:
+  kind: kernel
+  title: "write_data_in()"
+  path: "drivers/infiniband/sw/rxe/rxe_resp.c"
+  tag: "v7.3"
+  lines: [628, 647]
+  must: ["qp->resp.va += data_len", "qp->resp.resid -= data_len"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-op-seq:
+  kind: kernel
+  title: "check_op_seq()"
+  path: "drivers/infiniband/sw/rxe/rxe_resp.c"
+  tag: "v7.3"
+  lines: [115, 158]
+  must: ["return RESPST_ERR_MISSING_OPCODE_LAST_C", "return RESPST_ERR_MISSING_OPCODE_FIRST"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-pkt-length:
+  kind: kernel
+  title: "Payload length by packet position, checked against the path MTU"
+  path: "drivers/infiniband/sw/rxe/rxe_resp.c"
+  tag: "v7.3"
+  lines: [384, 407]
+  must: ["first or middle packet not mtu", "last packet zero or too long"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-write-resid:
+  kind: kernel
+  title: "check_rkey(): a WRITE packet's length against the bytes remaining"
+  path: "drivers/infiniband/sw/rxe/rxe_resp.c"
+  tag: "v7.3"
+  lines: [467, 612]
+  must: ["if (pktlen != resid) {", "if (pktlen != mtu || bth_pad(pkt)) {"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-class-c-nak:
+  kind: kernel
+  title: "Sequence and length errors answered with AETH_NAK_INVALID_REQ"
+  path: "drivers/infiniband/sw/rxe/rxe_resp.c"
+  tag: "v7.3"
+  lines: [1653, 1720]
+  must: ["case RESPST_ERR_MISSING_OPCODE_LAST_C:", "case RESPST_ERR_LENGTH:", "do_class_ac_error(qp, AETH_NAK_INVALID_REQ,"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-qp-timers:
+  kind: kernel
+  title: "An RC QP's two timers, rnr_nak_timer and retrans_timer"
+  path: "drivers/infiniband/sw/rxe/rxe_qp.c"
+  tag: "v7.3"
+  lines: [320, 324]
+  must: ["timer_setup(&qp->rnr_nak_timer, rnr_nak_timer, 0)", "timer_setup(&qp->retrans_timer, retransmit_timer, 0)"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
