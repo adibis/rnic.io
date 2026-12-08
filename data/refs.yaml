@@ -1636,3 +1636,37 @@ rdmacore-resize-cq:
   tag: "v66.0"
   lines: [20, 39]
   must: ["must be at least the number of unpolled entries in the CQ", "may not do anything"]
+
+rdmacore-send-signaled:
+  kind: rdmacore
+  title: "send_flags: the completion request"
+  path: "libibverbs/man/ibv_post_send.3"
+  tag: "v66.0"
+  lines: [140, 146]
+  must: ["Set the completion notification indicator.  Relevant only if QP was created with sq_sig_all=0"]
+
+rdmacore-sq-sig-all:
+  kind: rdmacore
+  title: "struct ibv_qp_init_attr: sq_sig_all"
+  path: "libibverbs/man/ibv_create_qp.3"
+  tag: "v66.0"
+  lines: [25, 34]
+  must: ["If set, each Work Request (WR) submitted to the SQ generates a completion entry"]
+
+linux-rxe-do-complete:
+  kind: kernel
+  title: "do_complete(): whether a send completion is posted"
+  path: "drivers/infiniband/sw/rxe/rxe_comp.c"
+  tag: "v7.3"
+  lines: [443, 458]
+  must: ["(wqe->wr.send_flags & IB_SEND_SIGNALED) ||", "wqe->status != IB_WC_SUCCESS);"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-flush-send-wqe:
+  kind: kernel
+  title: "flush_send_wqe(): a completion for every flushed send request"
+  path: "drivers/infiniband/sw/rxe/rxe_comp.c"
+  tag: "v7.3"
+  lines: [560, 580]
+  must: ["uwc->status = IB_WC_WR_FLUSH_ERR;", "err = rxe_cq_post(qp->scq, &cqe, 0);"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
