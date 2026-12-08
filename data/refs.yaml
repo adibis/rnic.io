@@ -1249,3 +1249,29 @@ linux-rxe-qp-timers:
   lines: [320, 324]
   must: ["timer_setup(&qp->rnr_nak_timer, rnr_nak_timer, 0)", "timer_setup(&qp->retrans_timer, retransmit_timer, 0)"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-rnr-nak:
+  kind: kernel
+  title: "RESPST_ERR_RNR: an RNR NAK carrying the QP's min_rnr_timer"
+  path: "drivers/infiniband/sw/rxe/rxe_resp.c"
+  tag: "v7.3"
+  lines: [1666, 1679]
+  must: ["send_ack(qp, AETH_RNR_NAK |", "qp->attr.min_rnr_timer", "qp->resp.drop_msg = 1"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-rnr-retry:
+  kind: kernel
+  title: "COMPST_RNR_RETRY: rnr_retry counts down unless it is 7"
+  path: "drivers/infiniband/sw/rxe/rxe_comp.c"
+  tag: "v7.3"
+  lines: [802, 824]
+  must: ["if (qp->comp.rnr_retry != 7)", "wqe->status = IB_WC_RNR_RETRY_EXC_ERR"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+rdmacore-srq-limit:
+  kind: rdmacore
+  title: "srq_limit and IBV_EVENT_SRQ_LIMIT_REACHED"
+  path: "libibverbs/man/ibv_modify_srq.3"
+  tag: "v66.0"
+  lines: [54, 56]
+  must: ["low watermark"]
