@@ -421,6 +421,13 @@ linux-umem-pin:
   lines: [174, 260]
   must: ["FOLL_LONGTERM"]
 
+linux-umem-best-pgsz:
+  kind: kernel
+  title: "ib_umem_find_best_pgsz()"
+  path: "drivers/infiniband/core/umem.c"
+  tag: "v7.3"
+  lines: [72, 90]
+
 linux-umem-odp-map:
   kind: kernel
   title: "ib_umem_odp_map_dma_and_lock() and hmm_range_fault"
@@ -507,6 +514,14 @@ linux-mlx5-dmabuf-pgsz:
   must: ["partially updated"]
   driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
 
+linux-mlx5-max-mr:
+  kind: kernel
+  title: "max_mr from log_max_mkey"
+  path: "drivers/infiniband/hw/mlx5/main.c"
+  tag: "v7.3"
+  lines: [1100, 1115]
+  driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
+
 linux-rxe-mr-init:
   kind: kernel
   title: "rxe_get_next_key() and rxe_mr_init()"
@@ -576,6 +591,24 @@ linux-mlx5-umr-qp:
   tag: "v7.3"
   lines: [145, 180]
   driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
+
+linux-mlx4-mtt-init:
+  kind: kernel
+  title: "mlx4_mtt_init()"
+  path: "drivers/net/ethernet/mellanox/mlx4/mr.c"
+  tag: "v7.3"
+  lines: [194, 215]
+  must: ["-ENOMEM", "order"]
+  driver: "mlx4 driver, NVIDIA/Mellanox ConnectX-3"
+
+linux-mlx4-mr-alloc:
+  kind: kernel
+  title: "mlx4_mr_alloc() and mlx4_mpt_reserve"
+  path: "drivers/net/ethernet/mellanox/mlx4/mr.c"
+  tag: "v7.3"
+  lines: [527, 544]
+  must: ["-ENOMEM"]
+  driver: "mlx4 driver, NVIDIA/Mellanox ConnectX-3"
 
 linux-rxe-req-loc-prot:
   kind: kernel
