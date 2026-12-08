@@ -224,6 +224,13 @@ linux-mlx5-max-qp:
   lines: [1102, 1122]
   driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
 
+rdmacore-async-events:
+  kind: rdmacore
+  title: "IBV_EVENT_QP_FATAL through IBV_EVENT_DEVICE_FATAL"
+  path: "libibverbs/man/ibv_get_async_event.3"
+  tag: "v66.0"
+  lines: [45, 97]
+
 linux-mlx5-create-qp:
   kind: kernel
   title: "mlx5_qpc_create_qp(): QP number from the CREATE_QP response"
@@ -271,3 +278,12 @@ rdmamojo-async-event:
   venue: "RDMAmojo"
   year: 2012
   url: "https://www.rdmamojo.com/2012/08/11/ibv_get_async_event/"
+
+# ---------------------------------------------------------------- standards
+ibta-vol1:
+  kind: spec
+  authors: "InfiniBand Trade Association"
+  title: "InfiniBand Architecture Specification, Volume 1"
+  venue: "Release 2.1 (available to IBTA members)"
+  year: 2026
+  url: "https://www.infinibandta.org/ibta-specification/"
