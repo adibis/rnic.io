@@ -1856,3 +1856,25 @@ linux-mlx5-odp-resume:
   lines: [1392, 1475]
   must: ["if (ret < 0 || total_wqe_bytes > bytes_mapped)", "resume_with_error = 0;", "mlx5_ib_page_fault_resume(dev, pfault, resume_with_error);"]
   driver: "mlx5 driver, NVIDIA ConnectX"
+neugebauer-sigcomm18:
+  kind: paper
+  authors: "R. Neugebauer, G. Antichi, J. F. Zazo, Y. Audzevich, S. López-Buedo, and A. W. Moore"
+  title: "Understanding PCIe performance for end host networking"
+  venue: "ACM SIGCOMM"
+  year: 2018
+  url: "https://www.cl.cam.ac.uk/research/srg/netos/projects/pcie-bench/neugebauer2018understanding.pdf"
+tiemann-arxiv22:
+  kind: preprint
+  authors: "T. Tiemann, Z. Weissman, T. Eisenbarth, and B. Sunar"
+  title: "IOTLB-SC: An Accelerator-Independent Leakage Source in Modern Cloud Systems"
+  venue: "arXiv:2202.11623; ACM ASIA CCS 2023"
+  year: 2022
+  url: "https://arxiv.org/abs/2202.11623"
+linux-intel-dmar-fault:
+  kind: kernel
+  title: "dmar_fault_do_one(): the IOMMU reports a blocked DMA to the host"
+  path: "drivers/iommu/intel/dmar.c"
+  tag: "v7.3"
+  lines: [1963, 1995]
+  must: ["type ? \"DMA Read\" : \"DMA Write\",", "fault addr 0x%llx"]
+  driver: "Intel VT-d IOMMU driver"
