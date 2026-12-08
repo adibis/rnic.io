@@ -58,6 +58,14 @@ storm-systor19:
   year: 2019
   doi: "10.1145/3319647.3325827"
   url: "https://arxiv.org/abs/1902.02411"
+shreedhar-ton96:
+  kind: paper
+  authors: "M. Shreedhar and G. Varghese"
+  title: "Efficient fair queuing using deficit round-robin"
+  venue: "IEEE/ACM Transactions on Networking, vol. 4, no. 3"
+  year: 1996
+  doi: "10.1109/90.502236"
+  url: "https://doi.org/10.1109/90.502236"
 
 # ---------------------------------------------------------------- preprints
 csaud-arxiv26:
@@ -379,6 +387,15 @@ ibta-vol1:
   venue: "Release 2.1 (available to IBTA members)"
   year: 2026
   url: "https://www.infinibandta.org/ibta-specification/"
+
+ieee-8021qaz:
+  kind: spec
+  authors: "IEEE"
+  title: "IEEE 802.1Qaz-2011, Amendment 18: Enhanced Transmission Selection for Bandwidth Sharing Between Traffic Classes"
+  venue: "IEEE Standards Association"
+  year: 2011
+  doi: "10.1109/IEEESTD.2011.6034507"
+  url: "https://doi.org/10.1109/IEEESTD.2011.6034507"
 
 ibta-rocev2:
   kind: spec
@@ -915,3 +932,48 @@ linux-rxe-icrc-hdr:
   lines: [34, 92]
   must: ["masked LRH", "ip4h->ttl = 0xff", "ip4h->tos = 0xff", "flow_lbl", "hop_limit = 0xff", "udph->check = CSUM_MANGLED_0", "exclude bth.resv8a"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-mlx5-sched-elements:
+  kind: kernel
+  title: "Scheduling elements and TSAR arbitration types"
+  path: "include/linux/mlx5/mlx5_ifc.h"
+  tag: "v7.3"
+  lines: [4264, 4341]
+  must: ["SCHEDULING_CONTEXT_ELEMENT_TYPE_TSAR", "TSAR_ELEMENT_TSAR_TYPE_DWRR", "TSAR_ELEMENT_TSAR_TYPE_ETS", "parent_element_id", "bw_share", "max_average_bw"]
+  driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
+
+linux-mlx5-esw-tsar:
+  kind: kernel
+  title: "esw_qos_create_node_sched_elem()"
+  path: "drivers/net/ethernet/mellanox/mlx5/core/esw/qos.c"
+  tag: "v7.3"
+  lines: [416, 441]
+  must: ["TSAR_ELEMENT_TSAR_TYPE_DWRR", "mlx5_create_scheduling_element_cmd"]
+  driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
+
+linux-mlx5-pp-qpts:
+  kind: kernel
+  title: "Per-QP packet pacing, by QP type (packet_pacing_caps)"
+  path: "drivers/infiniband/hw/mlx5/main.c"
+  tag: "v7.3"
+  lines: [1216, 1240]
+  must: ["packet_pacing_req_ud", "packet_pacing_req_uc", "IB_QPT_RAW_PACKET"]
+  driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
+
+linux-mlx5-rl-table:
+  kind: kernel
+  title: "mlx5_rl_add_rate_raw(): one bounded table of rates"
+  path: "drivers/net/ethernet/mellanox/mlx5/core/rl.c"
+  tag: "v7.3"
+  lines: [301, 330]
+  must: ["find_rl_entry", "Max number of %u rates reached"]
+  driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
+
+linux-mlx5-dcbnl-ets:
+  kind: kernel
+  title: "mlx5e_dcbnl_ieee_setets_core()"
+  path: "drivers/net/ethernet/mellanox/mlx5/core/en_dcbnl.c"
+  tag: "v7.3"
+  lines: [273, 300]
+  must: ["mlx5_set_port_prio_tc", "mlx5_set_port_tc_group", "mlx5_set_port_tc_bw_alloc"]
+  driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
