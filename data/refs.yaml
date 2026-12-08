@@ -396,6 +396,22 @@ ibta-vol1-r121:
   year: 2007
   url: "https://www.infinibandta.org/ibta-specification/"
 
+rfc791:
+  kind: spec
+  authors: "J. Postel"
+  title: "Internet Protocol"
+  venue: "RFC 791, IETF"
+  year: 1981
+  url: "https://www.rfc-editor.org/rfc/rfc791"
+
+rfc768:
+  kind: spec
+  authors: "J. Postel"
+  title: "User Datagram Protocol"
+  venue: "RFC 768, IETF"
+  year: 1980
+  url: "https://www.rfc-editor.org/rfc/rfc768"
+
 ieee-8021qaz:
   kind: spec
   authors: "IEEE"
@@ -1107,3 +1123,48 @@ rdmacore-mlx5-ooo-rq-size:
   tag: "v66.0"
   lines: [1955, 1967]
   must: ["If cyclic OOO RQ buffer is used", "qp->rq.max_post = 1 << ilog32(qp->rq.wqe_cnt - 1)"]
+
+linux-rxe-rcv:
+  kind: kernel
+  title: "rxe_rcv()"
+  path: "drivers/infiniband/sw/rxe/rxe_recv.c"
+  tag: "v7.3"
+  lines: [316, 373]
+  must: ["rxe_chk_dgid(rxe, skb)", "err = hdr_check(pkt)", "err = rxe_icrc_check(skb, pkt)", "kfree_skb(skb)"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-icrc-check:
+  kind: kernel
+  title: "rxe_icrc_check()"
+  path: "drivers/infiniband/sw/rxe/rxe_icrc.c"
+  tag: "v7.3"
+  lines: [102, 120]
+  must: ["icrc = rxe_icrc_hdr(skb, pkt)", "if (unlikely(icrc != pkt_icrc))"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-roce-udp-port:
+  kind: kernel
+  title: "ROCE_V2_UDP_DPORT"
+  path: "include/rdma/ib_verbs.h"
+  tag: "v7.3"
+  lines: [151, 151]
+  must: ["4791"]
+  driver: "the Linux RDMA core"
+
+linux-rxe-udp-tunnel:
+  kind: kernel
+  title: "Soft-RoCE's UDP sockets on ROCE_V2_UDP_DPORT"
+  path: "drivers/infiniband/sw/rxe/rxe_net.c"
+  tag: "v7.3"
+  lines: [760, 790]
+  must: ["rxe_setup_udp_tunnel(net, htons(ROCE_V2_UDP_DPORT), false)"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-irdma-icrc-counter:
+  kind: kernel
+  title: "The device-wide CRC errors counter (IRDMA_HW_STAT_INDEX_ICRCERR)"
+  path: "drivers/infiniband/hw/irdma/verbs.c"
+  tag: "v7.3"
+  lines: [4759, 4759]
+  must: ["\"CRC errors\""]
+  driver: "irdma driver, Intel E810 / X722"
