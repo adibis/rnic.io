@@ -373,6 +373,14 @@ ibta-vol1:
   year: 2026
   url: "https://www.infinibandta.org/ibta-specification/"
 
+ibta-rocev2:
+  kind: spec
+  authors: "InfiniBand Trade Association"
+  title: "Supplement to InfiniBand Architecture Specification Volume 1, Release 1.2.1, Annex A17: RoCEv2"
+  venue: "IBTA"
+  year: 2014
+  url: "https://www.infinibandta.org/ibta-specification/"
+
 linux-mlx5-async-mask:
   kind: kernel
   title: "MLX5_ASYNC_EVENT_MASK"
@@ -864,3 +872,39 @@ linux-mlx5-bf-reg-size:
   lines: [2129, 2132]
   must: ["mlx5_wc_support_get", "log_bf_reg_size"]
   driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
+
+linux-rxe-init-req-packet:
+  kind: kernel
+  title: "init_req_packet()"
+  path: "drivers/infiniband/sw/rxe/rxe_req.c"
+  tag: "v7.3"
+  lines: [416, 499]
+  must: ["paylen = rxe_opcode[opcode].length + payload + pad + RXE_ICRC_SIZE", "qp->attr.dest_qp_num", "ibwr->wr.ud.remote_qpn", "reth_set_rkey(pkt, ibwr->wr.rdma.rkey)", "reth_set_len(pkt, wqe->dma.resid)"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-finish-packet:
+  kind: kernel
+  title: "finish_packet()"
+  path: "drivers/infiniband/sw/rxe/rxe_req.c"
+  tag: "v7.3"
+  lines: [501, 541]
+  must: ["rxe_prepare(av, pkt, skb)", "IB_SEND_INLINE", "copy_data(qp->pd"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-xmit-icrc:
+  kind: kernel
+  title: "rxe_xmit_packet(): the state check, then rxe_icrc_generate()"
+  path: "drivers/infiniband/sw/rxe/rxe_net.c"
+  tag: "v7.3"
+  lines: [498, 520]
+  must: ["QP is not in ready state", "rxe_icrc_generate(skb, pkt)"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-icrc-hdr:
+  kind: kernel
+  title: "rxe_icrc_hdr(): the fields the invariant CRC masks"
+  path: "drivers/infiniband/sw/rxe/rxe_icrc.c"
+  tag: "v7.3"
+  lines: [34, 92]
+  must: ["masked LRH", "ip4h->ttl = 0xff", "ip4h->tos = 0xff", "flow_lbl", "hop_limit = 0xff", "udph->check = CSUM_MANGLED_0", "exclude bth.resv8a"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
