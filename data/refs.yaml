@@ -1454,3 +1454,48 @@ linux-rxe-unacked-gate:
   lines: [642, 745]
   must: ["RXE_MAX_UNACKED_PSNS)) > 0)) {", "qp->req.wait_psn = 1;", "RXE_INFLIGHT_SKBS_PER_QP_HIGH"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-qp-reset:
+  kind: kernel
+  title: "rxe_qp_reset()"
+  path: "drivers/infiniband/sw/rxe/rxe_qp.c"
+  tag: "v7.3"
+  lines: [562, 600]
+  must: ["rxe_queue_reset(qp->sq.queue)", "qp->req.need_retry = 0;", "cleanup_rd_atomic_resources(qp)"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-retransmit-timer:
+  kind: kernel
+  title: "retransmit_timer()"
+  path: "drivers/infiniband/sw/rxe/rxe_comp.c"
+  tag: "v7.3"
+  lines: [115, 131]
+  must: ["if (qp->valid) {", "qp->comp.timeout = 1;"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-completer-reset:
+  kind: kernel
+  title: "rxe_completer(): in error or reset, drop responses and flush"
+  path: "drivers/infiniband/sw/rxe/rxe_comp.c"
+  tag: "v7.3"
+  lines: [641, 662]
+  must: ["drain_resp_pkts(qp)", "flush_send_queue(qp, notify)"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-timer-delete:
+  kind: kernel
+  title: "retrans_timer and rnr_nak_timer deleted at QP cleanup"
+  path: "drivers/infiniband/sw/rxe/rxe_qp.c"
+  tag: "v7.3"
+  lines: [868, 883]
+  must: ["timer_delete_sync(&qp->retrans_timer)", "timer_delete_sync(&qp->rnr_nak_timer)"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-cma-random-psn:
+  kind: kernel
+  title: "A random 24-bit starting PSN for each connection (seq_num)"
+  path: "drivers/infiniband/core/cma.c"
+  tag: "v7.3"
+  lines: [1039, 1041]
+  must: ["get_random_bytes(&id_priv->seq_num, sizeof id_priv->seq_num)", "id_priv->seq_num &= 0x00ffffff"]
+  driver: "the RDMA connection manager"
