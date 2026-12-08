@@ -34,9 +34,9 @@ text { font-family: 'Tecnico Fino', 'IBM Plex Mono', ui-monospace, Menlo, monosp
 <text x="306" y="251" font-size="8" fill="#cea98d" text-anchor="middle">on-chip SRAM</text>
 
 <rect x="430" y="210" width="290" height="60" rx="6" fill="#2f3237" stroke="#606976" stroke-width="1.3" stroke-dasharray="4,3"/>
-<text x="575" y="235" font-size="9" fill="#94a3b8" text-anchor="middle">prefetch distance and trigger:</text>
-<text x="575" y="251" font-size="9" fill="#94a3b8" text-anchor="middle">not publicly documented</text>
+<text x="575" y="235" font-size="9" fill="#94a3b8" text-anchor="middle">how far ahead: no vendor says;</text>
+<text x="575" y="251" font-size="9" fill="#94a3b8" text-anchor="middle">SRNIC fetches up to 8 per turn</text>
 
-<text x="450" y="310" font-size="9" fill="#949ca8" text-anchor="middle">unlike QP Cache / Key Cache, no hit/miss branch here --</text>
-<text x="450" y="324" font-size="9" fill="#949ca8" text-anchor="middle">the pipeline just hasn't reached a given slot yet</text>
+<text x="450" y="310" font-size="9" fill="#949ca8" text-anchor="middle">never the wrong entry, but a WQE evicted by newer ones before it is used</text>
+<text x="450" y="324" font-size="9" fill="#949ca8" text-anchor="middle">is read again over PCIe: a miss. A fetch that hasn't caught up is a stall.</text>
 </svg>
