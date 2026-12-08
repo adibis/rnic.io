@@ -388,6 +388,14 @@ ibta-vol1:
   year: 2026
   url: "https://www.infinibandta.org/ibta-specification/"
 
+ibta-vol1-r121:
+  kind: spec
+  authors: "InfiniBand Trade Association"
+  title: "InfiniBand Architecture Specification, Volume 1"
+  venue: "Release 1.2.1 (available to IBTA members)"
+  year: 2007
+  url: "https://www.infinibandta.org/ibta-specification/"
+
 ieee-8021qaz:
   kind: spec
   authors: "IEEE"
@@ -903,7 +911,7 @@ linux-rxe-init-req-packet:
   path: "drivers/infiniband/sw/rxe/rxe_req.c"
   tag: "v7.3"
   lines: [416, 499]
-  must: ["paylen = rxe_opcode[opcode].length + payload + pad + RXE_ICRC_SIZE", "qp->attr.dest_qp_num", "ibwr->wr.ud.remote_qpn", "reth_set_rkey(pkt, ibwr->wr.rdma.rkey)", "reth_set_len(pkt, wqe->dma.resid)"]
+  must: ["paylen = rxe_opcode[opcode].length + payload + pad + RXE_ICRC_SIZE", "qp->attr.dest_qp_num", "qp->req.noack_pkts++ > RXE_MAX_PKT_PER_ACK", "ibwr->wr.ud.remote_qpn", "reth_set_rkey(pkt, ibwr->wr.rdma.rkey)", "reth_set_len(pkt, wqe->dma.resid)"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
 
 linux-rxe-finish-packet:
@@ -1030,3 +1038,39 @@ linux-rdma-qp-reset-thread:
   venue: "linux-rdma mailing list"
   year: 2021
   url: "https://www.spinics.net/lists/linux-rdma/msg101140.html"
+
+linux-rxe-max-pkt-per-ack:
+  kind: kernel
+  title: "RXE_MAX_PKT_PER_ACK"
+  path: "drivers/infiniband/sw/rxe/rxe_param.h"
+  tag: "v7.3"
+  lines: [104, 104]
+  must: ["RXE_MAX_PKT_PER_ACK\t\t= 64"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-acknowledge:
+  kind: kernel
+  title: "acknowledge()"
+  path: "drivers/infiniband/sw/rxe/rxe_resp.c"
+  tag: "v7.3"
+  lines: [1289, 1305]
+  must: ["else if (bth_ack(pkt))", "send_ack(qp, AETH_ACK_UNLIMITED, pkt->psn)"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-read-reply:
+  kind: kernel
+  title: "read_reply()"
+  path: "drivers/infiniband/sw/rxe/rxe_resp.c"
+  tag: "v7.3"
+  lines: [932, 990]
+  must: ["res->read.resid <= mtu", "IB_OPCODE_RC_RDMA_READ_RESPONSE_MIDDLE", "IB_OPCODE_RC_RDMA_READ_RESPONSE_LAST"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-aeth:
+  kind: kernel
+  title: "enum aeth_syndrome"
+  path: "drivers/infiniband/sw/rxe/rxe_hdr.h"
+  tag: "v7.3"
+  lines: [780, 791]
+  must: ["AETH_RNR_NAK\t\t= 0x20", "AETH_NAK\t\t= 0x60", "AETH_ACK_UNLIMITED\t= 0x1f", "AETH_NAK_REM_OP_ERR\t= 0x63"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
