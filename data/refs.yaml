@@ -1746,3 +1746,31 @@ rdmacore-mlx5-destroy-qp:
   tag: "v66.0"
   lines: [2998, 3028]
   must: ["mlx5_lock_cqs(ibqp);", "__mlx5_cq_clean(to_mcq(ibqp->recv_cq), qp->rsc.rsn,"]
+
+# ---------------------------------------------------------------- DMA engine
+linux-rxe-dma-info:
+  kind: kernel
+  title: "struct rxe_dma_info: a WQE's position in its scatter-gather list"
+  path: "include/uapi/rdma/rdma_user_rxe.h"
+  tag: "v7.3"
+  lines: [147, 159]
+  must: ["resid;", "cur_sge;", "num_sge;", "sge_offset;"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-copy-data:
+  kind: kernel
+  title: "copy_data(): walking the scatter-gather list one packet at a time"
+  path: "drivers/infiniband/sw/rxe/rxe_mr.c"
+  tag: "v7.3"
+  lines: [416, 494]
+  must: ["struct rxe_sge\t\t*sge\t= &dma->sge[dma->cur_sge];", "dma->cur_sge++;", "dma->sge_offset = offset;"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-resp-info:
+  kind: kernel
+  title: "struct rxe_resp_info: the responder's in-progress message"
+  path: "drivers/infiniband/sw/rxe/rxe_verbs.h"
+  tag: "v7.3"
+  lines: [201, 221]
+  must: ["/* RDMA read / atomic only */", "struct rxe_mr\t\t*mr;", "u32\t\t\tresid;"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
