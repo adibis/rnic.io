@@ -1168,3 +1168,21 @@ linux-irdma-icrc-counter:
   lines: [4759, 4759]
   must: ["\"CRC errors\""]
   driver: "irdma driver, Intel E810 / X722"
+
+linux-rxe-psn-compare:
+  kind: kernel
+  title: "psn_compare()"
+  path: "drivers/infiniband/sw/rxe/rxe_verbs.h"
+  tag: "v7.3"
+  lines: [27, 33]
+  must: ["diff = (psn_a - psn_b) << 8"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-check-psn:
+  kind: kernel
+  title: "check_psn()"
+  path: "drivers/infiniband/sw/rxe/rxe_resp.c"
+  tag: "v7.3"
+  lines: [71, 113]
+  must: ["if (qp->resp.sent_psn_nak)", "return RESPST_DUPLICATE_REQUEST", "qp->resp.sent_psn_nak = 0"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
