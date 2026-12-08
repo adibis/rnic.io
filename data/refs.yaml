@@ -1774,3 +1774,21 @@ linux-rxe-resp-info:
   lines: [201, 221]
   must: ["/* RDMA read / atomic only */", "struct rxe_mr\t\t*mr;", "u32\t\t\tresid;"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-opcode-targets:
+  kind: kernel
+  title: "Opcode table: which headers and resources each request carries"
+  path: "drivers/infiniband/sw/rxe/rxe_opcode.c"
+  tag: "v7.3"
+  lines: [243, 352]
+  must: ["RXE_COMP_MASK | RXE_RWR_MASK |", ".mask\t= RXE_RETH_MASK | RXE_REQ_MASK | RXE_READ_MASK |", ".mask\t= RXE_ATMETH_MASK | RXE_REQ_MASK | RXE_ATOMIC_MASK |"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-check-resource:
+  kind: kernel
+  title: "check_resource(): which requests take a receive request"
+  path: "drivers/infiniband/sw/rxe/rxe_resp.c"
+  tag: "v7.3"
+  lines: [335, 357]
+  must: ["if (pkt->mask & RXE_RWR_MASK) {", "return rxe_get_recv_wqe(qp);"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
