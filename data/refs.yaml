@@ -1792,3 +1792,21 @@ linux-rxe-check-resource:
   lines: [335, 357]
   must: ["if (pkt->mask & RXE_RWR_MASK) {", "return rxe_get_recv_wqe(qp);"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-local-ops:
+  kind: kernel
+  title: "rxe_do_local_ops(): key changes posted as work requests"
+  path: "drivers/infiniband/sw/rxe/rxe_req.c"
+  tag: "v7.3"
+  lines: [596, 630]
+  must: ["ret = rxe_invalidate_mr(qp, rkey);", "ret = rxe_reg_fast_mr(qp, wqe);", "ret = rxe_bind_mw(qp, wqe);"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-resp-invalidate:
+  kind: kernel
+  title: "invalidate_rkey(): a send with invalidate retires a key on arrival"
+  path: "drivers/infiniband/sw/rxe/rxe_resp.c"
+  tag: "v7.3"
+  lines: [1035, 1097]
+  must: ["if (pkt->mask & RXE_IETH_MASK) {", "err = invalidate_rkey(qp, rkey);"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"

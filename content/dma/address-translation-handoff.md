@@ -24,11 +24,11 @@ Neither address [Target Selection](/dma/target-selection) names is usable yet --
 
 ## Block diagram
 
-![A key -- lkey or rkey, from Target Selection -- entering Key Cache; a hit returning a physical address and the permission/bounds verdict together, in one combined lookup; a miss dropping to the backing Key Table with the same eventual answer, per Key Caching's own hit/miss mechanics, referenced rather than redrawn.](/images/dma/03-address-translation-handoff-block.svg)
+![A key -- lkey or rkey, from Target Selection -- entering Key Cache; a hit returning a physical address and the permission/bounds verdict together, in one call from this engine's side; a miss dropping to the backing Key Table with the same eventual answer, per Key Caching's own hit/miss mechanics, referenced rather than redrawn.](/images/dma/03-address-translation-handoff-block.svg)
 
 ## Deep walkthrough
 
-**One combined lookup, not two sequential ones.** [Permission and Bounds Violations](/mr/permission-and-bounds-violations) already stated this plainly for the check itself: no source documents bounds and permission validation as separate stages run in a specific order, or even confirms they're separate at all rather than "one combined table-entry validation that either passes or doesn't." This chapter treats address resolution the same honest way -- the single call into Key Cache this stage makes is what produces a physical address *and* a pass/fail verdict together, not two lookups with one running first.
+**One call from this engine's side, whatever happens inside it.** [Permission and Bounds Violations](/mr/permission-and-bounds-violations) already covered what's known about the check itself: no hardware vendor documents whether bounds and permission are validated as separate stages or in what order. The one public implementation has an order -- Soft-RoCE checks the key, protection domain and permission together in one lookup, then the range {{< cite "linux-rxe-lookup-mr" >}} {{< cite "linux-rxe-check-rkey" >}} -- and every failure lands on the same status either way. From this engine's side it is one call into Key Cache that produces a physical address and a pass/fail verdict together; how many steps run inside that call is Key Cache's business.
 
 **What this engine hands over, and what it gets back.** A key (`lkey` or `rkey`, per Target Selection), the address and length the operation names, and which kind of access this transfer needs (read, for a gather; write, for a scatter) go in. A physical address comes back on a pass; a fail comes back as the same rejected-lookup outcome [Permission and Bounds Violations](/mr/permission-and-bounds-violations) already covers in full, including its own honest admission that hardware can't distinguish a bounds failure from a permission failure in what it reports. This chapter adds nothing to that reporting -- a failed lookup here is that chapter's event, not a new one.
 
@@ -37,7 +37,7 @@ Neither address [Target Selection](/dma/target-selection) names is usable yet --
 > [!CAUTION] Gotcha
 > Don't go looking for a distinct "permission pre-check" stage somewhere in RX Pipeline that runs before this one. Nothing this book has found describes one, and Permission and Bounds Violations' own position -- one combined validation, no documented internal order -- argues against inventing one here for tidiness.
 
-**This engine is a reader here, and nowhere else either.** [MR Capacity and Timing](/mr/mr-capacity-and-timing) already established this fact directly: "nothing about a routine DMA writes back into the address, length, permission, or translation fields it consulted." Every lookup this stage makes is read-only against Key Cache -- registration and deregistration are the only two events that ever write that structure, both arriving over a control path this engine never touches.
+**This engine is a reader here -- other operations are not.** [MR Capacity and Timing](/mr/mr-capacity-and-timing) already established that "nothing about a routine DMA writes back into the address, length, permission, or translation fields it consulted." Every lookup this stage makes is read-only against Key Cache. Registration and deregistration aren't the only writers, though. Some key changes ride the datapath as operations of their own: a fast-register work request rewrites a region's key and access rights, a local invalidate retires a key, and a memory-window bind creates one, all executed by the requester in order with the QP's other work {{< cite "linux-rxe-local-ops" >}}; an arriving SEND with Invalidate retires a key at the responder when the message lands {{< cite "linux-rxe-resp-invalidate" >}}. None of those is this engine's DMA -- they write the key state its lookups read.
 
 **Where this connects.** A passing lookup hands a physical address forward into [The Gather Path](/dma/the-gather-path) or [The Scatter Path](/dma/the-scatter-path), whichever Target Selection's direction called for. Whether this engine holds that resolved address privately for a whole burst, or re-derives it from Key Cache more than once during a long transfer, is the open question [Mid-Transaction Burst Teardown](/dma/mid-transaction-burst-teardown) covers, not this chapter -- this chapter only names the single call that happens at least once, at the start.
 
@@ -56,4 +56,6 @@ Neither address [Target Selection](/dma/target-selection) names is usable yet --
 
 ## References
 
-- No IBTA standard names an "address translation handoff" as its own mechanism -- this chapter is entirely a pointer to [Memory Region / Key Table](/mr/)'s own, already-cited research, applied here only to name the calling convention.
+No standard names an "address translation handoff" as its own mechanism; this chapter points into [Memory Region / Key Table](/mr/)'s research. The check order and the datapath operations that write key state are read from Soft-RoCE.
+
+{{< references >}}
