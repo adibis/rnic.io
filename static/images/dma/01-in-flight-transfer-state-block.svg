@@ -42,6 +42,6 @@ text { font-family: 'Tecnico Fino', 'IBM Plex Mono', ui-monospace, Menlo, monosp
 <text x="740" y="193" font-size="9.5" fill="#4338ca" text-anchor="middle">links back to the WQE or wire</text>
 <text x="740" y="206" font-size="9.5" fill="#4338ca" text-anchor="middle">operation that spawned it</text>
 
-<text x="450" y="255" font-size="9" fill="#64748b" text-anchor="middle">Allocated when a burst begins, updated continuously while it runs, and gone the instant it finishes --</text>
-<text x="450" y="269" font-size="9" fill="#64748b" text-anchor="middle">no field here survives the transfer it belongs to, unlike every other per-QP context this book has covered.</text>
+<text x="450" y="255" font-size="9" fill="#64748b" text-anchor="middle">A burst's working copy is scratch, but a multi-packet message's position must outlive each packet --</text>
+<text x="450" y="269" font-size="9" fill="#64748b" text-anchor="middle">Soft-RoCE keeps the cursor, offset and remaining length in the WQE and the QP's responder state.</text>
 </svg>
