@@ -1074,3 +1074,36 @@ linux-rxe-aeth:
   lines: [780, 791]
   must: ["AETH_RNR_NAK\t\t= 0x20", "AETH_NAK\t\t= 0x60", "AETH_ACK_UNLIMITED\t= 0x1f", "AETH_NAK_REM_OP_ERR\t= 0x63"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+# ---------------------------------------------------------------- RX pipeline
+rdmacore-post-recv:
+  kind: rdmacore
+  title: "struct ibv_recv_wr"
+  path: "libibverbs/man/ibv_post_recv.3"
+  tag: "v66.0"
+  lines: [30, 37]
+  must: ["wr_id", "sg_list", "num_sge"]
+
+rdmacore-mlx5-post-recv:
+  kind: rdmacore
+  title: "mlx5_post_recv()"
+  path: "providers/mlx5/qp.c"
+  tag: "v66.0"
+  lines: [3826, 3909]
+  must: ["scat[j].lkey       = htobe32(MLX5_INVALID_LKEY)", "Make sure that descriptors are written before", "qp->db[MLX5_RCV_DBR] = htobe32(qp->rq.head & 0xffff)"]
+
+rdmacore-mlx5-ooo-dp:
+  kind: rdmacore
+  title: "MLX5DV_QP_CREATE_OOO_DP"
+  path: "providers/mlx5/man/mlx5dv_create_qp.3.md"
+  tag: "v66.0"
+  lines: [92, 106]
+  must: ["allowed to be consumed out-of-order", "must be set both on the sender and receiver side"]
+
+rdmacore-mlx5-ooo-rq-size:
+  kind: rdmacore
+  title: "Receive-queue max_post, halved for an out-of-order ring"
+  path: "providers/mlx5/verbs.c"
+  tag: "v66.0"
+  lines: [1955, 1967]
+  must: ["If cyclic OOO RQ buffer is used", "qp->rq.max_post = 1 << ilog32(qp->rq.wqe_cnt - 1)"]
