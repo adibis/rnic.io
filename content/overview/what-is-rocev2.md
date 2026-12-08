@@ -19,11 +19,11 @@ A RoCEv2 packet is, from the outside, just UDP over IP over Ethernet — a delib
 
 ![A RoCEv2 packet's full layer stack: Ethernet, IPv4/IPv6, and UDP forming an outer shell indistinguishable from ordinary routed traffic, followed by the actual RDMA transport -- BTH on every packet, an opcode-dependent extended header, the payload, and a 4-byte ICRC trailer -- all ahead of the Ethernet frame's own FCS.](/images/overview/02-rocev2-packet-stack.svg)
 
-The UDP destination port is fixed at 4791 for every RoCEv2 packet, regardless of operation. The source port carries no RDMA meaning at all — it exists so routers and switches doing ECMP or LAG hashing (which typically hash the full 5-tuple, UDP ports included) see varying entropy across different flows between the same pair of adapters, instead of every packet between two QPs hashing identically and collapsing onto one path. The adapter picks it from the dynamic/ephemeral port range and varies it per flow; the exact construction is implementation-specific and not something this book states as a fixed formula.
+The UDP destination port is fixed at 4791 for every RoCEv2 packet, regardless of operation {{< cite "linux-roce-udp-port" >}}. The source port carries no RDMA meaning at all — it exists so routers and switches doing ECMP or LAG hashing (which typically hash the full 5-tuple, UDP ports included) see varying entropy across different flows between the same pair of adapters, instead of every packet between two QPs hashing identically and collapsing onto one path. The adapter picks it from the dynamic port range, 0xC000 to 0xFFFF, and holds it fixed for a given QP, so that one QP's packets take one path and stay in order while different QPs spread out. The kernel defines a common derivation, from the IPv6 flow label or, without one, from the two QP numbers {{< cite "linux-roce-udp-sport" >}}; Soft-RoCE hashes its own QP number instead {{< cite "linux-rxe-src-port" >}}.
 
 ## The Base Transport Header carries every packet's identity
 
-Every RoCEv2 packet, whatever its operation, opens with the same 12-byte Base Transport Header (BTH):
+Every RoCEv2 packet, whatever its operation, opens with the same 12-byte Base Transport Header (BTH) {{< cite "linux-rxe-hdr-sizes" >}}:
 
 ![The Base Transport Header's 12-byte layout: OpCode (8 bits, byte 0), Flags (8 bits -- SE, M, PadCnt, TVer -- byte 1), P_Key (16 bits, bytes 2-3), Dest QPN word (a reserved byte plus the 24-bit destination QP number, bytes 4-7), and PSN word (the AckReq bit plus the 24-bit packet sequence number, bytes 8-11).](/images/overview/02-bth-layout.svg)
 
@@ -48,15 +48,12 @@ RETH is how a WRITE or READ tells the responder where to touch memory — and, n
 
 ## The ICRC closes the packet with an integrity check that survives routing
 
-A RoCEv2 packet ends with a 4-byte Invariant CRC (ICRC), sitting after the payload and ahead of the outer Ethernet frame's own FCS trailer. The name is the important part: because a RoCEv2 packet gets routed — the whole point of the "v2" in RoCEv2, covered next — some header bytes are legitimately allowed to change as the packet crosses hops between source and destination. An end-to-end integrity check can't be computed against those bytes' literal in-transit value, or a completely healthy, correctly-routed packet would fail it at the destination. So the ICRC is computed against a synthetic view of the packet instead: every field that's allowed to vary in transit is forced to all 1-bits before the CRC runs, both when the sender generates it and when the receiver checks it, so routing-legal changes never affect the result. Which specific fields count as variant is a fixed list defined by the protocol; enumerating that list precisely belongs to whichever chapter in the TX and RX pipeline Parts ends up owning ICRC generation and checking, not this overview.
+A RoCEv2 packet ends with a 4-byte Invariant CRC (ICRC), sitting after the payload and ahead of the outer Ethernet frame's own FCS trailer. The name is the important part: because a RoCEv2 packet gets routed — the whole point of the "v2" in RoCEv2, covered next — some header bytes are legitimately allowed to change as the packet crosses hops between source and destination. An end-to-end integrity check can't be computed against those bytes' literal in-transit value, or a completely healthy, correctly-routed packet would fail it at the destination. So the ICRC is computed against a synthetic view of the packet instead: every field that's allowed to vary in transit is forced to all 1-bits before the CRC runs, both when the sender generates it and when the receiver checks it, so routing-legal changes never affect the result. Which fields count as variant is a fixed list -- in IPv4, the type-of-service byte, time-to-live and header checksum; the UDP checksum; and a reserved byte of the BTH, among others {{< cite "linux-rxe-icrc-hdr" >}}. [TX Packet Build](/tx/tx-packet-build) generates it and [RX Packet Parse](/rx/rx-packet-parse) checks it.
 
 That's every structure this book will keep coming back to: an outer UDP/IP shell whose only RDMA-relevant content is a fixed destination port, a BTH on every packet naming the operation and the destination QP, an opcode-specific extended header carrying whatever that operation actually needs, and an integrity trailer computed to survive the routing RoCEv2 was built for. [RoCEv1 → RoCEv2](../rocev1-to-rocev2) explains why that UDP/IP shell exists at all — what RoCEv1 was before it, and specifically what routability demanded of the hardware that a single-broadcast-domain protocol never had to provide.
 
 ## References
 
-- InfiniBand Trade Association, *InfiniBand™ Architecture Specification*, Volume 1 (General Specifications).
-- InfiniBand Trade Association, *Supplement to InfiniBand Architecture Specification Volume 1, Release 1.2.1, Annex A17: RoCEv2* (2014).
-- J. Postel, *Internet Protocol*, RFC 791, IETF (September 1981).
-- S. Deering, R. Hinden, *Internet Protocol, Version 6 (IPv6) Specification*, RFC 8200, IETF (July 2017).
-- J. Postel, *User Datagram Protocol*, RFC 768, IETF (August 1980).
-- Internet Assigned Numbers Authority, *Service Name and Transport Protocol Port Number Registry* (UDP port 4791, "roce").
+The packet layout is the InfiniBand specification's {{< cite "ibta-vol1-r121" >}} and its RoCEv2 annex {{< cite "ibta-rocev2" >}}, carried over IP {{< cite "rfc791" >}} and UDP {{< cite "rfc768" >}}. Header sizes, the source-port convention and the ICRC's masked fields are read from the kernel's RDMA core and Soft-RoCE.
+
+{{< references >}}

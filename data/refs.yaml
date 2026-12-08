@@ -1917,3 +1917,30 @@ linux-mlx5-mkey-ats:
   lines: [244, 270]
   must: ["MLX5_SET(mkc, mkc, ma_translation_mode, !!key->ats);"]
   driver: "mlx5 driver, NVIDIA ConnectX"
+
+linux-roce-udp-sport:
+  kind: kernel
+  title: "rdma_get_udp_sport(): a source port from the flow label or the QP pair"
+  path: "include/rdma/ib_verbs.h"
+  tag: "v7.3"
+  lines: [5114, 5175]
+  must: ["#define IB_ROCE_UDP_ENCAP_VALID_PORT_MIN (0xC000)", "All RoCE V2 drivers should use this same", "fl = rdma_calc_flow_label(lqpn, rqpn);"]
+  driver: "RDMA core"
+
+linux-rxe-src-port:
+  kind: kernel
+  title: "rxe_qp_init_req(): one source port per QP"
+  path: "drivers/infiniband/sw/rxe/rxe_qp.c"
+  tag: "v7.3"
+  lines: [284, 306]
+  must: ["flow for a given QP to maintain packet order", "qp->src_port = RXE_ROCE_V2_SPORT + (hash_32(qp_num(qp), 14) & 0x3fff);"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-hdr-sizes:
+  kind: kernel
+  title: "Header structures and enum rxe_hdr_length"
+  path: "drivers/infiniband/sw/rxe/rxe_hdr.h"
+  tag: "v7.3"
+  lines: [61, 958]
+  must: ["struct rxe_bth {", "struct rxe_reth {", "struct rxe_atmeth {", "RXE_ATMETH_BYTES\t= sizeof(struct rxe_atmeth),"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
