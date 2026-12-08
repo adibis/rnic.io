@@ -1596,3 +1596,19 @@ rdmacore-ibv-wc:
   tag: "v66.0"
   lines: [27, 48]
   must: ["qp_num;         /* Local QP number of completed WR */", "wr_id;          /* ID of the completed Work Request (WR) */"]
+
+rdmacore-wc-valid:
+  kind: rdmacore
+  title: "wc_flags, and the fields valid on failure"
+  path: "libibverbs/man/ibv_poll_cq.3"
+  tag: "v66.0"
+  lines: [50, 72]
+  must: ["only the following attributes are valid: wr_id, status, qp_num, and vendor_err.", "Immediate data value is valid"]
+
+rdmacore-wc-opcode:
+  kind: rdmacore
+  title: "enum ibv_wc_opcode"
+  path: "libibverbs/verbs.h"
+  tag: "v66.0"
+  lines: [517, 540]
+  must: ["receive by testing (opcode & IBV_WC_RECV).", "= 1 << 7,", "IBV_WC_RECV_RDMA_WITH_IMM,"]
