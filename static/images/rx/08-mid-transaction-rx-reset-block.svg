@@ -42,8 +42,8 @@ text { font-family: 'Tecnico Fino', 'IBM Plex Mono', ui-monospace, Menlo, monosp
 <rect x="630" y="160" width="128" height="36" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
 <text x="694" y="173" font-size="8" font-weight="500" fill="#334155" text-anchor="middle">FIRST + MIDDLE bytes placed</text>
 <text x="809" y="173" font-size="8" font-weight="500" fill="#64748b" text-anchor="middle">not yet written</text>
-<text x="758" y="191" font-size="14" fill="#b91c1c" font-weight="700" text-anchor="middle">?</text>
-<text x="755" y="212" font-size="7.5" fill="#b91c1c" text-anchor="middle">is anything downstream aware this write is incomplete?</text>
+<text x="758" y="191" font-size="14" fill="#b91c1c" font-weight="700" text-anchor="middle">!</text>
+<text x="755" y="212" font-size="7.5" fill="#b91c1c" text-anchor="middle">reported by completions -- flush error, never success -- not in the buffer</text>
 
-<text x="450" y="430" font-size="9" fill="#64748b" text-anchor="middle">Three positions, one of them leaving a trace in memory outside this pipeline's own state.</text>
+<text x="450" y="430" font-size="9" fill="#64748b" text-anchor="middle">Soft-RoCE drops and flushes all three in software; only mid-reassembly leaves a trace in host memory.</text>
 </svg>
