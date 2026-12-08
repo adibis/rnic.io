@@ -23,7 +23,7 @@ The Key Cache is the on-chip working set of MPT/MTT entries sitting in front of 
 
 ## Block diagram
 
-![One shared on-chip SRAM divided by dashed (not solid) separators into four resource-type clusters -- QPC, MTT/MPT, CQC, and EQC entries -- with the DMA Engine's Address Translation stage querying the MTT/MPT cluster, a hit returning directly, and a miss dropping to the DRAM/HBM-backed MR/Key Table with a dashed return path populating the cache line.](/images/mr/03-key-caching-block.svg)
+![The adapter's roughly 2 MB of on-chip SRAM holding three separate caches as Kong et al. describe NVIDIA adapters: an ICM cache where QP, CQ and memory-region contexts compete for the same lines, a highlighted MTT/MPT cache for translations, and a WQE cache for prefetched work requests -- with the DMA Engine's Address Translation stage querying the MTT/MPT cache, a hit returning directly, and a miss going to the MR/Key Table in host memory over PCIe and populating a cache line on return.](/images/mr/03-key-caching-block.svg)
 
 {{< flow "shared-cache" >}}
 
