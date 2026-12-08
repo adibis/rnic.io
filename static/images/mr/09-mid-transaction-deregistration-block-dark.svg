@@ -32,8 +32,8 @@ text { font-family: 'Tecnico Fino', 'IBM Plex Mono', ui-monospace, Menlo, monosp
 <line x1="620" y1="285" x2="620" y2="306" stroke="#8db7ce" stroke-width="1.5" marker-end="url(#arrMDR3)"/>
 
 <rect x="490" y="310" width="260" height="55" rx="6" fill="#492727" stroke="#ce8d8d" stroke-width="1.5"/>
-<text x="620" y="332" font-size="9" font-weight="500" fill="#ce8d8d" text-anchor="middle">MPT/MTT entry invalidated</text>
-<text x="620" y="347" font-size="8" fill="#ce8d8d" text-anchor="middle">(possibly whole cache, per Kong et al.)</text>
+<text x="620" y="332" font-size="9" font-weight="500" fill="#ce8d8d" text-anchor="middle">MPT/MTT entry retired</text>
+<text x="620" y="347" font-size="8" fill="#ce8d8d" text-anchor="middle">(new lookups of the key fail)</text>
 
 <line x1="620" y1="240" x2="620" y2="60" stroke="#ce8d8d" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrMDR2)"/>
 <text x="620" y="100" font-size="16" font-weight="700" fill="#ce8d8d" text-anchor="middle">?</text>

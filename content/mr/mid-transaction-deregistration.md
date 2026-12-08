@@ -21,7 +21,7 @@ seoTitle: "Deregistering a Memory Region Mid-Transaction"
 
 ## Block diagram
 
-![A two-lane timeline: the remote requester's rkey resolving against MPT/MTT and continuing into a long DMA burst still in progress, while local software deregisters the MR and invalidates the MPT/MTT entry (possibly the whole cache) partway through that burst -- a dashed red line strikes up from the deregistration into the still-running burst with a question mark, asking whether the DMA engine holds a private translation copy immune to the race or reads a table entry concurrent software just invalidated.](/images/mr/09-mid-transaction-deregistration-block.svg)
+![A two-lane timeline: the remote requester's rkey resolving against MPT/MTT and continuing into a long DMA burst still in progress, while local software deregisters the MR and retires its MPT/MTT entry partway through that burst -- a dashed red line strikes up from the deregistration into the still-running burst with a question mark, asking whether the DMA engine holds a private translation copy immune to the race or reads a table entry concurrent software just invalidated.](/images/mr/09-mid-transaction-deregistration-block.svg)
 
 ## Deep walkthrough
 
