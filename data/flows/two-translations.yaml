@@ -110,8 +110,8 @@ steps:
     - - Cost the RNIC can see
       - '-'
   chapter: /system-iommu/iotlb-miss-latency
-- caption: The IOMMU walks its own page tables. Tiemann et al. (2022) measured
-    about 330 ns added per IOTLB miss on their platform.
+- caption: The IOMMU walks its own page tables. Neugebauer et al. measured about
+    330 ns added per IOTLB miss on an Intel host.
   lit:
   - block-walk
   travel: arrow-iotlb-walk
@@ -172,8 +172,8 @@ steps:
   chapter: /system-iommu/iotlb-miss-latency
 - scene: With ATS
   caption: A device that supports ATS asks the IOMMU for a translation explicitly
-    and keeps the answer in its own Address Translation Cache. No source this
-    book found confirms shipped RNICs do this.
+    and keeps the answer in its own Address Translation Cache. ConnectX adapters
+    support it; mlx5 turns it on for peer-to-peer regions.
   lit:
   - block-atc
   - block-iotlb

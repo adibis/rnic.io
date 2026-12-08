@@ -35,8 +35,8 @@ text { font-family: 'Tecnico Fino', 'IBM Plex Mono', ui-monospace, Menlo, monosp
 
 <rect x="440" y="165" width="220" height="60" rx="5" fill="#fffbeb" stroke="#df8e1d" stroke-width="1.3"/>
 <text x="550" y="186" font-size="10" font-weight="500" fill="#b45309" text-anchor="middle">page-table walk, this layer's own</text>
-<text x="550" y="202" font-size="9" fill="#b45309" text-anchor="middle">~330ns / 66 cycles measured,</text>
-<text x="550" y="216" font-size="9" fill="#b45309" text-anchor="middle">one study's own platform</text>
+<text x="550" y="202" font-size="9" fill="#b45309" text-anchor="middle">~330 ns per miss, measured</text>
+<text x="550" y="216" font-size="9" fill="#b45309" text-anchor="middle">on one Intel host</text>
 
 <path d="M600,50 L740,50 L740,102 L776,108" fill="none" stroke="#0369a1" stroke-width="1.3" marker-end="url(#arrIL1)"/>
 <path d="M660,195 L740,195 L740,122 L776,116" fill="none" stroke="#b45309" stroke-width="1.3" marker-end="url(#arrIL2)"/>
