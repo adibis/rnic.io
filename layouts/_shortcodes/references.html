@@ -1,0 +1,23 @@
+{{- /* The chapter's references, numbered in the order the text first cites
+     them. Only cited entries appear: nothing here goes unsupported. */ -}}
+{{- $keys := partial "cite-keys.html" .Page -}}
+{{- if not $keys }}{{ errorf "%s: references shortcode on a page with no citations" .Position }}{{ end -}}
+<ol class="rnic-refs">
+{{- range $keys }}
+  {{- $r := index site.Data.refs . }}
+  <li id="ref-{{ . }}">
+    {{- if eq $r.kind "kernel" }}
+      {{- $a := index $r.lines 0 }}{{ $b := index $r.lines 1 }}
+      <span class="rnic-ref-kind">Linux</span>
+      Linux {{ $r.tag }}, <a href="https://github.com/torvalds/linux/blob/{{ $r.tag }}/{{ $r.path }}#L{{ $a }}-L{{ $b }}"><code>{{ $r.path }}</code></a>, <code>{{ $r.title }}</code>, lines {{ $a }}&ndash;{{ $b }}. The {{ $r.driver }} driver.
+    {{- else if eq $r.kind "patent" }}
+      <span class="rnic-ref-kind">Patent</span>
+      {{ $r.authors }}, &ldquo;<a href="{{ $r.url }}">{{ $r.title }}</a>,&rdquo; {{ $r.venue }}, {{ $r.date }}.
+    {{- else }}
+      <span class="rnic-ref-kind">{{ cond (eq $r.kind "preprint") "Preprint" (cond (eq $r.kind "spec") "Standard" "Paper") }}</span>
+      {{ $r.authors }}, &ldquo;<a href="{{ $r.url }}">{{ $r.title }}</a>,&rdquo; {{ if eq $r.kind "paper" }}in {{ end }}{{ $r.venue }}, {{ $r.year }}.
+      {{- with $r.doi }} <a href="https://doi.org/{{ . }}">doi:{{ . }}</a>{{ end }}
+    {{- end }}
+  </li>
+{{- end }}
+</ol>

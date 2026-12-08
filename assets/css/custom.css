@@ -299,3 +299,34 @@ pre.rnic-cite-text {
   font-size: 0.8rem;
   opacity: 0.7;
 }
+
+/* Inline citations: quiet enough not to break the sentence, a link so the
+   reader lands on the exact entry. */
+.rnic-ref {
+  font-size: 0.85em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.rnic-refs {
+  font-size: 0.92rem;
+  padding-left: 1.6rem;
+}
+.rnic-refs li {
+  margin: 0.45rem 0;
+  scroll-margin-top: 6rem;
+}
+.rnic-refs li:target {
+  background: rgb(250 204 21 / 0.18);
+  border-radius: 0.25rem;
+}
+.rnic-ref-kind {
+  display: inline-block;
+  margin-right: 0.4rem;
+  padding: 0 0.35rem;
+  border: 1px solid currentColor;
+  border-radius: 0.25rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}

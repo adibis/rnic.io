@@ -1,0 +1,10 @@
+# The book's bibliography. Chapters cite entries by key with
+# {{< cite "key" "locator" >}}; {{< references >}} lists, in citation order,
+# only what that chapter cites. An unknown key fails the build.
+#
+# Every entry was checked against the source itself (paper PDF, the patent's
+# full text, the kernel tree at the tag named), not against a search snippet.
+# Kernel entries pin a release tag and a line range, so the link keeps
+# pointing at the code the chapter describes.
+#
+# kind: paper | preprint | patent | kernel | spec

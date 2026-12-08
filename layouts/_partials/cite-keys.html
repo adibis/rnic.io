@@ -1,0 +1,9 @@
+{{- /* The chapter's citation keys in first-cited order, read from the source
+     so the inline numbers and the references list agree without any state
+     carried between shortcode calls. */ -}}
+{{- $keys := slice -}}
+{{- range findRESubmatch `\{\{<\s*cite\s+"([^"]+)"` .RawContent -}}
+  {{- $k := index . 1 -}}
+  {{- if not (in $keys $k) }}{{ $keys = $keys | append $k }}{{ end -}}
+{{- end -}}
+{{- return $keys -}}

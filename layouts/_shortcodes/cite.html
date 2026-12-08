@@ -1,0 +1,9 @@
+{{- /* {{< cite "key" "p. 6" >}}: a numbered citation linking to the entry
+     in this chapter's references list. */ -}}
+{{- $key := .Get 0 -}}
+{{- $ref := index site.Data.refs $key -}}
+{{- if not $ref }}{{ errorf "%s: unknown citation key %q (add it to data/refs.yaml)" .Position $key }}{{ end -}}
+{{- $n := 0 -}}
+{{- range $i, $k := partial "cite-keys.html" .Page }}{{ if eq $k $key }}{{ $n = add $i 1 }}{{ end }}{{ end -}}
+<a class="rnic-ref" href="#ref-{{ $key }}" title="{{ $ref.title }}">[{{ $n }}{{ with .Get 1 }}, {{ . }}{{ end }}]</a>
+{{- /**/ -}}
