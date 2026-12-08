@@ -255,6 +255,24 @@ rdmacore-async-events:
   tag: "v66.0"
   lines: [45, 97]
 
+us7620057:
+  kind: patent
+  authors: "E. Aloni and R. Shalom"
+  title: "Cache line replacement with zero latency"
+  venue: "U.S. Patent 7,620,057, assigned to Broadcom"
+  year: 2009
+  date: "Nov. 17, 2009"
+  url: "https://patents.google.com/patent/US7620057B1/en"
+
+us20210359955:
+  kind: patent
+  authors: "M. Musleh, T. Hurson, P. Yebenes Segura, et al."
+  title: "Cache allocation system"
+  venue: "U.S. Patent Application 2021/0359955 A1, assigned to Intel"
+  year: 2021
+  date: "Nov. 18, 2021"
+  url: "https://patents.google.com/patent/US20210359955A1/en"
+
 linux-mlx5-create-qp:
   kind: kernel
   title: "mlx5_qpc_create_qp(): QP number from the CREATE_QP response"
