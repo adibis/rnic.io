@@ -67,6 +67,13 @@ csaud-arxiv26:
   venue: "arXiv:2606.20582"
   year: 2026
   url: "https://arxiv.org/abs/2606.20582"
+justitia-arxiv19:
+  kind: preprint
+  authors: "Y. Zhang, Y. Tan, B. Stephens, and M. Chowdhury"
+  title: "RDMA Performance Isolation With Justitia"
+  venue: "arXiv:1905.04437"
+  year: 2019
+  url: "https://arxiv.org/abs/1905.04437"
 
 # ---------------------------------------------------------------- patents
 us7152122:
