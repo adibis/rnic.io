@@ -208,6 +208,14 @@ linux-rxe-hdr-check:
   lines: [135, 180]
   driver: "rxe driver, Soft-RoCE: the kernel's software RoCEv2"
 
+linux-rxe-qp-reset:
+  kind: kernel
+  title: "rxe_qp_reset()"
+  path: "drivers/infiniband/sw/rxe/rxe_qp.c"
+  tag: "v7.3"
+  lines: [563, 601]
+  driver: "rxe driver, Soft-RoCE: the kernel's software RoCEv2"
+
 linux-hns-mhop:
   kind: kernel
   title: "hns_roce_check_whether_mhop()"
