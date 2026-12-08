@@ -28,7 +28,7 @@ A Work Queue Element (WQE) is, architecturally, nothing more exotic than a comma
 
 ## Block diagram
 
-![The software-facing Work Request's full field list -- WR ID, chain pointer, opcode, SGE list, a remote addr/rkey field that's the destination for a WRITE but the source for a READ, the immediate-data/invalidate-rkey union, and the four flags (fence, signal, solicit, inline) each broken out with a one-line role -- translating into a real RNIC's dense four-field on-chip control segment (opcode, a folded data-segment-count field, flags, vendor metadata, with a 6-bit data-segment count capping a WQE at 63 segments), which then forks on the inline flag and the 28-byte threshold together into either an inline payload carried in the WQE itself or a separate DMA read.](/images/tx/01-the-wqe-and-the-send-queue-descriptor-block.svg)
+![The software-facing Work Request's full field list -- WR ID, chain pointer, opcode, SGE list, a remote addr/rkey field that's the destination for a WRITE but the source for a READ, the immediate-data/invalidate-rkey union, and the four flags (fence, signal, solicit, inline) each broken out with a one-line role -- translating into a real RNIC's dense four-field on-chip control segment (opcode, a folded data-segment-count field, flags, vendor metadata, with a 6-bit size field counting 16-byte units, capping a WQE at 63 of them), which then forks on the inline flag and the 28-byte threshold together into either an inline payload carried in the WQE itself or a separate DMA read.](/images/tx/01-the-wqe-and-the-send-queue-descriptor-block.svg)
 
 ## Deep walkthrough
 

@@ -73,12 +73,12 @@ text { font-family: 'Tecnico Fino', 'IBM Plex Mono', ui-monospace, Menlo, monosp
 <rect x="210" y="350" width="110" height="30" fill="#2b2d31" stroke="#949ca8"/>
 <text x="265" y="369" font-size="8" fill="#949ca8" text-anchor="middle">opcode</text>
 <rect x="330" y="350" width="110" height="30" fill="#2b2d31" stroke="#949ca8"/>
-<text x="385" y="369" font-size="8" fill="#949ca8" text-anchor="middle">seg. count</text>
+<text x="385" y="369" font-size="8" fill="#949ca8" text-anchor="middle">WQE size</text>
 <rect x="450" y="350" width="110" height="30" fill="#2b2d31" stroke="#949ca8"/>
 <text x="505" y="369" font-size="8" fill="#949ca8" text-anchor="middle">flags</text>
 <rect x="570" y="350" width="110" height="30" fill="#2b2d31" stroke="#949ca8"/>
 <text x="625" y="369" font-size="8" fill="#949ca8" text-anchor="middle">vendor meta</text>
-<text x="385" y="388" font-size="7" fill="#949ca8" text-anchor="middle">DS count: 6 bits, max 63 segments</text>
+<text x="385" y="388" font-size="7" fill="#949ca8" text-anchor="middle">size: 6 bits of 16-byte units, max 63</text>
 
 <line x1="450" y1="406" x2="450" y2="438" stroke="#949ca8" stroke-width="1.5" marker-end="url(#arrWD1)"/>
 <text x="620" y="422" font-size="9" fill="#949ca8" text-anchor="start">inline flag + payload size</text>
