@@ -1544,3 +1544,21 @@ linux-rxe-ip-tos:
   lines: [312, 386]
   must: ["iph->tos\t=\ttos;", "av->grh.traffic_class, av->grh.hop_limit, df, xnet);"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-mlx5-np-params:
+  kind: kernel
+  title: "struct mlx5_ifc_cong_control_r_roce_ecn_np_bits: the notification point's settings"
+  path: "include/linux/mlx5/mlx5_ifc.h"
+  tag: "v7.3"
+  lines: [2478, 2490]
+  must: ["u8         min_time_between_cnps[0x20];", "u8         cnp_dscp[0x6];", "u8         cnp_802p_prio[0x3];"]
+  driver: "mlx5 driver, NVIDIA ConnectX"
+
+linux-ib-opcode-cnp:
+  kind: kernel
+  title: "IB_OPCODE_CNP: the CNP transport class"
+  path: "include/rdma/ib_pack.h"
+  tag: "v7.3"
+  lines: [51, 60]
+  must: ["IB_OPCODE_CNP                               = 0x80,"]
+  driver: "the kernel's InfiniBand packet definitions"
