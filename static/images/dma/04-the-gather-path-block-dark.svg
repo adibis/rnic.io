@@ -56,5 +56,5 @@ text { font-family: 'Tecnico Fino', 'IBM Plex Mono', ui-monospace, Menlo, monosp
 
 <path d="M370,281 L705,281 L705,140" fill="none" stroke="#8db7ce" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrGP1)"/>
 
-<text x="450" y="330" font-size="9" fill="#949ca8" text-anchor="middle">Each SGE segment carries its own lkey -- a single operation can span up to 63 segments, each resolved independently.</text>
+<text x="450" y="330" font-size="9" fill="#949ca8" text-anchor="middle">Each SGE segment carries its own lkey and is resolved independently -- on mlx5 a whole WQE is capped at 63 16-byte units.</text>
 </svg>
