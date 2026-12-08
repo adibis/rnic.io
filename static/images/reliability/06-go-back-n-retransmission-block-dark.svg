@@ -40,8 +40,8 @@ text { font-family: 'Tecnico Fino', 'IBM Plex Mono', ui-monospace, Menlo, monosp
 
 <line x1="230" y1="192" x2="230" y2="220" stroke="#ce8d8d" stroke-width="1.5" marker-end="url(#arrGB1)"/>
 <rect x="130" y="222" width="600" height="40" rx="6" fill="#492727" stroke="#ce8d8d" stroke-width="1.5"/>
-<text x="430" y="246" font-size="9" font-weight="500" fill="#ce8d8d" text-anchor="middle">requester rebuilds N+2 through N+k from the Replay Buffer and retransmits every one</text>
+<text x="430" y="246" font-size="9" font-weight="500" fill="#ce8d8d" text-anchor="middle">requester rebuilds N+2 through N+k from its held state and retransmits every one</text>
 
-<text x="440" y="300" font-size="9" fill="#949ca8" text-anchor="middle">The cost is real, wasted bandwidth on packets that may not have needed resending -- the trade this book's</text>
-<text x="440" y="313" font-size="9" fill="#949ca8" text-anchor="middle">reliability engine makes against a per-QP reorder buffer sized for the rare case (see PSN Check's design rationale).</text>
+<text x="440" y="300" font-size="9" fill="#949ca8" text-anchor="middle">The cost is real, wasted bandwidth on packets that may not have needed resending -- the trade the specification</text>
+<text x="440" y="313" font-size="9" fill="#949ca8" text-anchor="middle">makes against per-QP reorder state; SRNIC measured it, and built selective repeat instead (see PSN Check).</text>
 </svg>
