@@ -10,11 +10,12 @@ text { font-family: 'Tecnico Fino', 'IBM Plex Mono', ui-monospace, Menlo, monosp
   <marker id="arrRS1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4338ca"/></marker>
 </defs>
 
-<text x="450" y="22" font-size="15" font-weight="500" fill="#0f172a" text-anchor="middle">One Message, Four Packets: the Context Advancing Over Time</text>
+<text x="450" y="22" font-size="15" font-weight="500" fill="#0f172a" text-anchor="middle">One 400-Byte Message at a 128-Byte Path MTU: the Context Advancing</text>
 
 <text x="70" y="55" font-size="10" font-weight="500" fill="#0369a1" text-anchor="middle">FIRST</text>
 <rect x="20" y="65" width="100" height="30" rx="5" fill="#f0f9ff" stroke="#0369a1" stroke-width="1.4"/>
-<text x="70" y="85" font-size="8.5" fill="#0369a1" text-anchor="middle">RETH: addr A, len 400</text>
+<text x="70" y="78" font-size="8.5" fill="#0369a1" text-anchor="middle">RETH: addr A, len 400</text>
+<text x="70" y="90" font-size="8" fill="#0369a1" text-anchor="middle">+ 128 bytes payload</text>
 
 <text x="220" y="55" font-size="10" font-weight="500" fill="#4338ca" text-anchor="middle">MIDDLE</text>
 <rect x="170" y="65" width="100" height="30" rx="5" fill="#eef2ff" stroke="#4338ca" stroke-width="1.4"/>
@@ -26,7 +27,7 @@ text { font-family: 'Tecnico Fino', 'IBM Plex Mono', ui-monospace, Menlo, monosp
 
 <text x="520" y="55" font-size="10" font-weight="500" fill="#b45309" text-anchor="middle">LAST</text>
 <rect x="470" y="65" width="100" height="30" rx="5" fill="#fffbeb" stroke="#df8e1d" stroke-width="1.4"/>
-<text x="520" y="85" font-size="8.5" fill="#b45309" text-anchor="middle">144 bytes payload</text>
+<text x="520" y="85" font-size="8.5" fill="#b45309" text-anchor="middle">16 bytes payload</text>
 
 <line x1="70" y1="98" x2="70" y2="130" stroke="#4338ca" stroke-width="1.3" marker-end="url(#arrRS1)"/>
 <line x1="220" y1="98" x2="220" y2="130" stroke="#4338ca" stroke-width="1.3" marker-end="url(#arrRS1)"/>
@@ -35,16 +36,16 @@ text { font-family: 'Tecnico Fino', 'IBM Plex Mono', ui-monospace, Menlo, monosp
 
 <rect x="20" y="132" width="100" height="46" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
 <text x="70" y="149" font-size="8" fill="#334155" text-anchor="middle">context opens</text>
-<text x="70" y="161" font-size="8" fill="#334155" text-anchor="middle">offset A</text>
-<text x="70" y="172" font-size="8" fill="#334155" text-anchor="middle">remaining 400</text>
+<text x="70" y="161" font-size="8" fill="#334155" text-anchor="middle">offset A+128</text>
+<text x="70" y="172" font-size="8" fill="#334155" text-anchor="middle">remaining 272</text>
 
 <rect x="170" y="132" width="100" height="46" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
-<text x="220" y="149" font-size="8" fill="#334155" text-anchor="middle">offset A+128</text>
-<text x="220" y="161" font-size="8" fill="#334155" text-anchor="middle">remaining 272</text>
+<text x="220" y="149" font-size="8" fill="#334155" text-anchor="middle">offset A+256</text>
+<text x="220" y="161" font-size="8" fill="#334155" text-anchor="middle">remaining 144</text>
 
 <rect x="320" y="132" width="100" height="46" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
-<text x="370" y="149" font-size="8" fill="#334155" text-anchor="middle">offset A+256</text>
-<text x="370" y="161" font-size="8" fill="#334155" text-anchor="middle">remaining 144</text>
+<text x="370" y="149" font-size="8" fill="#334155" text-anchor="middle">offset A+384</text>
+<text x="370" y="161" font-size="8" fill="#334155" text-anchor="middle">remaining 16</text>
 
 <rect x="470" y="132" width="100" height="46" rx="5" fill="#fffbeb" stroke="#df8e1d" stroke-width="1.5"/>
 <text x="520" y="149" font-size="8" font-weight="500" fill="#b45309" text-anchor="middle">remaining 0</text>
@@ -57,8 +58,8 @@ text { font-family: 'Tecnico Fino', 'IBM Plex Mono', ui-monospace, Menlo, monosp
 <text x="730" y="127" font-size="8" fill="#64748b" text-anchor="middle">on exactly this same shape,</text>
 <text x="730" y="139" font-size="8" fill="#64748b" text-anchor="middle">completely independently --</text>
 <text x="730" y="151" font-size="8" fill="#64748b" text-anchor="middle">see the static comparison</text>
-<text x="730" y="163" font-size="8" fill="#64748b" text-anchor="middle">in the Locator diagram above</text>
+<text x="730" y="163" font-size="8" fill="#64748b" text-anchor="middle">in the block diagram above</text>
 
-<text x="450" y="215" font-size="9" fill="#64748b" text-anchor="middle">Only two fields change, by the same amount, on every packet after FIRST -- there is nothing here to search,</text>
+<text x="450" y="215" font-size="9" fill="#64748b" text-anchor="middle">Only two fields change, by the same amount, on every packet, FIRST included -- there is nothing here to search,</text>
 <text x="450" y="228" font-size="9" fill="#64748b" text-anchor="middle">only a position to advance until the remaining-length counter reaches exactly zero.</text>
 </svg>
