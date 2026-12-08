@@ -45,7 +45,7 @@ System IOMMU / SMMU is drawn the same way Host Memory Descriptor Rings and Host:
 
 **What "transparent" doesn't mean: free.** Transparency here describes this engine's own architecture, not the cost of what's happening underneath it. A retranslation that this engine has no way to observe can still take real time and can still fail -- [IOTLB Misses and the Latency This Engine Can't See](/system-iommu/iotlb-miss-latency), immediately next, is what that actually costs. [ATS: Caching a Translation Locally](/system-iommu/ats-local-caching) is the one real mechanism that trades this section's default transparency for visibility, on request.
 
-**A resource this book's own multi-instance question doesn't reach.** [Multi-QP Burst Arbitration](/dma/multi-qp-burst-arbitration) already covers contention for this engine's own concurrent-transfer capacity. Whatever queueing or contention exists inside a system-level IOMMU or SMMU's own translation hardware -- shared, in a real deployment, across every device on the bus, not just this one RNIC -- is a different resource this engine has no visibility into and this book doesn't extend its own arbitration treatment to cover.
+**A resource this book's own multi-instance question doesn't reach.** [Multi-QP Burst Arbitration](/dma/multi-qp-burst-arbitration) already covers contention for this engine's own concurrent-transfer capacity. Whatever queueing or contention exists inside a system-level IOMMU or SMMU's own translation hardware -- possibly shared across every device behind it; Neugebauer et al. list whether IOTLB entries are shared between devices as an open question {{< cite "neugebauer-sigcomm18" "p. 13" >}} -- is a different resource this engine has no visibility into and this book doesn't extend its own arbitration treatment to cover.
 
 ## Interface reference
 
@@ -59,5 +59,6 @@ System IOMMU / SMMU is drawn the same way Host Memory Descriptor Rings and Host:
 
 ## References
 
-- PCI-SIG, *PCI Express Base Specification*, Address Translation Services (ATS) extension (introduced PCIe 4.0) -- governs the one opt-in mechanism, covered in [ATS: Caching a Translation Locally](/system-iommu/ats-local-caching), that changes this chapter's default transparency.
-- No IBTA or RoCEv2 standard governs system-level address translation at all -- it is host/root-complex architecture, entirely outside RDMA's own wire-level or QP-level scope. This chapter's own claims are architectural reasoning about the RNIC-facing half of a boundary those standards never address, not a citation to either standard.
+System-level translation is PCI-SIG and host-architecture territory; no IBTA or RoCEv2 standard addresses it, so this chapter's transparency claim is architectural reasoning about the RNIC's side of that boundary. The one opt-in mechanism, ATS, is cited in [ATS: Caching a Translation Locally](/system-iommu/ats-local-caching).
+
+{{< references >}}
