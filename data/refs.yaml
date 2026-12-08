@@ -1971,3 +1971,12 @@ linux-roce-grh-required:
   lines: [474, 483]
   must: ["ah_attr->type == RDMA_AH_ATTR_TYPE_ROCE) &&", "!(ah_attr->ah_flags & IB_AH_GRH))"]
   driver: "RDMA core"
+
+linux-ib-opcodes:
+  kind: kernel
+  title: "IB_OPCODE_SEND_FIRST through IB_OPCODE_ATOMIC_WRITE"
+  path: "include/rdma/ib_pack.h"
+  tag: "v7.3"
+  lines: [63, 88]
+  must: ["IB_OPCODE_SEND_FIRST                        = 0x00,", "IB_OPCODE_RDMA_READ_REQUEST                 = 0x0c,", "IB_OPCODE_SEND_ONLY_WITH_INVALIDATE         = 0x17,", "IB_OPCODE_FLUSH                             = 0x1C,", "IB_OPCODE_ATOMIC_WRITE                      = 0x1D,"]
+  driver: "RDMA core"
