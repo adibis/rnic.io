@@ -152,6 +152,14 @@ linux-qp-state-table:
   lines: [1460, 1763]
   driver: "RDMA core, shared by every RNIC driver"
 
+linux-modify-qp-is-ok:
+  kind: kernel
+  title: "ib_modify_qp_is_ok()"
+  path: "drivers/infiniband/core/verbs.c"
+  tag: "v7.3"
+  lines: [1765, 1788]
+  driver: "RDMA core, shared by every RNIC driver"
+
 linux-mlx4-bitmap-alloc:
   kind: kernel
   title: "mlx4_bitmap_alloc()"
@@ -166,6 +174,14 @@ linux-mlx4-qp-zones:
   path: "drivers/net/ethernet/mellanox/mlx4/qp.c"
   tag: "v7.3"
   lines: [548, 737]
+  driver: "mlx4 driver, NVIDIA/Mellanox ConnectX-3"
+
+linux-mlx4-reserve-range:
+  kind: kernel
+  title: "__mlx4_qp_reserve_range()"
+  path: "drivers/net/ethernet/mellanox/mlx4/qp.c"
+  tag: "v7.3"
+  lines: [224, 250]
   driver: "mlx4 driver, NVIDIA/Mellanox ConnectX-3"
 
 linux-rxe-pool-add:
