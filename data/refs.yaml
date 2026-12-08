@@ -1356,3 +1356,20 @@ linux-rxe-retry-timeout:
   lines: [753, 800]
   must: ["qp->comp.retry_cnt--", "some timeouts are", "wqe->status = IB_WC_RETRY_EXC_ERR"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+rdmacore-post-send-reuse:
+  kind: rdmacore
+  title: "When a send's buffers may be reused (IBV_SEND_INLINE)"
+  path: "libibverbs/man/ibv_post_send.3"
+  tag: "v66.0"
+  lines: [158, 168]
+  must: ["can only be safely reused after WR the", "IBV_SEND_INLINE flag was set, the buffer can be reused immediately"]
+
+linux-rxe-comp-check-psn:
+  kind: kernel
+  title: "check_psn() in the completer"
+  path: "drivers/infiniband/sw/rxe/rxe_comp.c"
+  tag: "v7.3"
+  lines: [175, 216]
+  must: ["check to see if response is past the oldest WQE", "return COMPST_COMP_WQE"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
