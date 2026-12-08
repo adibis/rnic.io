@@ -421,6 +421,15 @@ linux-mlx4-reg-user-mr:
   must: ["mlx4_ib_umem_write_mtt", "mlx4_mr_enable", "mlx4_ib_umem_calc_optimal_mtt_size", "mr->ibmr.rkey = mr->ibmr.lkey = mr->mmr.key"]
   driver: "mlx4 driver, NVIDIA/Mellanox ConnectX-3"
 
+linux-mlx4-mtt-mpt-tables:
+  kind: kernel
+  title: "mtt_table and dmpt_table sized by num_mtts and num_mpts"
+  path: "drivers/net/ethernet/mellanox/mlx4/main.c"
+  tag: "v7.3"
+  lines: [1717, 1735]
+  must: ["num_mtts", "num_mpts"]
+  driver: "mlx4 driver, NVIDIA/Mellanox ConnectX-3"
+
 linux-mlx5-mkey-variant:
   kind: kernel
   title: "assign_mkey_variant()"
@@ -446,6 +455,24 @@ linux-rxe-mr-init:
   tag: "v7.3"
   lines: [12, 59]
   must: ["get_random_bytes", "index << 8", "mr->rkey = mr->ibmr.rkey = key"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-lookup-mr:
+  kind: kernel
+  title: "lookup_mr()"
+  path: "drivers/infiniband/sw/rxe/rxe_mr.c"
+  tag: "v7.3"
+  lines: [702, 722]
+  must: ["key >> 8", "mr->rkey != key", "mr_pd(mr) != pd"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-check-rkey:
+  kind: kernel
+  title: "check_rkey()"
+  path: "drivers/infiniband/sw/rxe/rxe_resp.c"
+  tag: "v7.3"
+  lines: [463, 612]
+  must: ["use the stored value of mr", "mr_check_range", "lookup_mr"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
 
 rdmacore-optional-access:
