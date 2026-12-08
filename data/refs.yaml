@@ -551,6 +551,15 @@ rdmacore-optional-access:
   lines: [2676, 2683]
   must: ["masked"]
 
+linux-mlx5-dereg-order:
+  kind: kernel
+  title: "mlx5r_handle_mkey_cleanup() before ib_umem_release()"
+  path: "drivers/infiniband/hw/mlx5/mr.c"
+  tag: "v7.3"
+  lines: [1482, 1495]
+  must: ["Stop DMA"]
+  driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
+
 linux-rxe-req-loc-prot:
   kind: kernel
   title: "IB_WC_LOC_PROT_ERR from finish_packet()"
