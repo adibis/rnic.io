@@ -87,6 +87,24 @@ us8804752:
   date: "Aug. 12, 2014"
   url: "https://patents.google.com/patent/US8804752B2/en"
 
+us7631106:
+  kind: patent
+  authors: "D. Goldenberg, E. Rond, and T. Ben-David"
+  title: "Prefetching of receive queue descriptors"
+  venue: "U.S. Patent 7,631,106, assigned to Mellanox Technologies"
+  year: 2009
+  date: "Dec. 8, 2009"
+  url: "https://patents.google.com/patent/US7631106B2/en"
+
+us11388263:
+  kind: patent
+  authors: "D. D. Levi, D. Marcovitch, L. Narkis, and A. Urman"
+  title: "Packet transmission using scheduled prefetching"
+  venue: "U.S. Patent 11,388,263, assigned to Mellanox Technologies"
+  year: 2022
+  date: "Jul. 12, 2022"
+  url: "https://patents.google.com/patent/US11388263B2/en"
+
 # ---------------------------------------------------------------- Linux kernel (v7.3)
 linux-mlx4-qp-icm:
   kind: kernel
