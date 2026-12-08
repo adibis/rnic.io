@@ -224,6 +224,14 @@ linux-hns-mhop:
   lines: [48, 82]
   driver: "hns_roce driver, HiSilicon"
 
+linux-hns-hem-types:
+  kind: kernel
+  title: "HEM_TYPE_QPC through HEM_TYPE_QPC_TIMER"
+  path: "drivers/infiniband/hw/hns/hns_roce_hem.h"
+  tag: "v7.3"
+  lines: [38, 58]
+  driver: "hns_roce driver, HiSilicon"
+
 linux-hns-eq-table:
   kind: kernel
   title: "hns_roce_v2_init_eq_table()"
@@ -280,6 +288,14 @@ us20210359955:
   year: 2021
   date: "Nov. 18, 2021"
   url: "https://patents.google.com/patent/US20210359955A1/en"
+
+cummings-snug08:
+  kind: paper
+  authors: "C. E. Cummings"
+  title: "Clock Domain Crossing (CDC) Design & Verification Techniques Using SystemVerilog"
+  venue: "SNUG Boston"
+  year: 2008
+  url: "https://www.paradigm-works.com/technical-library?term=clock+domain+crossing+%28cdc%29+design+%26+verification+techniques+using+systemverilog"
 
 linux-mlx5-create-qp:
   kind: kernel
