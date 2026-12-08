@@ -1989,3 +1989,12 @@ linux-rxe-invalidate-mr:
   lines: [724, 760]
   must: ["if (atomic_read(&mr->num_mw) > 0) {", "if (unlikely(mr->ibmr.type != IB_MR_TYPE_MEM_REG)) {"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-rc-write-opcodes:
+  kind: kernel
+  title: "rxe_opcode[]: the headers each RC write opcode carries"
+  path: "drivers/infiniband/sw/rxe/rxe_opcode.c"
+  tag: "v7.3"
+  lines: [118, 260]
+  must: ["[IB_OPCODE_RC_RDMA_WRITE_LAST_WITH_IMMEDIATE]\t\t= {", ".length = RXE_BTH_BYTES + RXE_IMMDT_BYTES,", ".length = RXE_BTH_BYTES + RXE_IMMDT_BYTES + RXE_RETH_BYTES,"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
