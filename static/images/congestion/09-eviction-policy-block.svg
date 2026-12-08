@@ -20,13 +20,13 @@ text { font-family: 'Tecnico Fino', 'IBM Plex Mono', ui-monospace, Menlo, monosp
 <line x1="520" y1="88" x2="680" y2="120" stroke="#334155" stroke-width="1.3" marker-end="url(#arrEVP1)"/>
 
 <rect x="60" y="120" width="320" height="55" rx="6" fill="#f0f9ff" stroke="#0369a1" stroke-width="1.5"/>
-<text x="220" y="140" font-size="10" font-weight="500" fill="#0369a1" text-anchor="middle">Shape B: no working set</text>
+<text x="220" y="140" font-size="10" font-weight="500" fill="#0369a1" text-anchor="middle">Every entry resident</text>
 <text x="220" y="155" font-size="8.5" fill="#0369a1" text-anchor="middle">every QP resident -- nothing pressured,</text>
 <text x="220" y="168" font-size="8.5" fill="#0369a1" text-anchor="middle">this chapter has no subject</text>
 
 <rect x="520" y="120" width="320" height="55" rx="6" fill="#fffbeb" stroke="#df8e1d" stroke-width="1.5"/>
-<text x="680" y="140" font-size="10" font-weight="500" fill="#b45309" text-anchor="middle">Shape A: bounded working set</text>
-<text x="680" y="155" font-size="8.5" fill="#b45309" text-anchor="middle">round-robin / weighted / priority,</text>
+<text x="680" y="140" font-size="10" font-weight="500" fill="#b45309" text-anchor="middle">Working set, or limited flows only</text>
+<text x="680" y="155" font-size="8.5" fill="#b45309" text-anchor="middle">recency / priority / still rate limited?</text>
 <text x="680" y="168" font-size="8.5" fill="#b45309" text-anchor="middle">fixed or programmable -- same as QP Cache's</text>
 
 <text x="450" y="205" font-size="9" fill="#64748b" text-anchor="middle">This chapter reasons through the right column conditionally -- no source confirms which column is real.</text>
