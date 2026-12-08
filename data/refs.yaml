@@ -143,3 +143,51 @@ linux-bnxt-qplib-ctx:
   tag: "v7.3"
   lines: [296, 310]
   driver: "bnxt_re driver, Broadcom NetXtreme-E"
+
+linux-qp-state-table:
+  kind: kernel
+  title: "qp_state_table[][]"
+  path: "drivers/infiniband/core/verbs.c"
+  tag: "v7.3"
+  lines: [1460, 1763]
+  driver: "RDMA core, shared by every RNIC driver"
+
+linux-ib-qp-attr:
+  kind: kernel
+  title: "struct ib_qp_attr"
+  path: "include/rdma/ib_verbs.h"
+  tag: "v7.3"
+  lines: [1325, 1353]
+  driver: "RDMA core, shared by every RNIC driver"
+
+linux-rxe-check-resource:
+  kind: kernel
+  title: "check_resource()"
+  path: "drivers/infiniband/sw/rxe/rxe_resp.c"
+  tag: "v7.3"
+  lines: [336, 360]
+  driver: "rxe driver, Soft-RoCE: the kernel's software RoCEv2"
+
+linux-rxe-class-c:
+  kind: kernel
+  title: "rxe_receiver(): RC class C errors, and do_class_ac_error()"
+  path: "drivers/infiniband/sw/rxe/rxe_resp.c"
+  tag: "v7.3"
+  lines: [1457, 1660]
+  driver: "rxe driver, Soft-RoCE: the kernel's software RoCEv2"
+
+linux-rxe-bth:
+  kind: kernel
+  title: "BTH_QPN_MASK and BTH_PSN_MASK"
+  path: "drivers/infiniband/sw/rxe/rxe_hdr.h"
+  tag: "v7.3"
+  lines: [79, 82]
+  driver: "rxe driver, Soft-RoCE: the kernel's software RoCEv2"
+
+rdmamojo-async-event:
+  kind: doc
+  authors: "D. Barak"
+  title: "ibv_get_async_event()"
+  venue: "RDMAmojo"
+  year: 2012
+  url: "https://www.rdmamojo.com/2012/08/11/ibv_get_async_event/"
