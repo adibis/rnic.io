@@ -372,6 +372,15 @@ redmark-sec21:
   year: 2021
   url: "https://www.usenix.org/conference/usenixsecurity21/presentation/rothenberger"
 
+swiftrdma-apnet25:
+  kind: paper
+  authors: "Y. Huang, Y. Qiu, Y. Xiao, A. Bhatnagar, S. Ratnasamy, and A. Chen"
+  title: "Exposing RDMA NIC Resources for Software-Defined Scheduling"
+  venue: "Proc. 9th Asia-Pacific Workshop on Networking (APNet)"
+  year: 2025
+  doi: "10.1145/3735358.3735359"
+  url: "https://huangyibo.github.io/files/apnet2025-SwiftRDMA.pdf"
+
 rfc5040:
   kind: spec
   authors: "R. Recio, B. Metzler, P. Culley, J. Hilland, and D. Garcia"
