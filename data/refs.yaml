@@ -1427,3 +1427,12 @@ linux-rxe-duplicate:
   lines: [1346, 1440]
   must: ["send_ack(qp, AETH_ACK_UNLIMITED, prev_psn)", "Find the operation in our list of responder resources.", "Resource not found. Class D error. Drop the request."]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-requester-retry:
+  kind: kernel
+  title: "rxe_requester(): a pending retry rewinds before the next WQE is taken"
+  path: "drivers/infiniband/sw/rxe/rxe_req.c"
+  tag: "v7.3"
+  lines: [642, 701]
+  must: ["if (unlikely(qp->req.need_retry && !qp->req.wait_for_rnr_timer)) {", "wqe = req_next_wqe(qp);"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
