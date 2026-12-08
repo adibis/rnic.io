@@ -541,3 +541,28 @@ rdmacore-optional-access:
   tag: "v66.0"
   lines: [2676, 2683]
   must: ["masked"]
+
+linux-rxe-req-loc-prot:
+  kind: kernel
+  title: "IB_WC_LOC_PROT_ERR from finish_packet()"
+  path: "drivers/infiniband/sw/rxe/rxe_req.c"
+  tag: "v7.3"
+  lines: [797, 813]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-comp-read:
+  kind: kernel
+  title: "do_read() and do_atomic()"
+  path: "drivers/infiniband/sw/rxe/rxe_comp.c"
+  tag: "v7.3"
+  lines: [357, 393]
+  must: ["IB_WC_LOC_PROT_ERR", "IB_ACCESS_LOCAL_WRITE"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-comp-nak:
+  kind: kernel
+  title: "AETH_NAK_REM_ACC_ERR to IB_WC_REM_ACCESS_ERR"
+  path: "drivers/infiniband/sw/rxe/rxe_comp.c"
+  tag: "v7.3"
+  lines: [320, 340]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
