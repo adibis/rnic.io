@@ -1980,3 +1980,12 @@ linux-ib-opcodes:
   lines: [63, 88]
   must: ["IB_OPCODE_SEND_FIRST                        = 0x00,", "IB_OPCODE_RDMA_READ_REQUEST                 = 0x0c,", "IB_OPCODE_SEND_ONLY_WITH_INVALIDATE         = 0x17,", "IB_OPCODE_FLUSH                             = 0x1C,", "IB_OPCODE_ATOMIC_WRITE                      = 0x1D,"]
   driver: "RDMA core"
+
+linux-rxe-invalidate-mr:
+  kind: kernel
+  title: "rxe_invalidate_mr(): which keys a send with invalidate may retire"
+  path: "drivers/infiniband/sw/rxe/rxe_mr.c"
+  tag: "v7.3"
+  lines: [724, 760]
+  must: ["if (atomic_read(&mr->num_mw) > 0) {", "if (unlikely(mr->ibmr.type != IB_MR_TYPE_MEM_REG)) {"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
