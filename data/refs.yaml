@@ -1562,3 +1562,12 @@ linux-ib-opcode-cnp:
   lines: [51, 60]
   must: ["IB_OPCODE_CNP                               = 0x80,"]
   driver: "the kernel's InfiniBand packet definitions"
+
+linux-rxe-unknown-opcode:
+  kind: kernel
+  title: "rxe_rcv(): an opcode with no rxe_opcode[] entry is dropped"
+  path: "drivers/infiniband/sw/rxe/rxe_recv.c"
+  tag: "v7.3"
+  lines: [316, 343]
+  must: ["Unknown opcodes have a zero-initialized rxe_opcode[] entry", "goto drop;"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
