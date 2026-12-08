@@ -31,12 +31,12 @@ text { font-family: 'Tecnico Fino', 'IBM Plex Mono', ui-monospace, Menlo, monosp
 <text x="655" y="48" font-size="11" font-weight="500" fill="#0369a1" text-anchor="middle">B: fully resident, no miss path</text>
 <rect x="530" y="60" width="250" height="50" rx="6" fill="#f0f9ff" stroke="#0369a1" stroke-width="1.5"/>
 <text x="655" y="80" font-size="10" font-weight="500" fill="#0369a1" text-anchor="middle">One on-chip structure</text>
-<text x="655" y="95" font-size="8.5" fill="#0369a1" text-anchor="middle">every QP's rate-limiter entry, always resident</text>
+<text x="655" y="95" font-size="8.5" fill="#0369a1" text-anchor="middle">every QP's entry, or only limited flows', always resident</text>
 
-<text x="655" y="130" font-size="9" fill="#64748b" text-anchor="middle">Applies if five small fields per QP is cheap enough in aggregate</text>
+<text x="655" y="130" font-size="9" fill="#64748b" text-anchor="middle">Applies if entries are few or small enough in aggregate</text>
 
 <rect x="150" y="160" width="600" height="60" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
-<text x="450" y="182" font-size="9.5" fill="#334155" text-anchor="middle">Rough estimate, not a sourced figure: a few dozen bytes per QP x QP count in the</text>
-<text x="450" y="198" font-size="9.5" fill="#334155" text-anchor="middle">hundreds of thousands stays in the low single-digit megabytes -- plausibly small</text>
-<text x="450" y="214" font-size="9.5" fill="#334155" text-anchor="middle">enough for shape B, but no source confirms which shape a real implementation picks.</text>
+<text x="450" y="182" font-size="9.5" fill="#334155" text-anchor="middle">Rough estimate, not a sourced figure: 32 bytes x 100K QPs = 3.2 MB, more than the ~2 MB of</text>
+<text x="450" y="198" font-size="9.5" fill="#334155" text-anchor="middle">on-chip memory SRNIC cites. DCQCN keeps state only for flows being rate limited, which</text>
+<text x="450" y="214" font-size="9.5" fill="#334155" text-anchor="middle">would make B affordable; no source confirms which shape a real implementation picks.</text>
 </svg>
