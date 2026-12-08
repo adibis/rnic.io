@@ -412,6 +412,23 @@ rfc768:
   year: 1980
   url: "https://www.rfc-editor.org/rfc/rfc768"
 
+dcqcn-sigcomm15:
+  kind: paper
+  authors: "Y. Zhu, H. Eran, D. Firestone, C. Guo, M. Lipshteyn, Y. Liron, J. Padhye, S. Raindel, M. Haj Yahia, and M. Zhang"
+  title: "Congestion Control for Large-Scale RDMA Deployments"
+  venue: "Proc. ACM SIGCOMM"
+  year: 2015
+  doi: "10.1145/2785956.2787484"
+  url: "https://conferences.sigcomm.org/sigcomm/2015/pdf/papers/p523.pdf"
+
+voloshin-broadcom23:
+  kind: doc
+  authors: "M. Voloshin, Broadcom"
+  title: "Introduction to Congestion Control for RoCE"
+  venue: "Broadcom white paper NCC-WP103"
+  year: 2023
+  url: "https://docs.broadcom.com/doc/NCC-WP1XX"
+
 ieee-8021qaz:
   kind: spec
   authors: "IEEE"
@@ -1499,3 +1516,13 @@ linux-cma-random-psn:
   lines: [1039, 1041]
   must: ["get_random_bytes(&id_priv->seq_num, sizeof id_priv->seq_num)", "id_priv->seq_num &= 0x00ffffff"]
   driver: "the RDMA connection manager"
+
+# ---------------------------------------------------------------- Congestion
+linux-mlx5-cc-params:
+  kind: kernel
+  title: "mlx5_ib_dbg_cc_name[]: the adapter's congestion-control parameters"
+  path: "drivers/infiniband/hw/mlx5/cong.c"
+  tag: "v7.3"
+  lines: [44, 65]
+  must: ["\"rp_time_reset\"", "\"rp_byte_reset\"", "\"rp_threshold\"", "\"rp_dce_tcp_g\"", "\"np_min_time_between_cnps\""]
+  driver: "mlx5 driver, NVIDIA ConnectX"
