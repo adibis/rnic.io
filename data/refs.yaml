@@ -1373,3 +1373,12 @@ linux-rxe-comp-check-psn:
   lines: [175, 216]
   must: ["check to see if response is past the oldest WQE", "return COMPST_COMP_WQE"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-execute-msn:
+  kind: kernel
+  title: "execute(): the MSN counted once per message, early for a READ"
+  path: "drivers/infiniband/sw/rxe/rxe_resp.c"
+  tag: "v7.3"
+  lines: [1047, 1104]
+  must: ["For RDMA Read we can increment the msn now. See C9-148.", "We successfully processed this new request."]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
