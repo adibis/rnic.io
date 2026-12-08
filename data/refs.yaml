@@ -160,6 +160,14 @@ linux-modify-qp-is-ok:
   lines: [1765, 1788]
   driver: "RDMA core, shared by every RNIC driver"
 
+linux-drain-sq:
+  kind: kernel
+  title: "__ib_drain_sq()"
+  path: "drivers/infiniband/core/verbs.c"
+  tag: "v7.3"
+  lines: [2905, 2939]
+  driver: "RDMA core, shared by every RNIC driver"
+
 linux-mlx4-bitmap-alloc:
   kind: kernel
   title: "mlx4_bitmap_alloc()"
