@@ -651,3 +651,88 @@ linux-rxe-comp-nak:
   tag: "v7.3"
   lines: [320, 340]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+# ---------------------------------------------------------------- TX pipeline
+linux-mlx5-ctrl-seg:
+  kind: kernel
+  title: "struct mlx5_wqe_ctrl_seg"
+  path: "include/linux/mlx5/qp.h"
+  tag: "v7.3"
+  lines: [206, 231]
+  must: ["opmod_idx_opcode", "qpn_ds", "fm_ce_se", "imm", "MLX5_WQE_CTRL_DS_MASK 0x3f", "MLX5_WQE_DS_UNITS 16"]
+  driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
+
+linux-mlx5-ctrl-flags:
+  kind: kernel
+  title: "MLX5_WQE_CTRL_CQ_UPDATE, MLX5_WQE_CTRL_SOLICITED and MLX5_FENCE_MODE"
+  path: "include/linux/mlx5/qp.h"
+  tag: "v7.3"
+  lines: [148, 183]
+  must: ["MLX5_SEND_WQE_DS\t= 16", "MLX5_SEND_WQE_BB\t= 64"]
+  driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
+
+linux-mlx5-data-seg:
+  kind: kernel
+  title: "struct mlx5_wqe_data_seg"
+  path: "include/linux/mlx5/qp.h"
+  tag: "v7.3"
+  lines: [365, 369]
+  must: ["byte_count", "lkey", "addr"]
+  driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
+
+rdmacore-mlx5-post-send-db:
+  kind: rdmacore
+  title: "post_send_db(): doorbell record, then BlueFlame copy or 8-byte doorbell"
+  path: "providers/mlx5/qp.c"
+  tag: "v66.0"
+  lines: [754, 800]
+  must: ["MLX5_SND_DBR", "mlx5_bf_copy", "mmio_write64_be(bf->reg + bf->offset, *(__be64 *)ctrl)", "nreq == 1"]
+
+rdmacore-mlx5-sq-size:
+  kind: rdmacore
+  title: "mlx5_calc_send_wqe() and mlx5_calc_sq_size()"
+  path: "providers/mlx5/verbs.c"
+  tag: "v66.0"
+  lines: [1722, 1808]
+  must: ["max_inline_data", "max_sq_desc_sz"]
+
+rdmacore-post-send:
+  kind: rdmacore
+  title: "IBV_SEND_FENCE through IBV_SEND_IP_CSUM"
+  path: "libibverbs/man/ibv_post_send.3"
+  tag: "v66.0"
+  lines: [143, 168]
+  must: ["The L_Key will not be checked", "Valid only for QPs with Transport Service Type", "can be reused immediately"]
+
+rdmacore-create-qp:
+  kind: rdmacore
+  title: "ibv_qp_cap and max_inline_data"
+  path: "libibverbs/man/ibv_create_qp.3"
+  tag: "v66.0"
+  lines: [37, 46]
+  must: ["max_inline_data"]
+
+rdmamojo-post-send:
+  kind: doc
+  authors: "D. Barak"
+  title: "ibv_post_send()"
+  venue: "RDMAmojo"
+  year: 2013
+  url: "https://www.rdmamojo.com/2013/01/26/ibv_post_send/"
+
+rdmacore-mlx5-post-checks:
+  kind: rdmacore
+  title: "Post-time checks in the mlx5 provider"
+  path: "providers/mlx5/qp.c"
+  tag: "v66.0"
+  lines: [832, 856]
+  must: ["bad opcode", "work queue overflow", "max gs exceeded"]
+
+linux-rxe-post-send-state:
+  kind: kernel
+  title: "The RTS check before Soft-RoCE accepts a send"
+  path: "drivers/infiniband/sw/rxe/rxe_verbs.c"
+  tag: "v7.3"
+  lines: [930, 943]
+  must: ["qp not ready to send", "IB_QPS_RTS"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
