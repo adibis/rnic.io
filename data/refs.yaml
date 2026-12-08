@@ -323,10 +323,11 @@ linux-rxe-check-resource:
 
 linux-rxe-class-c:
   kind: kernel
-  title: "rxe_receiver(): RC class C errors, and do_class_ac_error()"
+  title: "The RC Class C error cases in the responder"
   path: "drivers/infiniband/sw/rxe/rxe_resp.c"
   tag: "v7.3"
-  lines: [1457, 1660]
+  lines: [1646, 1735]
+  must: ["RESPST_ERR_TOO_MANY_RDMA_ATM_REQ", "RESPST_ERR_MISALIGNED_ATOMIC", "AETH_NAK_REM_ACC_ERR", "IB_EVENT_QP_ACCESS_ERR", "Class C"]
   driver: "rxe driver, Soft-RoCE: the kernel's software RoCEv2"
 
 linux-rxe-bth:
