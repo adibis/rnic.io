@@ -27,8 +27,8 @@ text { font-family: 'Tecnico Fino', 'IBM Plex Mono', ui-monospace, Menlo, monosp
 <line x1="330" y1="80" x2="140" y2="80" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrPC2)"/>
 <text x="235" y="72" font-size="9" font-weight="500" fill="#b45309" text-anchor="middle">lower than expected</text>
 <rect x="20" y="55" width="120" height="50" rx="6" fill="#fef2f2" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4,3"/>
-<text x="80" y="75" font-size="9" font-weight="500" fill="#b45309" text-anchor="middle">re-acknowledge</text>
-<text x="80" y="89" font-size="8" fill="#b45309" text-anchor="middle">same PSN again</text>
+<text x="80" y="75" font-size="9" font-weight="500" fill="#b45309" text-anchor="middle">answer, don't redo</text>
+<text x="80" y="89" font-size="8" fill="#b45309" text-anchor="middle">ACK, or READ data again</text>
 
 <path d="M80,105 C 80,160 210,195 328,183" fill="none" stroke="#b45309" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrPC2)"/>
 <text x="150" y="203" font-size="8" fill="#b45309" text-anchor="middle">never touches the Receive Queue</text>
@@ -44,6 +44,6 @@ text { font-family: 'Tecnico Fino', 'IBM Plex Mono', ui-monospace, Menlo, monosp
 <rect x="340" y="229" width="200" height="38" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
 <text x="440" y="252" font-size="10" font-weight="500" fill="#334155" text-anchor="middle">DMA Engine</text>
 
-<text x="440" y="310" font-size="8.5" fill="#64748b" text-anchor="middle">Only the matching path ever reaches memory. A duplicate re-confirms what the sender already believes;</text>
-<text x="440" y="323" font-size="8.5" fill="#64748b" text-anchor="middle">a gap is rejected outright rather than buffered -- this book's own reasoned answer to why, not a documented fact.</text>
+<text x="440" y="310" font-size="8.5" fill="#64748b" text-anchor="middle">Only the matching path changes memory. A duplicate is answered: SEND or WRITE with an ACK, READ by reading again;</text>
+<text x="440" y="323" font-size="8.5" fill="#64748b" text-anchor="middle">a gap gets one NAK and is not buffered -- the specification's rule, though SRNIC shows selective repeat can be built.</text>
 </svg>
