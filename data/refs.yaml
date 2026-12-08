@@ -216,6 +216,14 @@ linux-hns-mhop:
   lines: [48, 82]
   driver: "hns_roce driver, HiSilicon"
 
+linux-hns-eq-table:
+  kind: kernel
+  title: "hns_roce_v2_init_eq_table()"
+  path: "drivers/infiniband/hw/hns/hns_roce_hw_v2.c"
+  tag: "v7.3"
+  lines: [7087, 7178]
+  driver: "hns_roce driver, HiSilicon"
+
 linux-irdma-sd:
   kind: kernel
   title: "enum irdma_sd_entry_type and struct irdma_hmc_sd_entry"
@@ -223,6 +231,14 @@ linux-irdma-sd:
   tag: "v7.3"
   lines: [55, 104]
   driver: "irdma driver, Intel E810 / X722"
+
+linux-mlx5-async-eqs:
+  kind: kernel
+  title: "create_async_eqs()"
+  path: "drivers/net/ethernet/mellanox/mlx5/core/eq.c"
+  tag: "v7.3"
+  lines: [644, 711]
+  driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
 
 linux-mlx5-max-qp:
   kind: kernel
@@ -295,3 +311,11 @@ ibta-vol1:
   venue: "Release 2.1 (available to IBTA members)"
   year: 2026
   url: "https://www.infinibandta.org/ibta-specification/"
+
+linux-mlx5-async-mask:
+  kind: kernel
+  title: "MLX5_ASYNC_EVENT_MASK"
+  path: "drivers/net/ethernet/mellanox/mlx5/core/eq.c"
+  tag: "v7.3"
+  lines: [69, 80]
+  driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
