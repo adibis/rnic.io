@@ -106,7 +106,7 @@ linux-mlx4-table-get:
 
 linux-mlx5-pagealloc:
   kind: kernel
-  title: "req_pages_handler() and the MANAGE_PAGES flow"
+  title: "req_pages_handler(): firmware page requests"
   path: "drivers/net/ethernet/mellanox/mlx5/core/pagealloc.c"
   tag: "v7.3"
   lines: [674, 721]
