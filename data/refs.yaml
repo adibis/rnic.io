@@ -2091,3 +2091,39 @@ nccl-ib-ar-default:
   venue: "NCCL source, commit ad2d192 (v2.32.6)"
   year: 2026
   url: "https://github.com/NVIDIA/nccl/blob/ad2d192/src/transport/net_ib/init.cc#L594-L597"
+
+linux-resctrl-doc:
+  kind: kernel
+  title: "resctrl: Resource Director Technology's cache and bandwidth allocation"
+  path: "Documentation/filesystems/resctrl.rst"
+  tag: "v7.3"
+  lines: [14, 26]
+  must: ["Intel refers to this feature as Intel Resource Director Technology", "CAT (Cache Allocation Technology)", "MBA (Memory Bandwidth Allocation)"]
+  driver: "x86 resource control"
+
+linux-resctrl-cat-msr:
+  kind: kernel
+  title: "rdt_resources_all[]: cache masks written to model-specific registers"
+  path: "arch/x86/kernel/cpu/resctrl/core.c"
+  tag: "v7.3"
+  lines: [61, 73]
+  must: [".msr_base\t\t= MSR_IA32_L3_CBM_BASE,", ".msr_update\t\t= cat_wrmsr,"]
+  driver: "x86 resource control"
+
+tullsen-micro01:
+  kind: paper
+  authors: "D. M. Tullsen and J. A. Brown"
+  title: "Handling Long-latency Loads in a Simultaneous Multithreading Processor"
+  venue: "34th IEEE/ACM International Symposium on Microarchitecture (MICRO-34)"
+  year: 2001
+  url: "https://www.microarch.org/micro34/abstracts/tullsen.html"
+  doi: "10.1109/MICRO.2001.991129"
+
+tomasulo-ibm67:
+  kind: paper
+  authors: "R. M. Tomasulo"
+  title: "An Efficient Algorithm for Exploiting Multiple Arithmetic Units"
+  venue: "IBM Journal of Research and Development 11(1), 25-33"
+  year: 1967
+  url: "https://doi.org/10.1147/rd.111.0025"
+  doi: "10.1147/rd.111.0025"
