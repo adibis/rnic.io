@@ -977,3 +977,56 @@ linux-mlx5-dcbnl-ets:
   lines: [273, 300]
   must: ["mlx5_set_port_prio_tc", "mlx5_set_port_tc_group", "mlx5_set_port_tc_bw_alloc"]
   driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
+
+linux-hns-flush-cqe:
+  kind: kernel
+  title: "flush_work_handle() and flush_cqe(): the hip08 flush workaround"
+  path: "drivers/infiniband/hw/hns/hns_roce_qp.c"
+  tag: "v7.3"
+  lines: [60, 119]
+  must: ["Hip08 hardware cannot flush the WQEs in SQ/RQ if the QP state", "use the deferred flush", "attr.qp_state = IB_QPS_ERR"]
+  driver: "hns_roce driver, HiSilicon"
+
+linux-hns-flush-triggers:
+  kind: kernel
+  title: "update_sq_db(): flushing instead of ringing an errored QP's doorbell"
+  path: "drivers/infiniband/hw/hns/hns_roce_hw_v2.c"
+  tag: "v7.3"
+  lines: [620, 632]
+  must: ["qp->state == IB_QPS_ERR", "flush_cqe(hr_dev, qp)"]
+  driver: "hns_roce driver, HiSilicon"
+
+linux-hns-flushed-fields:
+  kind: kernel
+  title: "v2_set_flushed_fields(): telling hardware where the queues end"
+  path: "drivers/infiniband/hw/hns/hns_roce_hw_v2.c"
+  tag: "v7.3"
+  lines: [5590, 5616]
+  must: ["QPC_SQ_PRODUCER_IDX, hr_qp->sq.head", "QPC_RQ_PRODUCER_IDX, hr_qp->rq.head"]
+  driver: "hns_roce driver, HiSilicon"
+
+linux-rxe-flush-sq:
+  kind: kernel
+  title: "flush_send_wqe() and flush_send_queue()"
+  path: "drivers/infiniband/sw/rxe/rxe_comp.c"
+  tag: "v7.3"
+  lines: [560, 604]
+  must: ["IB_WC_WR_FLUSH_ERR", "if unable to complete a wqe, i.e. cq is full"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-mlx5-reset-cq-clean:
+  kind: kernel
+  title: "Cleaning a kernel QP's CQ entries on RESET (mlx5_ib_cq_clean)"
+  path: "drivers/infiniband/hw/mlx5/qp.c"
+  tag: "v7.3"
+  lines: [4579, 4600]
+  must: ["If we moved a kernel QP to RESET, clean up all old CQ", "!ibqp->uobject", "qp->sq.head = 0"]
+  driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
+
+linux-rdma-qp-reset-thread:
+  kind: doc
+  authors: "T. Talpey, replying to B. Pearson"
+  title: "Re: QP reset question"
+  venue: "linux-rdma mailing list"
+  year: 2021
+  url: "https://www.spinics.net/lists/linux-rdma/msg101140.html"
