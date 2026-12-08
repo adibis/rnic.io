@@ -1828,3 +1828,12 @@ linux-rxe-finish-packet:
   lines: [501, 525]
   must: ["if (wqe->wr.send_flags & IB_SEND_INLINE) {", "err = copy_data(qp->pd, 0, &wqe->dma,"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-send-data-in:
+  kind: kernel
+  title: "send_data_in(): placing a send through the receive request's list"
+  path: "drivers/infiniband/sw/rxe/rxe_resp.c"
+  tag: "v7.3"
+  lines: [614, 626]
+  must: ["err = copy_data(qp->pd, IB_ACCESS_LOCAL_WRITE, &qp->resp.wqe->dma,", "return (err == -ENOSPC) ? RESPST_ERR_LENGTH"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
