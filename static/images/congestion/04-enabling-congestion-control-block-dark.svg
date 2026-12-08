@@ -12,7 +12,7 @@ text { font-family: 'Tecnico Fino', 'IBM Plex Mono', ui-monospace, Menlo, monosp
 
 <text x="450" y="24" font-size="14" font-weight="500" fill="#ccd0d7" text-anchor="middle">Two Separate Handoffs, Both Happening Around QP Install</text>
 
-<text x="225" y="48" font-size="11" font-weight="500" fill="#8f8dce" text-anchor="middle">Traffic Class -- the real on-ramp</text>
+<text x="225" y="48" font-size="11" font-weight="500" fill="#8f8dce" text-anchor="middle">Traffic Class -- picks the class</text>
 
 <rect x="60" y="60" width="150" height="46" rx="6" fill="#272f49" stroke="#928dce" stroke-width="1.5"/>
 <text x="135" y="80" font-size="10" font-weight="500" fill="#8f8dce" text-anchor="middle">Traffic Class</text>
@@ -39,6 +39,6 @@ text { font-family: 'Tecnico Fino', 'IBM Plex Mono', ui-monospace, Menlo, monosp
 
 <line x1="450" y1="55" x2="450" y2="140" stroke="#606976" stroke-width="1" stroke-dasharray="4,3"/>
 
-<text x="450" y="165" font-size="9.5" fill="#949ca8" text-anchor="middle">Two independent things happening around the same install moment --</text>
-<text x="450" y="180" font-size="9.5" fill="#949ca8" text-anchor="middle">a QoS attribute reused as an on-ramp, and a rate limiter's own fixed starting point.</text>
+<text x="450" y="165" font-size="9.5" fill="#949ca8" text-anchor="middle">Traffic Class picks a priority; congestion control is enabled per priority on the adapter --</text>
+<text x="450" y="180" font-size="9.5" fill="#949ca8" text-anchor="middle">not per QP. The rate limiter's starting point is fixed by the algorithm.</text>
 </svg>
