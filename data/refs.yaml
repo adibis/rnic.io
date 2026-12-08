@@ -362,3 +362,96 @@ linux-mlx5-async-mask:
   tag: "v7.3"
   lines: [69, 80]
   driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
+
+# ---------------------------------------------------------------- memory regions
+redmark-sec21:
+  kind: paper
+  authors: "B. Rothenberger, K. Taranov, A. Perrig, and T. Hoefler"
+  title: "ReDMArk: Bypassing RDMA Security Mechanisms"
+  venue: "Proc. 30th USENIX Security Symposium"
+  year: 2021
+  url: "https://www.usenix.org/conference/usenixsecurity21/presentation/rothenberger"
+
+rfc5040:
+  kind: spec
+  authors: "R. Recio, B. Metzler, P. Culley, J. Hilland, and D. Garcia"
+  title: "A Remote Direct Memory Access Protocol Specification"
+  venue: "RFC 5040, IETF"
+  year: 2007
+  url: "https://www.rfc-editor.org/rfc/rfc5040"
+
+rdmacore-reg-mr:
+  kind: rdmacore
+  title: "IBV_ACCESS_LOCAL_WRITE through the implicit ODP recipe"
+  path: "libibverbs/man/ibv_reg_mr.3"
+  tag: "v66.0"
+  lines: [34, 92]
+  must: ["write-after-write", "SIZE_MAX", "must be set too"]
+
+linux-ib-check-mr-access:
+  kind: kernel
+  title: "ib_check_mr_access()"
+  path: "include/rdma/ib_verbs.h"
+  tag: "v7.3"
+  lines: [4686, 4697]
+  must: ["IB_ACCESS_LOCAL_WRITE"]
+
+linux-umem-pin:
+  kind: kernel
+  title: "FOLL_LONGTERM and pin_user_pages_fast()"
+  path: "drivers/infiniband/core/umem.c"
+  tag: "v7.3"
+  lines: [174, 260]
+  must: ["FOLL_LONGTERM"]
+
+linux-mlx4-key-index:
+  kind: kernel
+  title: "hw_index_to_key() and key_to_hw_index()"
+  path: "drivers/net/ethernet/mellanox/mlx4/mr.c"
+  tag: "v7.3"
+  lines: [266, 274]
+  driver: "mlx4 driver, NVIDIA/Mellanox ConnectX-3"
+
+linux-mlx4-reg-user-mr:
+  kind: kernel
+  title: "mlx4_ib_reg_user_mr()"
+  path: "drivers/infiniband/hw/mlx4/mr.c"
+  tag: "v7.3"
+  lines: [140, 187]
+  must: ["mlx4_ib_umem_write_mtt", "mlx4_mr_enable", "mlx4_ib_umem_calc_optimal_mtt_size", "mr->ibmr.rkey = mr->ibmr.lkey = mr->mmr.key"]
+  driver: "mlx4 driver, NVIDIA/Mellanox ConnectX-3"
+
+linux-mlx5-mkey-variant:
+  kind: kernel
+  title: "assign_mkey_variant()"
+  path: "drivers/infiniband/hw/mlx5/mr.c"
+  tag: "v7.3"
+  lines: [90, 98]
+  must: ["atomic_inc_return", "mkey_7_0"]
+  driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
+
+linux-mlx5-enable-mkey:
+  kind: kernel
+  title: "MLX5_IB_UPD_XLT_ENABLE on a disabled mkey"
+  path: "drivers/infiniband/hw/mlx5/mr.c"
+  tag: "v7.3"
+  lines: [779, 791]
+  must: ["left disabled", "MLX5_IB_UPD_XLT_ENABLE"]
+  driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
+
+linux-rxe-mr-init:
+  kind: kernel
+  title: "rxe_get_next_key() and rxe_mr_init()"
+  path: "drivers/infiniband/sw/rxe/rxe_mr.c"
+  tag: "v7.3"
+  lines: [12, 59]
+  must: ["get_random_bytes", "index << 8", "mr->rkey = mr->ibmr.rkey = key"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+rdmacore-optional-access:
+  kind: rdmacore
+  title: "IBV_ACCESS_OPTIONAL_RANGE in ibv_reg_mr_iova2()"
+  path: "libibverbs/verbs.h"
+  tag: "v66.0"
+  lines: [2676, 2683]
+  must: ["masked"]
