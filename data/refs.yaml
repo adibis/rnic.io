@@ -94,7 +94,7 @@ linux-mlx4-qp-icm:
   path: "drivers/net/ethernet/mellanox/mlx4/qp.c"
   tag: "v7.3"
   lines: [313, 355]
-  driver: "mlx4 (NVIDIA/Mellanox ConnectX-3)"
+  driver: "mlx4 driver, NVIDIA/Mellanox ConnectX-3"
 
 linux-mlx4-table-get:
   kind: kernel
@@ -102,7 +102,7 @@ linux-mlx4-table-get:
   path: "drivers/net/ethernet/mellanox/mlx4/icm.c"
   tag: "v7.3"
   lines: [257, 291]
-  driver: "mlx4 (NVIDIA/Mellanox ConnectX-3)"
+  driver: "mlx4 driver, NVIDIA/Mellanox ConnectX-3"
 
 linux-mlx5-pagealloc:
   kind: kernel
@@ -110,7 +110,7 @@ linux-mlx5-pagealloc:
   path: "drivers/net/ethernet/mellanox/mlx5/core/pagealloc.c"
   tag: "v7.3"
   lines: [674, 721]
-  driver: "mlx5 (NVIDIA ConnectX-4 and later)"
+  driver: "mlx5 driver, NVIDIA ConnectX-4 and later"
 
 linux-mthca-memfree:
   kind: kernel
@@ -118,7 +118,7 @@ linux-mthca-memfree:
   path: "drivers/infiniband/hw/mthca/mthca_qp.c"
   tag: "v7.3"
   lines: [1092, 1122]
-  driver: "mthca (Mellanox InfiniHost III, mem-free mode)"
+  driver: "mthca driver, Mellanox InfiniHost III, mem-free mode"
 
 linux-hns-alloc-qpc:
   kind: kernel
@@ -126,7 +126,7 @@ linux-hns-alloc-qpc:
   path: "drivers/infiniband/hw/hns/hns_roce_qp.c"
   tag: "v7.3"
   lines: [354, 411]
-  driver: "hns_roce (HiSilicon)"
+  driver: "hns_roce driver, HiSilicon"
 
 linux-irdma-hmc:
   kind: kernel
@@ -134,7 +134,7 @@ linux-irdma-hmc:
   path: "drivers/infiniband/hw/irdma/hmc.h"
   tag: "v7.3"
   lines: [30, 46]
-  driver: "irdma (Intel E810 / X722)"
+  driver: "irdma driver, Intel E810 / X722"
 
 linux-bnxt-qplib-ctx:
   kind: kernel
@@ -142,4 +142,4 @@ linux-bnxt-qplib-ctx:
   path: "drivers/infiniband/hw/bnxt_re/qplib_res.h"
   tag: "v7.3"
   lines: [296, 310]
-  driver: "bnxt_re (Broadcom NetXtreme-E)"
+  driver: "bnxt_re driver, Broadcom NetXtreme-E"

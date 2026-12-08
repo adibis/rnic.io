@@ -5,11 +5,11 @@
 {{- $counts := dict -}}
 {{- range $keys }}{{ $k := (index site.Data.refs .).kind }}{{ $counts = merge $counts (dict $k (add 1 (index $counts $k | default 0))) }}{{ end -}}
 {{- $parts := slice -}}
-{{- range $pair := slice (slice "paper" "paper") (slice "preprint" "preprint") (slice "patent" "patent") (slice "spec" "standard") (slice "kernel" "Linux driver reference") -}}
+{{- range $pair := slice (slice "paper" "paper") (slice "preprint" "preprint") (slice "patent" "patent") (slice "spec" "standard") (slice "doc" "documentation page") (slice "kernel" "Linux kernel reference") (slice "rdmacore" "rdma-core reference") -}}
   {{- with index $counts (index $pair 0) }}{{ $parts = $parts | append (printf "%d %s%s" . (index $pair 1) (cond (gt . 1) "s" "")) }}{{ end -}}
 {{- end -}}
 <details class="rnic-refs-box">
-<summary>{{ len $keys }} sources: {{ delimit $parts ", " }}</summary>
+<summary>{{ len $keys }} {{ cond (eq (len $keys) 1) "source" "sources" }}: {{ delimit $parts ", " }}</summary>
 <ol class="rnic-refs">
 {{- range $keys }}
   {{- $r := index site.Data.refs . }}
@@ -17,12 +17,16 @@
     {{- if eq $r.kind "kernel" }}
       {{- $a := index $r.lines 0 }}{{ $b := index $r.lines 1 }}
       <span class="rnic-ref-kind">Linux</span>
-      Linux {{ $r.tag }}, <a href="https://github.com/torvalds/linux/blob/{{ $r.tag }}/{{ $r.path }}#L{{ $a }}-L{{ $b }}"><code>{{ $r.path }}</code></a>, <code>{{ $r.title }}</code>, lines {{ $a }}&ndash;{{ $b }}. The {{ $r.driver }} driver.
+      Linux {{ $r.tag }}, <a href="https://github.com/torvalds/linux/blob/{{ $r.tag }}/{{ $r.path }}#L{{ $a }}-L{{ $b }}"><code>{{ $r.path }}</code></a>, <code>{{ $r.title }}</code>, lines {{ $a }}&ndash;{{ $b }} ({{ $r.driver }}).
+    {{- else if eq $r.kind "rdmacore" }}
+      {{- $a := index $r.lines 0 }}{{ $b := index $r.lines 1 }}
+      <span class="rnic-ref-kind">rdma-core</span>
+      rdma-core {{ $r.tag }}, <a href="https://github.com/linux-rdma/rdma-core/blob/{{ $r.tag }}/{{ $r.path }}#L{{ $a }}-L{{ $b }}"><code>{{ $r.path }}</code></a>, <code>{{ $r.title }}</code>, lines {{ $a }}&ndash;{{ $b }}. The Linux RDMA user-space libraries.
     {{- else if eq $r.kind "patent" }}
       <span class="rnic-ref-kind">Patent</span>
       {{ $r.authors }}, &ldquo;<a href="{{ $r.url }}">{{ $r.title }}</a>,&rdquo; {{ $r.venue }}, {{ $r.date }}.
     {{- else }}
-      <span class="rnic-ref-kind">{{ cond (eq $r.kind "preprint") "Preprint" (cond (eq $r.kind "spec") "Standard" "Paper") }}</span>
+      <span class="rnic-ref-kind">{{ cond (eq $r.kind "preprint") "Preprint" (cond (eq $r.kind "spec") "Standard" (cond (eq $r.kind "doc") "Docs" "Paper")) }}</span>
       {{ $r.authors }}, &ldquo;<a href="{{ $r.url }}">{{ $r.title }}</a>,&rdquo; {{ if eq $r.kind "paper" }}in {{ end }}{{ $r.venue }}, {{ $r.year }}.
       {{- with $r.doi }} <a href="https://doi.org/{{ . }}">doi:{{ . }}</a>{{ end }}
     {{- end }}
