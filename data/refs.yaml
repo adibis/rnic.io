@@ -1409,3 +1409,21 @@ linux-rxe-rnr-timer:
   lines: [98, 116]
   must: ["qp->req.need_retry = 1", "qp->req.wait_for_rnr_timer = 0"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-retry-partial:
+  kind: kernel
+  title: "req_retry(): resuming partway through the first message"
+  path: "drivers/infiniband/sw/rxe/rxe_req.c"
+  tag: "v7.3"
+  lines: [36, 96]
+  must: ["retry_first_write_send(qp, wqe, npsn)", "wqe->iova += npsn * qp->mtu"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-duplicate:
+  kind: kernel
+  title: "duplicate_request()"
+  path: "drivers/infiniband/sw/rxe/rxe_resp.c"
+  tag: "v7.3"
+  lines: [1346, 1440]
+  must: ["send_ack(qp, AETH_ACK_UNLIMITED, prev_psn)", "Find the operation in our list of responder resources.", "Resource not found. Class D error. Drop the request."]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
