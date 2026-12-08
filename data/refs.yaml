@@ -2034,3 +2034,60 @@ linux-mlx5-atomic-cap:
   lines: [742, 761]
   must: ["props->atomic_cap = IB_ATOMIC_HCA;"]
   driver: "mlx5 driver, NVIDIA ConnectX"
+
+patarasuk-jpdc09:
+  kind: paper
+  authors: "P. Patarasuk and X. Yuan"
+  title: "Bandwidth optimal all-reduce algorithms for clusters of workstations"
+  venue: "Journal of Parallel and Distributed Computing 69(2), 117-124"
+  year: 2009
+  url: "https://doi.org/10.1016/j.jpdc.2008.09.002"
+
+sharp-comhpc16:
+  kind: paper
+  authors: "R. L. Graham, D. Bureddy, P. Lui, H. Rosenstock, G. Shainer, G. Bloch, D. Goldenerg, M. Dubman, S. Kotchubievsky, V. Koushnir, L. Levi, A. Margolin, T. Ronen, A. Shpiner, O. Wertheim, and E. Zahavi"
+  title: "Scalable Hierarchical Aggregation Protocol (SHArP): A Hardware Architecture for Efficient Data Reduction"
+  venue: "First International Workshop on Communication Optimizations in HPC (COMHPC)"
+  year: 2016
+  url: "https://doi.org/10.1109/COMHPC.2016.006"
+  doi: "10.1109/COMHPC.2016.006"
+
+nccl-ib-send:
+  kind: doc
+  authors: "NVIDIA"
+  title: "NCCL, src/transport/net_ib/p2p.cc: the data WRITEs and the final WRITE with Immediate"
+  venue: "NCCL source, commit ad2d192 (v2.32.6)"
+  year: 2026
+  url: "https://github.com/NVIDIA/nccl/blob/ad2d192/src/transport/net_ib/p2p.cc#L100-L160"
+
+nccl-ib-cts:
+  kind: doc
+  authors: "NVIDIA"
+  title: "NCCL, src/transport/net_ib/p2p.cc: posting a clear-to-send slot"
+  venue: "NCCL source, commit ad2d192 (v2.32.6)"
+  year: 2026
+  url: "https://github.com/NVIDIA/nccl/blob/ad2d192/src/transport/net_ib/p2p.cc#L393-L445"
+
+nccl-ib-fifo:
+  kind: doc
+  authors: "NVIDIA"
+  title: "NCCL, src/transport/net_ib/common.h: struct ncclIbSendFifo"
+  venue: "NCCL source, commit ad2d192 (v2.32.6)"
+  year: 2026
+  url: "https://github.com/NVIDIA/nccl/blob/ad2d192/src/transport/net_ib/common.h#L279-L286"
+
+nccl-ib-inline:
+  kind: doc
+  authors: "NVIDIA"
+  title: "NCCL, src/transport/net_ib/connect.cc: NCCL_IB_USE_INLINE, off by default"
+  venue: "NCCL source, commit ad2d192 (v2.32.6)"
+  year: 2026
+  url: "https://github.com/NVIDIA/nccl/blob/ad2d192/src/transport/net_ib/connect.cc#L38"
+
+nccl-ib-ar-default:
+  kind: doc
+  authors: "NVIDIA"
+  title: "NCCL, src/transport/net_ib/init.cc: adaptive routing on by default for InfiniBand links only"
+  venue: "NCCL source, commit ad2d192 (v2.32.6)"
+  year: 2026
+  url: "https://github.com/NVIDIA/nccl/blob/ad2d192/src/transport/net_ib/init.cc#L594-L597"
