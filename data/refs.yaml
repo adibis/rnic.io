@@ -1382,3 +1382,30 @@ linux-rxe-execute-msn:
   lines: [1047, 1104]
   must: ["For RDMA Read we can increment the msn now. See C9-148.", "We successfully processed this new request."]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-nak-seq:
+  kind: kernel
+  title: "AETH_NAK_PSN_SEQ_ERROR: an implicit ACK, then a retry"
+  path: "drivers/infiniband/sw/rxe/rxe_comp.c"
+  tag: "v7.3"
+  lines: [312, 325]
+  must: ["a nak implicitly acks all packets with psns", "return COMPST_ERROR_RETRY"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-nak-fatal:
+  kind: kernel
+  title: "Invalid-request, access and operational NAKs completed in error at once"
+  path: "drivers/infiniband/sw/rxe/rxe_comp.c"
+  tag: "v7.3"
+  lines: [326, 341]
+  must: ["case AETH_NAK_INVALID_REQ:", "wqe->status = IB_WC_REM_ACCESS_ERR", "return COMPST_ERROR"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-rnr-timer:
+  kind: kernel
+  title: "rnr_nak_timer()"
+  path: "drivers/infiniband/sw/rxe/rxe_req.c"
+  tag: "v7.3"
+  lines: [98, 116]
+  must: ["qp->req.need_retry = 1", "qp->req.wait_for_rnr_timer = 0"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
