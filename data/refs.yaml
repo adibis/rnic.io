@@ -1856,6 +1856,7 @@ linux-mlx5-odp-resume:
   lines: [1392, 1475]
   must: ["if (ret < 0 || total_wqe_bytes > bytes_mapped)", "resume_with_error = 0;", "mlx5_ib_page_fault_resume(dev, pfault, resume_with_error);"]
   driver: "mlx5 driver, NVIDIA ConnectX"
+
 neugebauer-sigcomm18:
   kind: paper
   authors: "R. Neugebauer, G. Antichi, J. F. Zazo, Y. Audzevich, S. López-Buedo, and A. W. Moore"
@@ -1863,6 +1864,7 @@ neugebauer-sigcomm18:
   venue: "ACM SIGCOMM"
   year: 2018
   url: "https://www.cl.cam.ac.uk/research/srg/netos/projects/pcie-bench/neugebauer2018understanding.pdf"
+
 tiemann-arxiv22:
   kind: preprint
   authors: "T. Tiemann, Z. Weissman, T. Eisenbarth, and B. Sunar"
@@ -1870,6 +1872,25 @@ tiemann-arxiv22:
   venue: "arXiv:2202.11623; ACM ASIA CCS 2023"
   year: 2022
   url: "https://arxiv.org/abs/2202.11623"
+
+linux-pci-ats-enable:
+  kind: kernel
+  title: "pci_enable_ats(): turning on a device's translation services"
+  path: "drivers/pci/ats.c"
+  tag: "v7.3"
+  lines: [1, 132]
+  must: ["Address Translation Service 1.0", "Copyright (C) 2009 Intel Corporation", "ctrl = PCI_ATS_CTRL_ENABLE;"]
+  driver: "PCI core"
+
+linux-intel-dev-iotlb-flush:
+  kind: kernel
+  title: "qi_flush_dev_iotlb(): invalidating a device's translation cache"
+  path: "drivers/iommu/intel/dmar.c"
+  tag: "v7.3"
+  lines: [1611, 1626]
+  must: ["qi_desc_dev_iotlb(sid, pfsid, qdep, addr, mask, &desc);", "qi_submit_sync(iommu, &desc, 1, 0);"]
+  driver: "Intel VT-d IOMMU driver"
+
 linux-intel-dmar-fault:
   kind: kernel
   title: "dmar_fault_do_one(): the IOMMU reports a blocked DMA to the host"
@@ -1878,3 +1899,21 @@ linux-intel-dmar-fault:
   lines: [1963, 1995]
   must: ["type ? \"DMA Read\" : \"DMA Write\",", "fault addr 0x%llx"]
   driver: "Intel VT-d IOMMU driver"
+
+linux-mlx5-needs-ats:
+  kind: kernel
+  title: "mlx5_umem_needs_ats(): when a memory key uses translated addresses"
+  path: "drivers/infiniband/hw/mlx5/mlx5_ib.h"
+  tag: "v7.3"
+  lines: [1649, 1682]
+  must: ["if (!MLX5_CAP_GEN(dev->mdev, ats) || !umem->is_dmabuf)", "return access_flags & IB_ACCESS_RELAXED_ORDERING;"]
+  driver: "mlx5 driver, NVIDIA ConnectX"
+
+linux-mlx5-mkey-ats:
+  kind: kernel
+  title: "mlx5r_create_mkeys(): ma_translation_mode set per memory key"
+  path: "drivers/infiniband/hw/mlx5/mr.c"
+  tag: "v7.3"
+  lines: [244, 270]
+  must: ["MLX5_SET(mkc, mkc, ma_translation_mode, !!key->ats);"]
+  driver: "mlx5 driver, NVIDIA ConnectX"
