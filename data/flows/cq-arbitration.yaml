@@ -11,8 +11,10 @@ steps:
   - scene: "Three CQs, one vector"
     caption: >-
       Three CQs were created on vector 0. More CQs than vectors is the normal
-      case, not a misconfiguration. Software has armed A and B for their
-      next completion; C is polled and never armed.
+      case, not a misconfiguration. On NVIDIA adapters a vector is an event
+      queue, and the arbiter decides which CQ's event entry goes into it
+      next. Software has armed A and B for their next completion; C is
+      polled and never armed.
     lit: [block-cqa, block-cqb, block-cqc, block-vec]
     state: &n0
       label: "Notify side"

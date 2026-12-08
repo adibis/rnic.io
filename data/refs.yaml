@@ -1704,3 +1704,21 @@ linux-rxe-resp-cq-overflow:
   lines: [1571, 1763]
   must: ["/* All - Class G */", "rxe_qp_error(qp);"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-mlx5-cq-eqn:
+  kind: kernel
+  title: "mlx5_ib_create_user_cq(): the completion vector picks an event queue"
+  path: "drivers/infiniband/hw/mlx5/cq.c"
+  tag: "v7.3"
+  lines: [950, 1006]
+  must: ["err = mlx5_comp_eqn_get(dev->mdev, vector, &eqn);", "MLX5_SET(cqc, cqc, c_eqn_or_apu_element, eqn);"]
+  driver: "mlx5 driver, NVIDIA ConnectX"
+
+linux-mlx5-eq-comp-int:
+  kind: kernel
+  title: "mlx5_eq_comp_int(): draining a completion event queue"
+  path: "drivers/net/ethernet/mellanox/mlx5/core/eq.c"
+  tag: "v7.3"
+  lines: [106, 146]
+  must: ["while ((eqe = next_eqe_sw(eq))) {", "cqn = be32_to_cpu(eqe->data.comp.cqn) & 0xffffff;", "if (++num_eqes >= MLX5_EQ_POLLING_BUDGET)"]
+  driver: "mlx5 driver, NVIDIA ConnectX"
