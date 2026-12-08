@@ -420,6 +420,14 @@ rddp-verbs:
   year: 2003
   url: "https://www.ietf.org/archive/id/draft-hilland-rddp-verbs-00.txt"
 
+ibta-mpe:
+  kind: spec
+  authors: "InfiniBand Trade Association"
+  title: "InfiniBand Architecture Specification Volume 1, Release 1.5: Memory Placement Extensions"
+  venue: "announced August 18, 2021"
+  year: 2021
+  url: "https://www.infinibandta.org/?p=2946"
+
 nvidia-rdma-guide:
   kind: doc
   authors: "NVIDIA"
@@ -1836,4 +1844,22 @@ linux-rxe-send-data-in:
   tag: "v7.3"
   lines: [614, 626]
   must: ["err = copy_data(qp->pd, IB_ACCESS_LOCAL_WRITE, &qp->resp.wqe->dma,", "return (err == -ENOSPC) ? RESPST_ERR_LENGTH"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-fence:
+  kind: kernel
+  title: "rxe_wqe_is_fenced(): a fenced request waits for earlier reads and atomics"
+  path: "drivers/infiniband/sw/rxe/rxe_req.c"
+  tag: "v7.3"
+  lines: [200, 224]
+  must: ["/* Fence see IBA 10.8.3.3", "Requires that all previous read and atomic operations", "return (wqe->wr.send_flags & IB_SEND_FENCE) &&"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-process-flush:
+  kind: kernel
+  title: "process_flush(): making earlier writes visible or persistent"
+  path: "drivers/infiniband/sw/rxe/rxe_resp.c"
+  tag: "v7.3"
+  lines: [694, 726]
+  must: ["if (res->flush.type & IB_FLUSH_PERSISTENT) {", "/* Make data persistent. */", "/* Make data global visibility. */"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
