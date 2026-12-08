@@ -1302,3 +1302,57 @@ linux-rxe-recv-consume:
   lines: [1118, 1213]
   must: ["queue_advance_consumer(qp->rq.queue, QUEUE_TYPE_FROM_CLIENT)"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+# ---------------------------------------------------------------- Reliability
+rdmacore-qp-attr-retry:
+  kind: rdmacore
+  title: "timeout, retry_cnt, rnr_retry and min_rnr_timer in struct ibv_qp_attr"
+  path: "libibverbs/man/ibv_modify_qp.3"
+  tag: "v66.0"
+  lines: [25, 51]
+  must: ["Minimum RNR NAK timer (valid only for RC QPs)", "Local ack timeout for primary path (valid only for RC QPs)", "Retry count (valid only for RC QPs)"]
+
+linux-rxe-qp-timeout:
+  kind: kernel
+  title: "IB_QP_TIMEOUT: 4.096 us times 2 to the timeout"
+  path: "drivers/infiniband/sw/rxe/rxe_qp.c"
+  tag: "v7.3"
+  lines: [760, 771]
+  must: ["timeout = 4.096 * 2 ^ attr->timeout [us]", "qp->qp_timeout_jiffies = 0"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-arm-timer:
+  kind: kernel
+  title: "Arming retrans_timer as a packet goes out"
+  path: "drivers/infiniband/sw/rxe/rxe_req.c"
+  tag: "v7.3"
+  lines: [586, 594]
+  must: ["if (qp->qp_timeout_jiffies && !timer_pending(&qp->retrans_timer))"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-reset-retry-timer:
+  kind: kernel
+  title: "reset_retry_timer()"
+  path: "drivers/infiniband/sw/rxe/rxe_comp.c"
+  tag: "v7.3"
+  lines: [627, 641]
+  must: ["psn_compare(qp->req.psn, qp->comp.psn) > 0", "jiffies + qp->qp_timeout_jiffies"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-reset-retry-counters:
+  kind: kernel
+  title: "reset_retry_counters(), called on every positive response"
+  path: "drivers/infiniband/sw/rxe/rxe_comp.c"
+  tag: "v7.3"
+  lines: [168, 304]
+  must: ["qp->comp.retry_cnt = qp->attr.retry_cnt", "qp->comp.rnr_retry = qp->attr.rnr_retry", "case AETH_ACK:"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-rxe-retry-timeout:
+  kind: kernel
+  title: "COMPST_ERROR_RETRY: a timeout spends one retry_cnt"
+  path: "drivers/infiniband/sw/rxe/rxe_comp.c"
+  tag: "v7.3"
+  lines: [753, 800]
+  must: ["qp->comp.retry_cnt--", "some timeouts are", "wqe->status = IB_WC_RETRY_EXC_ERR"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
