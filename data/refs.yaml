@@ -1944,3 +1944,30 @@ linux-rxe-hdr-sizes:
   lines: [61, 958]
   must: ["struct rxe_bth {", "struct rxe_reth {", "struct rxe_atmeth {", "RXE_ATMETH_BYTES\t= sizeof(struct rxe_atmeth),"]
   driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
+
+linux-mlx4-roce-header:
+  kind: kernel
+  title: "build_mlx_header(): a global route header or an IP header"
+  path: "drivers/infiniband/hw/mlx4/qp.c"
+  tag: "v7.3"
+  lines: [2997, 3161]
+  must: ["is_udp = gid_type == IB_GID_TYPE_ROCE_UDP_ENCAP;", "is_grh = false;", "ether_type = (!is_udp) ? ETH_P_IBOE:"]
+  driver: "mlx4 driver, NVIDIA ConnectX-3"
+
+linux-roce-net-type:
+  kind: kernel
+  title: "ib_get_net_type_by_grh(): telling the two versions apart"
+  path: "drivers/infiniband/core/verbs.c"
+  tag: "v7.3"
+  lines: [719, 737]
+  must: ["if (grh->next_hdr == IPPROTO_UDP)", "return RDMA_NETWORK_ROCE_V1;"]
+  driver: "RDMA core"
+
+linux-roce-grh-required:
+  kind: kernel
+  title: "rdma_check_ah_attr(): a RoCE address must carry a global route"
+  path: "drivers/infiniband/core/verbs.c"
+  tag: "v7.3"
+  lines: [474, 483]
+  must: ["ah_attr->type == RDMA_AH_ATTR_TYPE_ROCE) &&", "!(ah_attr->ah_flags & IB_AH_GRH))"]
+  driver: "RDMA core"
