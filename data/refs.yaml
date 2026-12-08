@@ -1526,3 +1526,21 @@ linux-mlx5-cc-params:
   lines: [44, 65]
   must: ["\"rp_time_reset\"", "\"rp_byte_reset\"", "\"rp_threshold\"", "\"rp_dce_tcp_g\"", "\"np_min_time_between_cnps\""]
   driver: "mlx5 driver, NVIDIA ConnectX"
+
+linux-mlx5-cong-status:
+  kind: kernel
+  title: "struct mlx5_ifc_modify_cong_status_in_bits"
+  path: "include/linux/mlx5/mlx5_ifc.h"
+  tag: "v7.3"
+  lines: [8211, 8226]
+  must: ["u8         priority[0x4];", "u8         cong_protocol[0x4];", "u8         enable[0x1];"]
+  driver: "mlx5 driver, NVIDIA ConnectX"
+
+linux-rxe-ip-tos:
+  kind: kernel
+  title: "prepare4(): the traffic class written as the IPv4 TOS byte"
+  path: "drivers/infiniband/sw/rxe/rxe_net.c"
+  tag: "v7.3"
+  lines: [312, 386]
+  must: ["iph->tos\t=\ttos;", "av->grh.traffic_class, av->grh.hop_limit, df, xnet);"]
+  driver: "rxe, the kernel's software RoCEv2 (Soft-RoCE)"
