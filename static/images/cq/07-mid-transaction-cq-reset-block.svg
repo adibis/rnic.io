@@ -51,7 +51,7 @@ text { font-family: 'Tecnico Fino', 'IBM Plex Mono', ui-monospace, Menlo, monosp
 <text x="655" y="112" font-size="6.5" fill="#b91c1c" text-anchor="middle">destroyed directly</text>
 
 <rect x="570" y="124" width="170" height="34" rx="5" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.2"/>
-<text x="655" y="145" font-size="7.5" fill="#b91c1c" text-anchor="middle">QP X's two CQEs still sit in the ring</text>
+<text x="655" y="145" font-size="7.5" fill="#b91c1c" text-anchor="middle">QP X's two CQEs may still sit in the ring</text>
 
 <line x1="655" y1="158" x2="655" y2="180" stroke="#b91c1c" stroke-width="1.2" marker-end="url(#arrMR1)"/>
 
@@ -62,6 +62,6 @@ text { font-family: 'Tecnico Fino', 'IBM Plex Mono', ui-monospace, Menlo, monosp
 
 <text x="450" y="270" font-size="8.5" font-weight="500" fill="#334155" text-anchor="middle">IBTA-V1 (§10.2.4.4): destruction alone doesn't guarantee CQE deallocation -- draining first is the documented practice</text>
 
-<text x="450" y="300" font-size="8" fill="#64748b" text-anchor="middle">a documented, real dispute: does a shared CQ's own cleanup path protect QP Y's entry</text>
-<text x="450" y="316" font-size="8" fill="#64748b" text-anchor="middle">when QP X is torn down, or does clearing risk touching entries that were never QP X's to begin with?</text>
+<text x="450" y="300" font-size="8" fill="#64748b" text-anchor="middle">the dispute: mlx5 removes X's entries on destroy by sliding QP Y's entry in place;</text>
+<text x="450" y="316" font-size="8" fill="#64748b" text-anchor="middle">Talpey (linux-rdma) called erasing entries from a shared CQ disastrous to the other QPs</text>
 </svg>
