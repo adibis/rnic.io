@@ -3,10 +3,11 @@
 # directory, so a browser never mixes files from two of them. The examples and
 # their texts come with the build, in examples/examples.json. Only the chapters
 # that explain each one are listed here.
-release: c33b508
+release: 7c54a55
 
 chapters:
   write: [/overview/operation-catalog/rdma-write, /overview/one-transaction-start-to-finish, /tx/tx-packet-build, /cq/cqe-generation]
+  send: [/overview/operation-catalog/send, /rx/the-receive-queue-descriptor-and-ring, /rx/multi-packet-reassembly, /cq/cqe-generation]
   immediate: [/overview/operation-catalog/rdma-write, /rx/the-receive-queue-descriptor-and-ring, /cq/cqe-generation]
   fence: [/tx/the-wqe-and-the-send-queue-descriptor, /dma/ordering-and-outstanding-dma-tracking]
   lost-packet: [/reliability/go-back-n-retransmission, /rx/psn-check-and-out-of-order-arrival, /reliability/the-replay-buffer]
