@@ -1,0 +1,45 @@
+/* The simulator's landing page and the text around each example. */
+.vb-landing { width: 100%; max-width: 50rem; margin: 0 auto; padding: 3rem 1.5rem 4rem; min-width: 0; }
+.vb-landing h1 { font-size: 2.75rem; font-weight: 700; line-height: 1.1; letter-spacing: -.01em; }
+.vb-landing .content { margin-top: 1.25rem; }
+.vb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2rem; }
+.vb-actions a:not(.vb-launch), .vb-note a { color: var(--color-primary-600); text-decoration: underline; text-underline-offset: 3px; }
+.vb-launch { padding: .75rem 1.4rem; border-radius: .45rem; background: #4338ca; color: #fff; font-weight: 600; }
+.vb-launch:hover { background: #4f46e5; }
+.vb-shot { display: block; margin-top: 2.5rem; border: 1px solid rgb(0 0 0 / .14); border-radius: .6rem; overflow: hidden; }
+.vb-shot:hover { border-color: #4338ca; }
+.dark .vb-shot { border-color: rgb(255 255 255 / .16); }
+.vb-shot img { display: block; width: 100%; height: auto; }
+.dark .vb-light, html:not(.dark) .vb-dark { display: none; }
+.vb-count { margin-top: 2.5rem; font: .8rem ui-monospace, SFMono-Regular, Menlo, monospace; color: #6b7280; }
+.vb-group { margin-top: 2rem; }
+.vb-group h2 { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: .4rem; border-bottom: 2px solid #4338ca; font-size: 1.25rem; font-weight: 700; }
+.dark .vb-group h2 { border-color: #a5b4fc; }
+.vb-group h2 span { font: .8rem ui-monospace, SFMono-Regular, Menlo, monospace; color: #6b7280; }
+.vb-group > p { margin: .6rem 0 .3rem; color: #6b7280; }
+.vb-group ol { list-style: none; margin: 0; padding: 0; }
+.vb-group li a { display: block; padding: .8rem .5rem; border-bottom: 1px solid rgb(0 0 0 / .08); }
+.dark .vb-group li a { border-color: rgb(255 255 255 / .08); }
+.vb-group li a:hover { background: rgb(67 56 202 / .05); }
+.dark .vb-group li a:hover { background: rgb(165 180 252 / .07); }
+.vb-title { display: block; font-size: 1.12rem; font-weight: 600; }
+.vb-summary { display: block; margin-top: .2rem; color: #4b5563; line-height: 1.5; }
+.vb-note { margin-top: 3rem; color: #6b7280; line-height: 1.6; }
+.dark :is(.vb-count, .vb-group h2 span, .vb-group > p, .vb-summary, .vb-note) { color: #b4bac4; }
+
+body:has(.vb-page) .rnic-tab-row { display: none; }
+.vb-page #simulator { --rs-height: calc(100dvh - var(--hextra-navbar-height)); min-height: 660px; }
+.vb-brief { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+.vb-brief h1 { margin-bottom: 1rem; font-size: 2.1rem; font-weight: 700; line-height: 1.15; }
+.vb-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3rem; }
+.vb-pager a { padding: .9rem 1.1rem; border: 1px solid rgb(0 0 0 / .14); border-radius: .5rem; line-height: 1.4; }
+.vb-pager a:last-child { text-align: right; }
+.vb-pager a:hover { border-color: #4338ca; }
+.dark .vb-pager a { border-color: rgb(255 255 255 / .16); }
+.dark .vb-pager a:hover { border-color: #a5b4fc; }
+.vb-pager span { display: block; font-size: .85rem; color: #6b7280; }
+.dark .vb-pager span { color: #b4bac4; }
+/* Without a sidebar Hextra repeats the theme toggle in the footer. */
+body:has(.vb-page, .vb-landing) .hextra-footer > div:has(.hextra-theme-toggle),
+body:has(.vb-page, .vb-landing) .hextra-footer > div:has(.hextra-theme-toggle) + hr { display: none; }
+.vb-page .rs-home::before { content: "\2190\00a0"; }

@@ -129,12 +129,17 @@ menu:
     - name: About
       pageRef: /about
       weight: 3
-    - name: search
+    - name: Verboce
+      pageRef: /verboce
       weight: 4
+      params:
+        highlight: true
+    - name: search
+      weight: 5
       params:
         type: search
     - name: theme-toggle
-      weight: 5
+      weight: 6
       params:
         type: theme-toggle
 

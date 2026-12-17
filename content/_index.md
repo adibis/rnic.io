@@ -7,14 +7,21 @@ metaDescription: "A datasheet-depth guide to RDMA NIC hardware: RoCEv2, Queue Pa
 ---
 
 <div class="rnic-home-hero rnic-home-bleed not-prose">
-<div class="rnic-home-inner">
+<div class="rnic-home-inner rnic-home-split">
+<div>
 <p class="rnic-home-badge">A hardware-level guide to RDMA NICs</p>
 <h1>RDMA NIC architecture, block by block</h1>
-<p class="rnic-home-lede">Most writing on RDMA stops at &ldquo;the hardware handles it.&rdquo; This book opens the RNIC: every table, cache, state machine and pipeline stage between a Work Request and the wire.</p>
+<p class="rnic-home-lede">Most writing on RDMA stops at &ldquo;the hardware handles it.&rdquo; This book opens the RNIC: every table, cache, state machine and pipeline stage between a Work Request and the wire. Then run a transfer through it yourself in Verboce, a RoCEv2 simulator in your browser.</p>
 <div class="rnic-home-cta">
 <a class="rnic-home-btn" href="overview/">Start reading &rarr;</a>
-<span class="rnic-home-stats">{{< home-stats >}}</span>
+<a class="rnic-home-btn rnic-home-btn-alt" href="verboce/">Try the simulator &rarr;</a>
 </div>
+<p class="rnic-home-stats">{{< home-stats >}}</p>
+</div>
+<a class="rnic-home-shot" href="verboce/pause/">
+<img src="/images/verboce/hero.webp" width="1400" height="669" alt="Verboce partway through a transfer: the switch has paused host a, its queue is draining, and a packet is passing through host b's NIC into memory.">
+<span>Verboce, stopped at step 12 of a PFC pause</span>
+</a>
 </div>
 </div>
 

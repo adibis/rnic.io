@@ -1,0 +1,115 @@
+# The simulator at /verboce/ and its examples. "release" is the commit of
+# github.com/adibis/verboce that static/verboce holds; each build has its own
+# directory, so a browser never mixes files from two of them. Every claim below
+# about what a program does was read off a run of that release.
+release: edb6762
+
+groups:
+  - name: Moving data
+    blurb: What a transfer looks like when nothing is in its way, and who does the work.
+    examples:
+      - slug: write
+        title: One RDMA WRITE
+        summary: Four packets, one acknowledgement, and a host whose software never runs.
+        watch: One request becomes four packets, and one ACK answers them all. Each packet leaves an entry in host a's replay buffer, and only the ACK clears them. The completion is written then, and not when the last packet leaves.
+        try:
+          - "Change `mtu 1024` to `mtu 256`. The same bytes take 16 packets and 4 ACKs."
+          - "Add `psn 0xFFFFFE` at the top. The sequence numbers wrap to 0 partway through, and nothing else changes."
+        chapters: [/overview/one-transaction-start-to-finish, /tx/tx-packet-build, /cq/cqe-generation]
+      - slug: read
+        title: A READ that loses data
+        summary: One request brings four packets back. The third is lost, and host a asks again for what it misses.
+        watch: The request carries no data, only an address, a key and a length. When packet 1003 arrives in place of 1002, host a keeps what it has and sends a second request that starts at the gap. Host b's NIC answers both without its software.
+        try:
+          - "Change `drop b 3` to `drop a 1`. The request itself is lost, so nothing arrives to show a gap, and only the retry timer can find out."
+          - "Delete the `drop` line and count the packets host a sends."
+        chapters: [/overview/operation-catalog, /tx/response-generation, /rx/multi-packet-reassembly]
+      - slug: fence
+        title: A fence and an unsignaled READ
+        summary: A WRITE sends on the data a READ is still fetching. A fence makes it wait.
+        watch: Both requests are posted at once, but the WRITE does not leave until the last READ packet is in host a's memory. Only the WRITE reports a completion, because the READ is marked unsignaled.
+        try:
+          - "Delete the word `fence` from the WRITE. It leaves before the READ data arrives, host b receives zeros, and the completion still says success. Compare the two memories at the end."
+          - "Delete `unsignaled`. The READ then writes a completion of its own, and `poll a` takes that one first."
+        chapters: [/tx/the-wqe-and-the-send-queue-descriptor, /dma/ordering-and-outstanding-dma-tracking]
+  - name: Loss and retry
+    blurb: A packet goes missing. Who notices, how, and what is sent again.
+    examples:
+      - slug: lost-packet
+        title: A lost packet
+        summary: The second of four packets is lost. One NAK, and go-back-N sends three again.
+        watch: Host b refuses packets 1002 and 1003 although they arrived intact, because 1001 has not. It sends a single NAK. Host a goes back to the gap and sends everything from there.
+        try:
+          - "Change `drop  a 2` to `drop a 4`. No later packet arrives to show the gap, so there is no NAK. The retry timer runs out and all four packets go again."
+          - "Delete the `drop` line, step until a packet is on the cable, click it and press **Lose this packet**."
+        chapters: [/reliability/go-back-n-retransmission, /rx/psn-check-and-out-of-order-arrival, /reliability/the-replay-buffer]
+      - slug: lost-ack
+        title: A lost acknowledgement
+        summary: The data arrives, but the answer does not. Only a timer can find that out.
+        watch: From host a, a lost ACK looks exactly like lost data. The timer runs out and the packet goes again. Host b sees a number it has already had, writes nothing, and repeats its ACK.
+        try:
+          - "Add `timeout 60` at the top. The transfer ends at tick 110 instead of 710."
+          - "Add `drop b 2`, `drop b 3` and `drop b 4` below the first. The retries run out and the WRITE fails, although its data reached host b at the first attempt."
+        chapters: [/reliability/the-retry-and-rnr-timeout-state-machines, /reliability/retry-and-timeout-state, /reliability/message-completion-and-the-msn]
+      - slug: small-replay
+        title: A small replay buffer
+        summary: Four packets in flight on a long link, and a sender that mostly waits.
+        watch: Every packet must stay in the replay buffer until it is acknowledged. With four entries and a long cable, host a sends four packets and then stands still for most of a round trip.
+        try:
+          - "Change `replay  4` to `replay 16`. The whole transfer fits in flight, and it ends at tick 439 instead of 1639."
+          - "Change it to `replay 2`. It takes until tick 3253."
+        chapters: [/reliability/replay-buffer-capacity-and-backpressure, /reliability/the-replay-buffer]
+  - name: Congestion
+    blurb: Host b's port is slower than what is sent to it, or someone else is using it. A queue grows in the switch.
+    examples:
+      - slug: overflow
+        title: "Neither PFC nor DCQCN: the switch drops"
+        summary: A small buffer with nothing to protect it. The switch discards what does not fit.
+        watch: The queue climbs to the limit and the switch drops 14 packets. Nothing tells host a. It learns from a NAK much later, and then sends 16 packets again, with them some that had arrived.
+        try:
+          - "Change `replay 32` to `replay 8`. Host a can no longer have more in flight than the queue can hold, so nothing is lost, and the transfer ends sooner."
+          - "Change `retry  7` to `retry 0`. The first loss ends the connection."
+        chapters: [/reliability/go-back-n-retransmission, /congestion/enabling-congestion-control]
+      - slug: pause
+        title: PFC alone
+        summary: The switch stops host a when its queue passes XOFF and lets it go at XON.
+        watch: The graph above the switch shows the queue, with the paused time shaded. It keeps climbing for a while after XOFF, because host a keeps sending until the pause reaches it, and what is on the cable still arrives. PFC headroom is the room kept for that.
+        try:
+          - "Add `latency 100` at the top. The pause arrives after host a has sent everything, too late to help."
+          - "Change `pfc    4k 2k` to `pfc off` and add `buffer 8k` above it. The switch drops 26 packets."
+        chapters: [/congestion/enabling-congestion-control, /rx/single-qp-rx-stalls]
+      - slug: congestion
+        title: ECN and DCQCN
+        summary: The switch marks packets, host b answers with CNPs, and host a cuts its rate.
+        watch: Follow one mark. The switch sets it on a packet, host b turns it into a CNP, and the CNP cuts host a's rate. The first burst is faster than all of that, so PFC has to step in.
+        try:
+          - "Add `dcqcn off` at the top. The marks go on, but nobody acts on them, and PFC does all the work."
+          - "Add `ecn 1k 4k 100` at the top. Marking starts sooner and covers more packets."
+        chapters: [/congestion/cnp-generation, /congestion/the-rate-control-state-machine, /congestion/rate-limiter-context]
+      - slug: burst
+        title: A burst from other hosts
+        summary: Others fill the queue just ahead of host a. Its packets are marked for a crowd it did not cause.
+        watch: Host a's packets wait behind twelve from other hosts, and two of them are marked. Host a's rate is cut twice, to a quarter, and begins to climb again when the CNPs stop.
+        try:
+          - "Delete the `burst` line. No packet is marked, and the transfer ends at tick 139 instead of 193."
+          - "Change it to `burst b 24`. The queue doubles, and PFC pauses host a as well."
+        chapters: [/congestion/cnp-generation, /congestion/multi-flow-cnp-arbitration, /congestion/the-rate-control-state-machine]
+  - name: Refusals
+    blurb: The packet arrives intact, and the answer is no. Sometimes waiting helps, and sometimes nothing does.
+    examples:
+      - slug: receiver-not-ready
+        title: No receive posted
+        summary: A SEND arrives before host b has said where to put it.
+        watch: Host b answers with an RNR NAK, which asks host a to come back later. Host a waits, and by then a receive is posted. This refusal has its own retry counter, apart from the one for lost packets.
+        try:
+          - "Move `recv b.inbox` above `send a.src`. There is nothing to refuse."
+          - "Change `wait 50` to `wait 500` and add `rnr_retry 1` at the top. The retries run out and the SEND fails."
+        chapters: [/reliability/the-retry-and-rnr-timeout-state-machines, /rx/the-receive-queue-descriptor-and-ring]
+      - slug: refused-key
+        title: A refused key
+        summary: Host b lets its peer read the buffer, not write it. The connection does not survive the attempt.
+        watch: No retry can cure a missing permission, so there is none. Both queue pairs enter their error state, and the second WRITE is flushed without being carried out.
+        try:
+          - "Change `reg  b.dst 1024 read` to `reg b.dst 1024 write`. Both WRITEs succeed."
+          - "Change it to `reg b.dst 1024 write pd 2`. The right is there, but the region belongs to another protection domain."
+        chapters: [/mr/permission-and-bounds-violations, /qp/single-qp-error-handling, /mr/the-key-table]

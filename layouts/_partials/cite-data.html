@@ -1,9 +1,9 @@
 {{- /* One place that decides what a chapter's citation says, shared by the
      visible cite box and the citation_* meta tags so the two can't drift.
-     Returns false for anything that isn't a book chapter. */ -}}
+     Returns false for anything that isn't a book chapter, which the blog and the simulator are not. */ -}}
 {{- $p := . -}}
 {{- $out := false -}}
-{{- if and (eq $p.Kind "page") (ne $p.Section "") (ne $p.Section "blog") -}}
+{{- if and (eq $p.Kind "page") (ne $p.Section "") (not (in (slice "blog" "verboce") $p.Section)) -}}
   {{- $book := "rnic.io: RDMA NIC architecture, block by block" -}}
   {{- $date := $p.PublishDate -}}
   {{- if $date.IsZero }}{{ $date = $p.Date }}{{ end -}}

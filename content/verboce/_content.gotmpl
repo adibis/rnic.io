@@ -1,0 +1,19 @@
+{{- /* One page for each example in data/verboce.yaml. */ -}}
+{{- $n := 0 }}
+{{- range $group := hugo.Data.verboce.groups }}
+  {{- range .examples }}
+    {{- $n = add $n 1 }}
+    {{- $.AddPage (dict
+      "path" .slug
+      "title" .title
+      "kind" "page"
+      "type" "simulator"
+      "weight" $n
+      "params" (dict
+        "example" .slug
+        "seoTitle" (printf "%s, in the Verboce RoCEv2 simulator" .title)
+        "metaDescription" (printf "%s Step through it in your browser." .summary)
+        "sidebar" (dict "exclude" true))
+      "content" (dict "mediaType" "text/markdown" "value" "")) }}
+  {{- end }}
+{{- end }}

@@ -1,0 +1,37 @@
+{{- /* The simulator's landing page: what it is, a way in, and every example
+  by group. */ -}}
+{{ define "main" }}
+{{- $css := resources.Get "css/verboce.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" />
+{{- $groups := hugo.Data.verboce.groups -}}
+{{- $n := 0 }}{{ range $groups }}{{ $n = add $n (len .examples) }}{{ end -}}
+{{- $first := index (index $groups 0).examples 0 }}
+<div class="hx:mx-auto hx:flex hextra-max-page-width">
+  {{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
+  <main id="content" class="vb-landing">
+    <h1>{{ .Title }}</h1>
+    <div class="content">{{ .Content }}</div>
+    <div class="vb-actions">
+      <a class="vb-launch" href="{{ $first.slug }}/">Start with {{ $first.title }} <span aria-hidden="true">&rarr;</span></a>
+      <a href="https://github.com/adibis/verboce">Source on GitHub</a>
+    </div>
+    <a class="vb-shot" href="pause/">
+      <img class="vb-light" src="/images/verboce/simulator-light.webp" width="1600" height="942" alt="The simulator partway through a transfer. Two NICs drawn as blocks stand on either side of a switch, whose queue is plotted above it. The program and the state of each side are below.">
+      <img class="vb-dark" src="/images/verboce/simulator-dark.webp" width="1600" height="942" alt="The simulator partway through a transfer. Two NICs drawn as blocks stand on either side of a switch, whose queue is plotted above it. The program and the state of each side are below.">
+    </a>
+    <p class="vb-count">{{ $n }} examples in {{ len $groups }} groups</p>
+    {{- range $groups }}
+    <section class="vb-group">
+      <h2>{{ .name }} <span>{{ len .examples }}</span></h2>
+      <p>{{ .blurb }}</p>
+      <ol>
+        {{- range .examples }}
+        <li><a href="{{ .slug }}/"><span class="vb-title">{{ .title }}</span><span class="vb-summary">{{ .summary }}</span></a></li>
+        {{- end }}
+      </ol>
+    </section>
+    {{- end }}
+    <p class="vb-note">Verboce is an architectural model, not any vendor's chip. Its times are ticks, and predict nothing about a real part. The repository lists <a href="https://github.com/adibis/verboce#what-it-leaves-out">what the model leaves out</a>. If it gets something wrong, please <a href="https://github.com/adibis/verboce/issues">report it</a>.</p>
+  </main>
+</div>
+{{ end }}

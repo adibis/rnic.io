@@ -1,0 +1,54 @@
+{{- /* One example. The simulator fills the window below the navbar, and what to
+  look for follows it. The second navbar row is dropped, as on the home page,
+  because the simulator needs the height. */ -}}
+{{ define "main" }}
+{{- $css := resources.Get "css/verboce.css" | minify | fingerprint }}
+{{- $data := hugo.Data.verboce -}}
+{{- $dir := printf "verboce/%s/" $data.release -}}
+{{- $files := $dir | relURL -}}
+{{- $all := slice }}{{ range $data.groups }}{{ $all = $all | append .examples }}{{ end -}}
+{{- $at := 0 }}{{ range $i, $e := $all }}{{ if eq $e.slug $.Params.example }}{{ $at = $i }}{{ end }}{{ end -}}
+{{- $ex := index $all $at -}}
+{{- if not (fileExists (printf "static/%sexamples/%s.roce" $dir $ex.slug)) }}{{ errorf "verboce: release %s has no example %q" $data.release $ex.slug }}{{ end -}}
+{{- $menu := slice -}}
+{{- range $data.groups -}}
+  {{- $list := slice }}{{ range .examples }}{{ $list = $list | append (dict "slug" .slug "title" .title) }}{{ end -}}
+  {{- $menu = $menu | append (dict "name" .name "list" $list) -}}
+{{- end }}
+<link rel="stylesheet" href="{{ $files }}simulator.css" />
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" />
+{{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
+<main id="content" class="vb-page">
+  <div id="simulator"><noscript>The simulator needs JavaScript.</noscript></div>
+  <article class="vb-brief">
+    <h1>{{ $ex.title }}</h1>
+    <div class="content">
+      <p>{{ $ex.watch }}</p>
+      <h2>Try this</h2>
+      <ul>{{ range $ex.try }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+      <h2>In the book</h2>
+      <ul>
+        {{- range $ex.chapters }}
+        {{- $page := site.GetPage . }}{{ if not $page }}{{ errorf "verboce: no chapter %q" . }}{{ end }}
+        <li><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></li>
+        {{- end }}
+      </ul>
+    </div>
+    <nav class="vb-pager" aria-label="Previous and next example">
+      {{- if gt $at 0 }}{{ with index $all (sub $at 1) }}<a href="../{{ .slug }}/" rel="prev"><span>&larr; Previous</span>{{ .title }}</a>{{ end }}{{ else }}<a href="../"><span>&larr; Back</span>All examples</a>{{ end }}
+      {{- if lt (add $at 1) (len $all) }}{{ with index $all (add $at 1) }}<a href="../{{ .slug }}/" rel="next"><span>Next &rarr;</span>{{ .title }}</a>{{ end }}{{ else }}<a href="../"><span>Done &rarr;</span>All examples</a>{{ end }}
+    </nav>
+  </article>
+</main>
+<script type="module">
+  import { mount } from "{{ $files }}simulator.js";
+  const root = document.getElementById("simulator");
+  mount(root, {
+    base: new URL("{{ $files }}", location.href),
+    examples: {{ $menu }}.map(({ name, list }) => [name, list.map(({ slug, title }) => [slug, title])]),
+    start: {{ $ex.slug }},
+    onChoose: (example) => { location.href = `../${example}/`; },
+    home: "../",
+  }).catch((error) => { root.textContent = `The simulator did not start: ${error.message}.`; });
+</script>
+{{ end }}
