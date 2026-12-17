@@ -23,7 +23,7 @@ Every other chapter in this Part is scoped to the sending side of a connection. 
 
 ## Block diagram
 
-![An ECN-marked packet arriving triggers a per-flow check: has a CNP already been sent for this flow in the last N microseconds? If yes, wait. If no, build and send a CNP immediately, then arm a per-flow timer so at most one more CNP goes out for this same flow before the window closes, even if more marked packets keep arriving. The CNP itself is a real BTH-framed packet -- opcode 0x81, DestQP set to the flow being throttled, PSN forced to 0 -- built and sent the same way any other packet leaves the adapter, just triggered from the receive side instead of a posted Work Request.](/images/congestion/05-cnp-generation-block.svg)
+![An ECN-marked packet arriving triggers a per-flow check: has a CNP already been sent for this flow in the last N microseconds? If no, build and send a CNP immediately, then arm a per-flow timer of N microseconds. If yes, remember the mark: when the window closes, one CNP answers every marked packet that arrived within it. The CNP itself is a real BTH-framed packet -- opcode 0x81, DestQP set to the flow being throttled, PSN forced to 0 -- built and sent the same way any other packet leaves the adapter, just triggered from the receive side instead of a posted Work Request.](/images/congestion/05-cnp-generation-block.svg)
 
 ## Deep walkthrough
 
@@ -32,7 +32,7 @@ Every other chapter in this Part is scoped to the sending side of a connection. 
 **The rate-limited notification rule -- sourced directly, not this book's own design.** A NIC doesn't send a CNP for every single marked packet it sees; that would flood the reverse path under sustained congestion. The rule, quoted directly from the algorithm this book sources throughout this Part: "If a marked packet arrives for a flow, and no CNP has been sent for the flow in last N microseconds, a CNP is sent immediately. Then, at most one CNP packet every N microseconds for the flow, if any packet that arrives within that time window was marked" {{< cite "dcqcn-sigcomm15" "p. 4" >}}. The paper's deployment uses N = 50 µs {{< cite "dcqcn-sigcomm15" "p. 4" >}}. It is a tuned parameter, not a constant: NVIDIA's firmware interface carries it as a minimum time between CNPs {{< cite "linux-mlx5-np-params" >}}.
 
 > [!NOTE] Concept
-> CNP generation isn't "one packet, one notification." It's a per-flow, rate-limited alarm: the first mark after a quiet period fires immediately, and every mark after that is suppressed until the window closes -- collapsing an arbitrarily bursty congestion signal down to a bounded rate of notifications.
+> CNP generation isn't "one packet, one notification." It's a per-flow, rate-limited alarm: the first mark after a quiet period fires immediately, and any marks that arrive before the window closes share one more CNP, sent when it does -- collapsing an arbitrarily bursty congestion signal down to a bounded rate of notifications.
 
 Play it with two senders sharing one switch port toward a receiver: the mark, the CNP, and the rate cut on each sender. A ring collective is the opposite pattern: in [One All-Reduce, Four Hosts](/overview/one-all-reduce) every rank sends to exactly one neighbour, so on a single switch no output port has two senders aimed at it.
 

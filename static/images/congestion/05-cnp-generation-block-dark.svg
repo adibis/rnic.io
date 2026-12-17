@@ -33,23 +33,23 @@ text { font-family: 'Tecnico Fino', 'IBM Plex Mono', ui-monospace, Menlo, monosp
 <text x="515" y="65" font-size="8.5" fill="#949ca8" text-anchor="middle">yes</text>
 
 <rect x="560" y="46" width="210" height="56" rx="6" fill="#34383d" stroke="#949ca8" stroke-width="1.3"/>
-<text x="665" y="68" font-size="10" font-weight="500" fill="#949ca8" text-anchor="middle">Suppressed -- window still open</text>
-<text x="665" y="84" font-size="8.5" fill="#949ca8" text-anchor="middle">no CNP this time</text>
+<text x="665" y="68" font-size="10" font-weight="500" fill="#949ca8" text-anchor="middle">Remembered -- window still open</text>
+<text x="665" y="84" font-size="8.5" fill="#949ca8" text-anchor="middle">no CNP yet</text>
 
 <line x1="377" y1="170" x2="377" y2="200" stroke="#949ca8" stroke-width="1.3" marker-end="url(#arrCNP1)"/>
 
 <rect x="240" y="200" width="280" height="46" rx="6" fill="#273b49" stroke="#8db7ce" stroke-width="1.5"/>
 <text x="380" y="220" font-size="10" font-weight="500" fill="#8db7ce" text-anchor="middle">Arm this flow's N-microsecond window</text>
-<text x="380" y="234" font-size="8.5" fill="#8db7ce" text-anchor="middle">next mark within it is suppressed, not a new CNP</text>
+<text x="380" y="234" font-size="8.5" fill="#8db7ce" text-anchor="middle">a mark within it waits until the window closes</text>
 
 <line x1="665" y1="102" x2="665" y2="223" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>
 <line x1="665" y1="223" x2="522" y2="223" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrCNP1)"/>
 
-<rect x="600" y="130" width="220" height="80" rx="6" fill="#34383d" stroke="#94a3b8" stroke-width="1.3"/>
+<rect x="600" y="130" width="220" height="86" rx="6" fill="#34383d" stroke="#94a3b8" stroke-width="1.3"/>
 <text x="710" y="150" font-size="9.5" font-weight="500" fill="#949ca8" text-anchor="middle">Rate-limited alarm, not a counter</text>
 <text x="710" y="166" font-size="8.5" fill="#949ca8" text-anchor="middle">First mark after a quiet period fires</text>
-<text x="710" y="180" font-size="8.5" fill="#949ca8" text-anchor="middle">immediately; every mark after that,</text>
-<text x="710" y="194" font-size="8.5" fill="#949ca8" text-anchor="middle">until the window closes, is suppressed --</text>
+<text x="710" y="180" font-size="8.5" fill="#949ca8" text-anchor="middle">immediately. Marks inside the window</text>
+<text x="710" y="194" font-size="8.5" fill="#949ca8" text-anchor="middle">share one CNP, sent when it closes:</text>
 <text x="710" y="207" font-size="8.5" fill="#949ca8" text-anchor="middle">at most one CNP per flow per window.</text>
 
 <text x="450" y="275" font-size="9" fill="#949ca8" text-anchor="middle">A sent CNP travels back out through the same egress path any other outgoing packet uses -- it is not a side channel.</text>
