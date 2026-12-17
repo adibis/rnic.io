@@ -1,3 +1,9 @@
+/* Nothing in the layout grows past a laptop's width on its own, so a large
+   monitor would show a narrow column of small text. Every size here is in rem,
+   so growing the root font grows the page as a whole and keeps its line
+   lengths. 100% at 1536px and below, 175% at most. */
+html { font-size: clamp(100%, calc(100% + (100vw - 1536px) * .0052), 175%); }
+
 /* Widen and border the navbar search trigger now that it sits centered
    in its own zone, rather than compact against the theme toggle. */
 @media (min-width: 768px) {
