@@ -11,6 +11,11 @@
 {{- $at := 0 }}{{ range $i, $e := $all }}{{ if eq $e.file $.Params.example }}{{ $at = $i }}{{ end }}{{ end -}}
 {{- $ex := index $all $at -}}
 {{- $chapters := index $data.chapters $ex.file }}{{ if not $chapters }}{{ errorf "verboce: no chapters are listed for %q" $ex.file }}{{ end }}
+{{- $links := slice }}
+{{- range $chapters }}
+  {{- $page := site.GetPage . }}{{ if not $page }}{{ errorf "verboce: no chapter %q" . }}{{ end }}
+  {{- $links = $links | append (dict "title" $page.Title "href" $page.RelPermalink) }}
+{{- end }}
 <link rel="stylesheet" href="{{ $files }}simulator.css" />
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" />
 {{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
@@ -41,6 +46,7 @@
     base: new URL("{{ $files }}", location.href),
     start: {{ $ex.file }},
     onChoose: (example) => { location.href = `../${example}/`; },
+    links: {{ $links }},
     home: "../",
   }).catch((error) => { root.textContent = `The simulator did not start: ${error.message}.`; });
 </script>

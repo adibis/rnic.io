@@ -3,7 +3,7 @@
 # directory, so a browser never mixes files from two of them. The examples and
 # their texts come with the build, in examples/examples.json. Only the chapters
 # that explain each one are listed here.
-release: 91b7463
+release: c33b508
 
 chapters:
   write: [/overview/operation-catalog/rdma-write, /overview/one-transaction-start-to-finish, /tx/tx-packet-build, /cq/cqe-generation]

@@ -28,7 +28,7 @@
 .dark :is(.vb-count, .vb-group h2 span, .vb-group > p, .vb-summary, .vb-note) { color: #b4bac4; }
 
 body:has(.vb-page) .rnic-tab-row { display: none; }
-.vb-page #simulator { --rs-height: calc(100dvh - var(--hextra-navbar-height)); min-height: 660px; }
+.vb-page #simulator { --rs-height: calc(100dvh - var(--hextra-navbar-height)); min-height: 41.25rem; }
 .vb-brief { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
 .vb-brief h1 { margin-bottom: 1rem; font-size: 2.1rem; font-weight: 700; line-height: 1.15; }
 .vb-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3rem; }
