@@ -15,9 +15,9 @@
       <a class="vb-launch" href="{{ $first.slug }}/">Start with {{ $first.title }} <span aria-hidden="true">&rarr;</span></a>
       <a href="https://github.com/adibis/verboce">Source on GitHub</a>
     </div>
-    <a class="vb-shot" href="pause/">
-      <img class="vb-light" src="/images/verboce/simulator-light.webp" width="1600" height="942" alt="The simulator partway through a transfer. Two NICs drawn as blocks stand on either side of a switch, whose queue is plotted above it. The program and the state of each side are below.">
-      <img class="vb-dark" src="/images/verboce/simulator-dark.webp" width="1600" height="942" alt="The simulator partway through a transfer. Two NICs drawn as blocks stand on either side of a switch, whose queue is plotted above it. The program and the state of each side are below.">
+    <a class="vb-shot" href="{{ $first.slug }}/">
+      <img class="vb-light" src="/images/verboce/simulator-light.webp" width="1600" height="942" alt="The simulator partway through a transfer. Two NICs drawn as blocks stand on either side of a switch. The program and the state of each side are below.">
+      <img class="vb-dark" src="/images/verboce/simulator-dark.webp" width="1600" height="942" alt="The simulator partway through a transfer. Two NICs drawn as blocks stand on either side of a switch. The program and the state of each side are below.">
     </a>
     <p class="vb-count">{{ $n }} examples in {{ len $groups }} groups</p>
     {{- range $groups }}

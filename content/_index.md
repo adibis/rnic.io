@@ -18,9 +18,9 @@ metaDescription: "A datasheet-depth guide to RDMA NIC hardware: RoCEv2, Queue Pa
 </div>
 <p class="rnic-home-stats">{{< home-stats >}}</p>
 </div>
-<a class="rnic-home-shot" href="verboce/pause/">
-<img src="/images/verboce/hero.webp" width="1400" height="669" alt="Verboce partway through a transfer: the switch has paused host a, its queue is draining, and a packet is passing through host b's NIC into memory.">
-<span>Verboce, stopped at step 12 of a PFC pause</span>
+<a class="rnic-home-shot" href="verboce/write/">
+<img src="/images/verboce/hero.webp" width="1400" height="669" alt="Verboce near the end of one RDMA WRITE: the last packet passes through the blocks of host b's NIC into memory, and an ACK leaves for host a.">
+<span>Verboce, near the end of one RDMA WRITE</span>
 </a>
 </div>
 </div>
