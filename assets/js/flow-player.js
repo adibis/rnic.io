@@ -27,6 +27,21 @@
     follow: '<path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9 3h-2.1A7 7 0 0 0 13 5.1V3h-2v2.1A7 7 0 0 0 5.1 11H3v2h2.1a7 7 0 0 0 5.9 5.9V21h2v-2.1a7 7 0 0 0 5.9-5.9H21z"/>',
   };
 
+  // Usage events for the site's analytics, each sent once per diagram per
+  // page view: they count readers, and a reader stepping back and forth
+  // through one diagram is still one reader finishing it. A no-op when
+  // analytics isn't loaded, as on a local build.
+  var sent = {};
+  function track(name, flow, extra) {
+    var key = name + " " + flow.id;
+    if (sent[key]) return;
+    sent[key] = true;
+    if (typeof window.gtag !== "function") return;
+    var params = { flow: flow.id, steps: flow.steps.length };
+    for (var k in extra) params[k] = extra[k];
+    window.gtag("event", name, params);
+  }
+
   function icon(name) {
     return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">' + ICON[name] + "</svg>";
   }
@@ -185,6 +200,7 @@
     this.d.setAttribute("aria-label", "Playable diagram: " + flow.data.title);
     this.mountSvg(flow);
     this.buildScrubber(flow);
+    track("flow_open", flow, { via: fromHash ? "link" : "page" });
     document.documentElement.classList.add("rnic-theater-open");
     if (!this.d.open) this.d.showModal();
     this.insp.open = window.innerWidth >= 760;
@@ -416,6 +432,10 @@
     this.index = i;
     this.manual = false;
     this.render(animate, false);
+    // An inline pane shows its first step unasked, so a reader opens it
+    // by moving through it.
+    if (this.inline) track("flow_open", this.flow, { via: "inline" });
+    if (i === this.flow.steps.length - 1) track("flow_complete", this.flow);
     var hash = "#flow-" + this.flow.id + "=" + (i + 1);
     history.replaceState(history.state, "", location.pathname + location.search + hash);
   };

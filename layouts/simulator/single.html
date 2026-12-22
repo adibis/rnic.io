@@ -42,12 +42,19 @@
 <script type="module">
   import { mount } from "{{ $files }}simulator.js";
   const root = document.getElementById("simulator");
+  // What readers do in the simulator, for the site's analytics; a no-op
+  // where analytics isn't loaded, as on a local build.
+  const count = (name, details) => { if (typeof window.gtag === "function") window.gtag("event", name, details); };
   mount(root, {
     base: new URL("{{ $files }}", location.href),
     start: {{ $ex.file }},
     onChoose: (example) => { location.href = `../${example}/`; },
     links: {{ $links }},
     home: "../",
-  }).catch((error) => { root.textContent = `The simulator did not start: ${error.message}.`; });
+    onEvent: count,
+  }).catch((error) => {
+    root.textContent = `The simulator did not start: ${error.message}.`;
+    count("vb_error", { example: {{ $ex.file }}, reason: String(error.message).slice(0, 100) });
+  });
 </script>
 {{ end }}
