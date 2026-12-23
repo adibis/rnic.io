@@ -2127,3 +2127,273 @@ tomasulo-ibm67:
   year: 1967
   url: "https://doi.org/10.1147/rd.111.0025"
   doi: "10.1147/rd.111.0025"
+
+# ---------------------------------------------------------- PCIe host interface
+linux-pci-flr:
+  kind: kernel
+  title: "pcie_flr(): a function level reset and its 100 ms wait"
+  path: "drivers/pci/pci.c"
+  tag: "v7.3"
+  lines: [4415, 4449]
+  must: ["pci_wait_for_pending_transaction(dev)", "PCI_EXP_DEVCTL_BCR_FLR", "must complete an FLR within", "msleep(100);"]
+  driver: "PCI core"
+
+linux-pci-dev-wait:
+  kind: kernel
+  title: "pci_dev_wait(): polling a function until it answers after a reset"
+  path: "drivers/pci/pci.c"
+  tag: "v7.3"
+  lines: [1228, 1312]
+  must: ["Request Retry Status (RRS)", "PCI_ERROR_RESPONSE", "delay *= 2;", "pcie_failed_link_retrain(bridge)"]
+  driver: "PCI core"
+
+linux-pci-wait-secondary-bus:
+  kind: kernel
+  title: "pci_bridge_wait_for_secondary_bus(): the wait after a bus reset"
+  path: "drivers/pci/pci.c"
+  tag: "v7.3"
+  lines: [4780, 4878]
+  must: ["need to wait minimum 100 ms", "software must allow at least 1s", "Data Link Layer Link Active not set"]
+  driver: "PCI core"
+
+linux-pci-sbr:
+  kind: kernel
+  title: "pci_reset_secondary_bus(): asserting Secondary Bus Reset"
+  path: "drivers/pci/pci.c"
+  tag: "v7.3"
+  lines: [4880, 4934]
+  must: ["PCI_BRIDGE_CTL_BUS_RESET", "msleep(2);", "Devices on the secondary bus are left in power-on state"]
+  driver: "PCI core"
+
+linux-pci-save-disable:
+  kind: kernel
+  title: "pci_dev_save_and_disable(): clearing the Command register before a reset"
+  path: "drivers/pci/pci.c"
+  tag: "v7.3"
+  lines: [5108, 5143]
+  must: ["reset_prepare", "prevents the device from being Bus Master", "PCI_COMMAND_INTX_DISABLE"]
+  driver: "PCI core"
+
+linux-pci-reset-methods:
+  kind: kernel
+  title: "pci_reset_fn_methods[] and __pci_reset_function_locked()"
+  path: "drivers/pci/pci.c"
+  tag: "v7.3"
+  lines: [5163, 5197]
+  must: ["pcie_reset_flr", "pci_reset_bus_function", "make the contents of PCI configuration space", "including MSI, bus mastering, BARs"]
+  driver: "PCI core"
+
+linux-pci-ro-config:
+  kind: kernel
+  title: "pci_configure_relaxed_ordering(): clearing Relaxed Ordering below a bad root port"
+  path: "drivers/pci/probe.c"
+  tag: "v7.3"
+  lines: [2332, 2370]
+  must: ["PCI_EXP_DEVCTL_RELAX_EN", "PCI_DEV_FLAGS_NO_RELAXED_ORDERING", "Peer-to-Peer DMA is another can of worms"]
+  driver: "PCI core"
+
+linux-pci-ro-quirk:
+  kind: kernel
+  title: "quirk_relaxedordering_disable(): Xeon root ports and Relaxed Ordering"
+  path: "drivers/pci/quirks.c"
+  tag: "v7.3"
+  lines: [4534, 4552]
+  must: ["Flow Control Credit issue", "PCI_DEV_FLAGS_NO_RELAXED_ORDERING", "0x6f01"]
+  driver: "PCI core"
+
+linux-vfio-reset:
+  kind: kernel
+  title: "vfio_pci_core_enable(): resetting a function before a guest gets it"
+  path: "drivers/vfio/pci/vfio_pci_core.c"
+  tag: "v7.3"
+  lines: [591, 620]
+  must: ["pci_clear_master(pdev);", "pci_try_reset_function(pdev)"]
+  driver: "VFIO"
+
+linux-doc-pci-error-recovery:
+  kind: kernel
+  title: "PCI Error Recovery"
+  path: "Documentation/PCI/pci-error-recovery.rst"
+  tag: "v7.3"
+  lines: [120, 200]
+  must: ["Downstream Port Containment", "shouldn't do any new IOs", "PCI_ERS_RESULT_NEED_RESET", "returning\n   a value of 0xff on read"]
+  driver: "PCI core"
+
+linux-doc-pcieaer:
+  kind: kernel
+  title: "The PCI Express Advanced Error Reporting Driver Guide"
+  path: "Documentation/PCI/pcieaer-howto.rst"
+  tag: "v7.3"
+  lines: [125, 231]
+  must: ["Non-fatal errors cause the particular transaction to be unreliable", "The reset is applied at the port above", "they cannot opt out of a reset"]
+  driver: "PCI core"
+
+linux-mlx5-pci-init:
+  kind: kernel
+  title: "mlx5_pci_init(): BAR 0, bus mastering and the initialization segment"
+  path: "drivers/net/ethernet/mellanox/mlx5/core/main.c"
+  tag: "v7.3"
+  lines: [858, 899]
+  must: ["pci_resource_start(pdev, 0)", "pci_set_master(pdev)", "Failed mapping initialization segment"]
+  driver: "mlx5 driver, NVIDIA ConnectX"
+
+linux-mlx5-init-seg:
+  kind: kernel
+  title: "struct mlx5_init_seg: the start of BAR 0"
+  path: "include/linux/mlx5/device.h"
+  tag: "v7.3"
+  lines: [571, 595]
+  must: ["cmd_dbell", "health_counter", "initializing"]
+  driver: "mlx5 driver, NVIDIA ConnectX"
+
+linux-mlx5-uar-pfn:
+  kind: kernel
+  title: "uar2pfn(): doorbell pages are pages of BAR 0"
+  path: "drivers/net/ethernet/mellanox/mlx5/core/uar.c"
+  tag: "v7.3"
+  lines: [68, 79]
+  must: ["mdev->bar_addr >> PAGE_SHIFT"]
+  driver: "mlx5 driver, NVIDIA ConnectX"
+
+linux-mlx5-irq-budget:
+  kind: kernel
+  title: "mlx5_irq_table_create(): how many MSI-X vectors a function asks for"
+  path: "drivers/net/ethernet/mellanox/mlx5/core/pci_irq.c"
+  tag: "v7.3"
+  lines: [734, 775]
+  must: ["PCI PF vectors usage is limited by online cpus, device EQs and", "pci_msix_vec_count(dev->pdev)", "PCI_IRQ_MSIX"]
+  driver: "mlx5 driver, NVIDIA ConnectX"
+
+linux-mlx5-sriov-enable:
+  kind: kernel
+  title: "mlx5_sriov_enable(): enabling VFs in the device, then in PCI"
+  path: "drivers/net/ethernet/mellanox/mlx5/core/sriov.c"
+  tag: "v7.3"
+  lines: [178, 200]
+  must: ["mlx5_device_enable_sriov(dev, num_vfs)", "pci_enable_sriov(pdev, num_vfs)"]
+  driver: "mlx5 driver, NVIDIA ConnectX"
+
+linux-mlx5-sriov-disable:
+  kind: kernel
+  title: "mlx5_device_disable_sriov(): disabling each VF and reclaiming its pages"
+  path: "drivers/net/ethernet/mellanox/mlx5/core/sriov.c"
+  tag: "v7.3"
+  lines: [125, 176]
+  must: ["mlx5_core_disable_hca(dev, vf + 1)", "timeout reclaiming VFs pages"]
+  driver: "mlx5 driver, NVIDIA ConnectX"
+
+linux-mlx5-vf-msix:
+  kind: kernel
+  title: "mlx5_core_sriov_set_msix_vec_count(): a VF's share of the vectors"
+  path: "drivers/net/ethernet/mellanox/mlx5/core/sriov.c"
+  tag: "v7.3"
+  lines: [233, 256]
+  must: ["num_total_dynamic_vf_msix", "mlx5_set_msix_vec_count(dev, id + 1, msix_vec_count)"]
+  driver: "mlx5 driver, NVIDIA ConnectX"
+
+linux-mlx5-give-pages:
+  kind: kernel
+  title: "give_pages(): host memory handed to the adapter, per function"
+  path: "drivers/net/ethernet/mellanox/mlx5/core/pagealloc.c"
+  tag: "v7.3"
+  lines: [402, 480]
+  must: ["func_vhca_id", "MANAGE_PAGES", "input_num_entries"]
+  driver: "mlx5 driver, NVIDIA ConnectX"
+
+linux-mlx5-link-toggle:
+  kind: kernel
+  title: "mlx5_pci_link_toggle(): resetting the adapter by disabling its link"
+  path: "drivers/net/ethernet/mellanox/mlx5/core/fw_reset.c"
+  tag: "v7.3"
+  lines: [522, 596]
+  must: ["pci_save_state(sdev);", "PCI_EXP_LNKCTL_LD", "msleep(500);", "PCI_EXP_LNKSTA_DLLLA", "Firmware responds to PCI config cycles again"]
+  driver: "mlx5 driver, NVIDIA ConnectX"
+
+linux-mlx5-sync-reset:
+  kind: kernel
+  title: "mlx5_sync_pci_reset(): link toggle or hot reset"
+  path: "drivers/net/ethernet/mellanox/mlx5/core/fw_reset.c"
+  tag: "v7.3"
+  lines: [598, 633]
+  must: ["pcie_reset_using_hotreset_method", "pci_reset_bus(dev->pdev)", "MLX5_MFRL_REG_PCI_RESET_METHOD_LINK_TOGGLE"]
+  driver: "mlx5 driver, NVIDIA ConnectX"
+
+linux-mlx5-err-detected:
+  kind: kernel
+  title: "mlx5_pci_err_detected(): every PCIe error unloads the function"
+  path: "drivers/net/ethernet/mellanox/mlx5/core/main.c"
+  tag: "v7.3"
+  lines: [2036, 2056]
+  must: ["mlx5_enter_error_state(dev, false)", "mlx5_unload_one(dev, false)", "PCI_ERS_RESULT_DISCONNECT : PCI_ERS_RESULT_NEED_RESET"]
+  driver: "mlx5 driver, NVIDIA ConnectX"
+
+linux-mlx5-slot-reset:
+  kind: kernel
+  title: "mlx5_pci_slot_reset() and mlx5_pci_resume(): coming back from an error"
+  path: "drivers/net/ethernet/mellanox/mlx5/core/main.c"
+  tag: "v7.3"
+  lines: [2058, 2141]
+  must: ["wait for the device to show vital signs", "health->health_counter", "pci_restore_state(pdev)", "mlx5_load_one(dev, false)"]
+  driver: "mlx5 driver, NVIDIA ConnectX"
+
+linux-mlx5-ib-internal-error:
+  kind: kernel
+  title: "mlx5_ib_handle_internal_error(): waking every CQ with work outstanding"
+  path: "drivers/infiniband/hw/mlx5/main.c"
+  tag: "v7.3"
+  lines: [2966, 3023]
+  must: ["mqp->sq.tail != mqp->sq.head", "mcq->comp(mcq, NULL);"]
+  driver: "mlx5 driver, NVIDIA ConnectX"
+
+linux-mlx5-ib-fatal-event:
+  kind: kernel
+  title: "mlx5_ib_handle_sys_error_event(): IB_EVENT_DEVICE_FATAL"
+  path: "drivers/infiniband/hw/mlx5/main.c"
+  tag: "v7.3"
+  lines: [3193, 3201]
+  must: ["mlx5_ib_handle_internal_error(ibdev)"]
+  driver: "mlx5 driver, NVIDIA ConnectX"
+
+linux-mlx5-ib-sw-comp:
+  kind: kernel
+  title: "mlx5_ib_poll_sw_comp(): flush completions the driver writes itself"
+  path: "drivers/infiniband/hw/mlx5/cq.c"
+  tag: "v7.3"
+  lines: [398, 630]
+  must: ["IB_WC_WR_FLUSH_ERR", "Find uncompleted WQEs belonging to that cq", "MLX5_DEVICE_STATE_INTERNAL_ERROR"]
+  driver: "mlx5 driver, NVIDIA ConnectX"
+
+linux-mlx5-mkey-ro:
+  kind: kernel
+  title: "set_mkc_access_pd_addr_fields(): Relaxed Ordering per memory key"
+  path: "drivers/infiniband/hw/mlx5/mr.c"
+  tag: "v7.3"
+  lines: [63, 87]
+  must: ["IB_ACCESS_RELAXED_ORDERING", "relaxed_ordering_write, 1", "pcie_relaxed_ordering_enabled(dev->mdev->pdev)"]
+  driver: "mlx5 driver, NVIDIA ConnectX"
+
+rdmacore-mlx5-fatal-state:
+  kind: rdmacore
+  title: "mlx5_async_event(): marking a user-space context fatal"
+  path: "providers/mlx5/verbs.c"
+  tag: "v66.0"
+  lines: [139, 151]
+  must: ["IBV_EVENT_DEVICE_FATAL", "MLX5_CTX_FLAGS_FATAL_STATE"]
+
+linux-doc-msi:
+  kind: kernel
+  title: "The MSI Driver Guide: what MSIs are and why drivers use them"
+  path: "Documentation/PCI/msi-howto.rst"
+  tag: "v7.3"
+  lines: [20, 60]
+  must: ["a write from the device to a special", "the interrupt-generating write cannot\npass the data writes", "PCI transaction ordering rules require that all the data\narrive in memory before the value may be returned from the register"]
+  driver: "PCI core"
+
+linux-doc-iov:
+  kind: kernel
+  title: "PCI Express I/O Virtualization Howto"
+  path: "Documentation/PCI/pci-iov-howto.rst"
+  tag: "v7.3"
+  lines: [13, 59]
+  must: ["requires device driver that is same as a normal PCI device's", "makes one physical device appear as multiple virtual", "each VF's PCI configuration space can be accessed by its own", "each VF also has PCI\nMemory Space"]
+  driver: "PCI core"

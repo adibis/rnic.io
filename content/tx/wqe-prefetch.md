@@ -13,7 +13,7 @@ seoTitle: "RDMA WQE Prefetch"
 
 ## Overview
 
-Fetching a WQE from host DRAM on every single doorbell would put a PCIe round trip on the critical path of every operation, the same problem [QP Caching](/qp/qp-caching) and [Key Caching](/mr/key-caching) both solve for their own resources -- but a Send Queue ring's strict, front-to-back consumption order means the adapter doesn't need to guess which WQE might be needed next the way a demand-driven cache does; it can simply read ahead of the consumer index before the pipeline actually asks. NVIDIA's adapters do exactly this: a dedicated on-chip WQE cache holding prefetched send WQEs, distinct from the QP-context and address-translation caches this book has already covered {{< cite "husky-nsdi23" "p. 4" >}}. It is still a cache, though, and it can miss.
+Fetching a WQE from host DRAM on every single doorbell would put a PCIe round trip on the critical path of every operation, the same problem [QP Caching](/qp/qp-caching) and [Key Caching](/mr/key-caching) both solve for their own resources -- but a Send Queue ring's strict, front-to-back consumption order means the adapter doesn't need to guess which WQE might be needed next the way a demand-driven cache does; it can simply read ahead of the consumer index before the pipeline actually asks. NVIDIA's adapters do exactly this: a dedicated on-chip WQE cache holding prefetched send WQEs, distinct from the QP-context and address-translation caches this book has already covered {{< cite "husky-nsdi23" "p. 4" >}}. It is still a cache, though, and it can miss. [What a PCIe Crossing Costs](/pcie/what-a-pcie-crossing-costs) shows why a fetch is the expensive kind of crossing.
 
 ## Locator
 

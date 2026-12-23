@@ -1,0 +1,121 @@
+title: A QP Cache miss and a CQE, side by side on the link
+diagram: pcie/02-what-a-pcie-crossing-costs-block
+description: A packet arrives for a QP whose context is not on chip. The adapter
+  reads the context across PCIe and waits for it. Later the operation completes
+  and the adapter writes a CQE, which it does not wait for at all.
+play: Play the miss and the completion
+steps:
+- scene: 'The read'
+  caption: A packet arrives for a QP whose context is not in the QP Cache. Nothing
+    can happen to the packet until the context is on chip.
+  lit:
+  - block-qp-cache
+  state:
+    label: DMA slots
+    fields:
+    - - Context read
+      - not issued
+    - - CQE write
+      - '-'
+    - - Packet
+      - waiting
+  chapter: /qp/qp-caching
+- caption: The miss becomes a memory read request. It carries no data, only an
+    address and a length no larger than MRRS, plus 24 bytes of header and link
+    overhead.
+  lit:
+  - block-dma
+  travel: arrow-miss-dma
+  token: miss
+  state:
+    label: DMA slots
+    fields:
+    - - Context read
+      - issued, slot held
+    - - CQE write
+      - '-'
+    - - Packet
+      - waiting
+- caption: The request crosses the link outbound. From here the adapter can only
+    wait; the root complex decides how long.
+  lit:
+  - block-rc
+  travel: arrow-mrd
+  token: MRd
+  state:
+    label: DMA slots
+    fields:
+    - - Context read
+      - in flight
+    - - CQE write
+      - '-'
+    - - Packet
+      - waiting
+- caption: The root complex serves the read, from the last-level cache if the line
+    is there and from DRAM if it is not. A warm line saves about 70 ns on the
+    systems pcie-bench measured.
+  lit:
+  - block-mem
+  - block-rc
+  travel: arrow-rc-mem
+  state:
+    label: DMA slots
+    fields:
+    - - Context read
+      - at the root complex
+    - - CQE write
+      - '-'
+    - - Packet
+      - waiting
+- caption: The data returns as one or more completions, each with 20 bytes of
+    overhead. On one Xeon E5 server a 64-byte read took 547 ns at the median from
+    request to data.
+  lit:
+  - block-dma
+  travel: arrow-cpld
+  token: CplD
+  state:
+    label: DMA slots
+    fields:
+    - - Context read
+      - complete, slot freed
+    - - CQE write
+      - '-'
+    - - Packet
+      - processing resumes
+  chapter: /pcie/what-a-pcie-crossing-costs
+- scene: 'The write'
+  caption: The operation finishes and CQE Gen hands a completion to the DMA engine
+    to write into the CQ ring in host memory.
+  lit:
+  - block-cqe-gen
+  - block-dma
+  travel: arrow-cqe-dma
+  token: CQE
+  state:
+    label: DMA slots
+    fields:
+    - - Context read
+      - '-'
+    - - CQE write
+      - queued
+    - - Packet
+      - done
+  chapter: /cq/cqe-generation
+- caption: The CQE leaves as a posted write. There is no reply, so the slot is free
+    the moment the packet is sent, and the adapter never learns when the CQE
+    landed.
+  lit:
+  - block-rc
+  travel: arrow-mwr
+  token: MWr
+  state:
+    label: DMA slots
+    fields:
+    - - Context read
+      - '-'
+    - - CQE write
+      - sent, slot freed at once
+    - - Packet
+      - done
+  chapter: /pcie/ordering-and-relaxed-ordering

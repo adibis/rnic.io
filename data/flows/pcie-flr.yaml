@@ -1,0 +1,174 @@
+title: A function level reset on a VF with connected queue pairs
+diagram: pcie/05-function-level-reset-with-queue-pairs-live-block
+description: A guest lets go of VF 2 while its RC queue pairs are still connected.
+  The host silences the function, waits for its reads, resets it and polls until
+  it answers. VF 1 and the PF never notice. The peers on VF 2's connections notice
+  only when their retries run out.
+play: Play the reset
+steps:
+- scene: 'Before'
+  caption: VF 2 has RC queue pairs connected to a remote peer, with reads of its
+    rings still in flight. VF 1 and the PF are carrying traffic of their own.
+  lit:
+  - block-vf2-state
+  - block-siblings
+  travel: arrow-dma
+  token: reads
+  state:
+    label: VF 2
+    fields:
+    - - Bus mastering
+      - 'on'
+    - - Reads in flight
+      - 'yes'
+    - - QPs on adapter
+      - connected
+    - - Peer QPs
+      - RTS
+- scene: 'Silence'
+  caption: The guest lets go of the VF and VFIO resets it. First the host clears
+    VF 2's bus mastering. With it off, VF 2 can start no DMA and raise no MSI-X
+    interrupt.
+  lit:
+  - block-requester
+  - block-cmd
+  travel: arrow-config
+  token: bus master off
+  state:
+    label: VF 2
+    fields:
+    - - Bus mastering
+      - 'off'
+    - - Reads in flight
+      - 'yes'
+    - - QPs on adapter
+      - connected, frozen
+    - - Peer QPs
+      - RTS
+  chapter: /pcie/function-level-reset-with-queue-pairs-live
+- caption: Reads already sent are not recalled. The kernel polls the Transactions
+    Pending bit in VF 2's Device Status until their completions are back, and
+    resets anyway if they do not come back in time.
+  lit:
+  - block-requester
+  - block-tp
+  travel: arrow-config
+  token: poll
+  state:
+    label: VF 2
+    fields:
+    - - Bus mastering
+      - 'off'
+    - - Reads in flight
+      - draining
+    - - QPs on adapter
+      - frozen
+    - - Peer QPs
+      - RTS, unacknowledged
+- scene: 'Reset'
+  caption: The kernel sets Initiate FLR in VF 2's Device Control register.
+  lit:
+  - block-requester
+  - block-devctl
+  travel: arrow-config
+  token: Initiate FLR
+  state:
+    label: VF 2
+    fields:
+    - - Bus mastering
+      - 'off'
+    - - Reads in flight
+      - none
+    - - QPs on adapter
+      - frozen
+    - - Peer QPs
+      - RTS, unacknowledged
+- caption: VF 2 returns to its power-on state, and every QP, MR and CQ it held on
+    the adapter goes with it. The kernel sleeps 100 ms; the function may silently
+    discard requests in that window.
+  lit:
+  - block-devctl
+  - block-vf2-state
+  travel: arrow-reset
+  state:
+    label: VF 2
+    fields:
+    - - Bus mastering
+      - 'off'
+    - - Reads in flight
+      - none
+    - - QPs on adapter
+      - gone
+    - - Peer QPs
+      - RTS, retrying
+- caption: The kernel polls VF 2's config space, doubling its delay, until the
+    function answers with something other than a retry status or all ones. Then it
+    restores the saved config space.
+  lit:
+  - block-requester
+  - block-cmd
+  travel: arrow-config
+  token: config read
+  state:
+    label: VF 2
+    fields:
+    - - Bus mastering
+      - restored
+    - - Reads in flight
+      - none
+    - - QPs on adapter
+      - none
+    - - Peer QPs
+      - RTS, retrying
+- scene: 'After'
+  caption: VF 1 and the PF ran throughout. The reset was scoped to one function.
+  lit:
+  - block-siblings
+  state:
+    label: VF 2
+    fields:
+    - - Bus mastering
+      - restored
+    - - Reads in flight
+      - none
+    - - QPs on adapter
+      - none
+    - - Peer QPs
+      - RTS, retrying
+- caption: No completion was written for the work VF 2 had outstanding, and the
+    driver that posted it learns nothing from the CQ. It has to account for that
+    work from its own ring.
+  lit:
+  - block-driver
+  - block-host-mem
+  state:
+    label: VF 2
+    fields:
+    - - Bus mastering
+      - restored
+    - - Reads in flight
+      - none
+    - - QPs on adapter
+      - none
+    - - Peer QPs
+      - RTS, retrying
+  chapter: /qp/single-qp-error-handling
+- caption: The peer hears nothing. Its ACK timer fires again and again until its
+    retry count runs out, and its queue pair goes to ERROR with a retry-exceeded
+    completion.
+  lit:
+  - block-peer
+  travel: arrow-silence
+  token: silence
+  state:
+    label: VF 2
+    fields:
+    - - Bus mastering
+      - restored
+    - - Reads in flight
+      - none
+    - - QPs on adapter
+      - none
+    - - Peer QPs
+      - ERROR, retry exceeded
+  chapter: /reliability/the-retry-and-rnr-timeout-state-machines

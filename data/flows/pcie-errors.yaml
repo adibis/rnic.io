@@ -1,0 +1,131 @@
+title: One failed DMA read, from error message to reload
+diagram: pcie/07-pcie-errors-reaching-the-adapter-block
+description: A DMA read the adapter issued fails on PCIe. The adapter reports it,
+  the host's error recovery calls the adapter's driver, the driver unloads the
+  whole function and asks for a reset, and after a bus reset it waits for the
+  firmware heartbeat and reloads.
+play: Play the recovery
+steps:
+- scene: 'The error'
+  caption: A read the adapter issued fails on PCIe, by timing out or by returning
+    poisoned data. On the transport side the transfer aborts and its queue pair
+    takes a local fault.
+  lit:
+  - block-fault
+  state:
+    label: Function
+    fields:
+    - - Driver
+      - loaded
+    - - Queue pairs
+      - one faulted, rest running
+    - - Link
+      - up
+  chapter: /dma/single-burst-fault-handling
+- caption: The adapter also sends an error message to the root port above it. The
+    root port logs it in its AER registers and raises an interrupt to the host's
+    error recovery.
+  lit:
+  - block-root-port
+  - block-aer
+  travel: arrow-err-msg
+  token: ERR
+  state:
+    label: Function
+    fields:
+    - - Driver
+      - loaded
+    - - Queue pairs
+      - one faulted, rest running
+    - - Link
+      - up
+- scene: 'Error detected'
+  caption: The host's error recovery calls the adapter driver's error-detected
+    callback. The driver may clean up but must not touch the device.
+  lit:
+  - block-aer
+  - block-driver
+  travel: arrow-detected
+  token: error detected
+  state:
+    label: Function
+    fields:
+    - - Driver
+      - quiescing
+    - - Queue pairs
+      - one faulted, rest running
+    - - Link
+      - up
+  chapter: /pcie/pcie-errors-reaching-the-adapter
+- caption: The driver enters its error state and unloads the whole function.
+    Kernel queue pairs get flush completions the driver builds from its own copy
+    of each queue; user-space contexts get a fatal event. Then it answers that it needs a reset, even if the error was
+    non-fatal.
+  lit:
+  - block-driver
+  - block-cq
+  - block-state
+  travel: arrow-flush
+  token: flush
+  state:
+    label: Function
+    fields:
+    - - Driver
+      - unloaded
+    - - Queue pairs
+      - all gone
+    - - Link
+      - up
+  chapter: /pcie/hot-reset-link-disable-and-link-down
+- scene: 'Reset'
+  caption: Error recovery has the root port reset the bus below it. The adapter, PF
+    and every VF, returns to its power-on state and its firmware restarts.
+  lit:
+  - block-root-port
+  - block-health
+  travel: arrow-sbr
+  token: bus reset
+  state:
+    label: Function
+    fields:
+    - - Driver
+      - unloaded
+    - - Queue pairs
+      - all gone
+    - - Link
+      - retraining
+- scene: 'Slot reset'
+  caption: The driver re-enables the device and restores its config space, then
+    reads the health counter every 50 ms until it ticks, the sign that firmware is
+    running again.
+  lit:
+  - block-driver
+  - block-health
+  travel: arrow-health
+  token: health counter
+  state:
+    label: Function
+    fields:
+    - - Driver
+      - waiting for heartbeat
+    - - Queue pairs
+      - all gone
+    - - Link
+      - up
+- scene: 'Resume'
+  caption: The driver reloads the function from scratch. Every queue pair, memory
+    region and completion queue has to be created again by software.
+  lit:
+  - block-driver
+  - block-state
+  travel: arrow-resume
+  token: reload
+  state:
+    label: Function
+    fields:
+    - - Driver
+      - loaded
+    - - Queue pairs
+      - none until re-created
+    - - Link
+      - up
