@@ -76,7 +76,7 @@ menu:
       params:
         tab: true
     # Children exist only so the mobile hamburger drawer treats RDMA as a
-    # group label over all nine Parts, not as an alias for whichever page
+    # group label over every section, not as an alias for whichever page
     # its own pageRef points at -- without these, Hextra's mobile menu
     # logic resolves RDMA straight to the Overview page and pulls in
     # Overview's own sub-chapters and in-page TOC as if they were RDMA's,
@@ -123,6 +123,10 @@ menu:
       pageRef: /system-iommu/
       parent: RDMA
       weight: 11
+    - name: PCIe Host Interface
+      pageRef: /pcie/
+      parent: RDMA
+      weight: 12
     - name: Blog
       pageRef: /blog
       weight: 2
