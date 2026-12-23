@@ -16,8 +16,8 @@
 .dark .rnic-themed-svg [stroke="#fff7ed" i] { stroke: #493a27; }
 .dark .rnic-themed-svg [fill="#f5f5f4" i] { fill: #3b3b35; }
 .dark .rnic-themed-svg [stroke="#f5f5f4" i] { stroke: #3b3b35; }
-.dark .rnic-themed-svg [fill="#ffffff" i] { fill: #2b2d31; }
-.dark .rnic-themed-svg [stroke="#ffffff" i] { stroke: #2b2d31; }
+.dark .rnic-themed-svg [fill="#ffffff" i], .dark .rnic-themed-svg [fill="#fff" i] { fill: #2b2d31; }
+.dark .rnic-themed-svg [stroke="#ffffff" i], .dark .rnic-themed-svg [stroke="#fff" i] { stroke: #2b2d31; }
 .dark .rnic-themed-svg [fill="#e2e8f0" i] { fill: #575f6b; }
 .dark .rnic-themed-svg [stroke="#e2e8f0" i] { stroke: #575f6b; }
 .dark .rnic-themed-svg [fill="#cbd5e1" i] { fill: #606976; }
