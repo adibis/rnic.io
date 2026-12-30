@@ -5,7 +5,13 @@
 {{- range $parts -}}
   {{- $chapters = add $chapters (len .RegularPagesRecursive) -}}
 {{- end -}}
+{{- /* A book with its own tab, such as Scale-Up, adds its chapters here and
+  counts as one more book beside the RDMA book. */ -}}
+{{- $books := where site.Sections "Params.ownBook" true -}}
+{{- range $books -}}
+  {{- $chapters = add $chapters (len .RegularPagesRecursive) -}}
+{{- end -}}
 {{- range hugo.Data.flows -}}
   {{- if .steps }}{{ $walks = add $walks 1 }}{{ end -}}
 {{- end -}}
-{{ len $parts }} parts &middot; {{ $chapters }} chapters &middot; {{ $walks }} step-through walks
+{{ add 1 (len $books) }} books &middot; {{ $chapters }} chapters &middot; {{ $walks }} step-through walks
