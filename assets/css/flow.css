@@ -311,7 +311,8 @@ html.rnic-theater-open {
   background: var(--fl-req);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
-.th-role[data-role="responder"] {
+.th-role[data-role="responder"],
+.th-role[data-role="endpoint-b"] {
   background: var(--fl-resp);
 }
 .dark .th-role {
@@ -374,10 +375,12 @@ html.rnic-theater-open {
 .th-svg .flow-recap-badge rect {
   fill: var(--fl-both);
 }
-.th-svg .flow-recap-badge.is-requester rect {
+.th-svg .flow-recap-badge.is-requester rect,
+.th-svg .flow-recap-badge.is-endpoint-a rect {
   fill: var(--fl-req);
 }
-.th-svg .flow-recap-badge.is-responder rect {
+.th-svg .flow-recap-badge.is-responder rect,
+.th-svg .flow-recap-badge.is-endpoint-b rect {
   fill: var(--fl-resp);
 }
 .th-svg .flow-recap-badge text {

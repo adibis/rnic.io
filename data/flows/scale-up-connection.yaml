@@ -1,0 +1,115 @@
+title: "A connection opens, carries stores, and closes"
+diagram: scale-up/07-connections-between-accelerators-block
+play: "Play the connection"
+description: >-
+  Endpoint A picks a free connection and sends packets 1 and 2 at once, both
+  with the open flag and both carrying stores. B takes a free connection of its
+  own and accepts them. Its ACK returns B's identifier, and A stops sending the
+  open flag. After packet 3 is acknowledged, A decides to close, waits until
+  nothing is owed, and sends a close command as packet 4. B frees its state and
+  acknowledges. A then frees its own state and may open a new connection to B.
+unit: ""
+layers:
+  outer: [Ethernet, ESUN]
+  trailer: [CRC, FCS]
+steps:
+  - scene: "Open"
+    role: "Endpoint A"
+    caption: >-
+      A has stores for B and no connection to it. It picks a free one, 7, and
+      sends the first packet at once, with the open flag set. Packets are numbered from 1
+      here; a real connection starts at a random number.
+    lit: [block-endpoint-a]
+    travel: arrow-open-1
+    packet:
+      label: "Packet 1, opening"
+      headers:
+        - name: RODL
+          fields:
+            - [Open flag (syn), "1"]
+            - [Sequence number (psn), "1"]
+            - [Sender's connection (spdcid), "7"]
+            - [Receiver's connection (dpdcid), "unknown: carries the offset from the start, 0"]
+    state: &o1
+      label: "Connection state"
+      fields: [[At A, "opening"], [At B, "none"], [A knows B's identifier, "no"]]
+  - role: "Endpoint A"
+    caption: >-
+      A does not wait for an answer. Packet 2 carries the open flag too, in
+      case packet 1 does not arrive.
+    lit: [block-endpoint-a]
+    travel: arrow-open-2
+    token: "packet 2, open flag"
+    state:
+      label: "Connection state"
+      fields: [[At A, "opening"], [At B, "open"], [A knows B's identifier, "no"]]
+  - scene: "Accept"
+    role: "Endpoint B"
+    caption: >-
+      Packet 1 made B allocate a connection of its own, 4. B returns that
+      identifier in its ACK. With no connection free, it would have answered
+      with a NACK and dropped the packet.
+    lit: [block-endpoint-b]
+    travel: arrow-ack
+    packet:
+      label: "ACK through packet 2"
+      headers:
+        - name: ACK
+          fields:
+            - [Acknowledged through (cack_psn), "2"]
+            - [Sender's connection (spdcid), "4"]
+            - [Receiver's connection (dpdcid), "7"]
+    state: &o2
+      label: "Connection state"
+      fields: [[At A, "open"], [At B, "open"], [A knows B's identifier, "yes, 4"]]
+  - scene: "Use"
+    role: "Endpoint A"
+    caption: >-
+      From here A addresses connection 4 directly and leaves the open flag out.
+    lit: [block-endpoint-a]
+    travel: arrow-data
+    packet:
+      label: "Packet 3"
+      headers:
+        - name: RODL
+          fields:
+            - [Open flag (syn), "0"]
+            - [Sequence number (psn), "3"]
+            - [Sender's connection (spdcid), "7"]
+            - [Receiver's connection (dpdcid), "4"]
+    state: *o2
+  - scene: "Close"
+    role: "Endpoint A"
+    predict: >-
+      A needs the connection for another peer. Can it just forget this one?
+    caption: >-
+      No. It stops accepting commands for the connection and waits until
+      everything sent has been answered. The ACK for packet 3 is the last it
+      is owed.
+    lit: [block-endpoint-a]
+    travel: arrow-ack-2
+    token: "ACK 3"
+    state:
+      label: "Connection state"
+      fields: [[At A, "closing"], [At B, "open"], [A knows B's identifier, "yes, 4"]]
+  - role: "Endpoint A"
+    caption: >-
+      The close command takes the next sequence number, so a lost one is
+      noticed like any other packet. B frees its state when it arrives.
+    lit: [block-endpoint-b]
+    travel: arrow-close
+    token: "packet 4, close"
+    state:
+      label: "Connection state"
+      fields: [[At A, "closing"], [At B, "none"], [A knows B's identifier, "yes, 4"]]
+  - role: "Endpoint A"
+    caption: >-
+      A frees its own state when the ACK arrives. Any stores for B that came in
+      since the close began have been waiting for this moment. They can open a
+      new connection.
+    lit: [block-endpoint-a]
+    travel: arrow-ack-3
+    token: "ACK of the close"
+    state:
+      label: "Connection state"
+      fields: [[At A, "none"], [At B, "none"], [A knows B's identifier, "no"]]

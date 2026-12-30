@@ -1,0 +1,87 @@
+title: "The same lost packet, with and without a retransmit buffer"
+diagram: scale-up/08-reliability-without-a-replay-buffer-block
+play: "Play both losses"
+description: >-
+  Two sequences side by side, each starting with packets 5 to 8 sent from A to
+  B with packet 6 lost. A opened the connection. In both, B drops packets 7 and 8 and sends a NACK saying
+  it expected 6. With retransmission, A sends 6, 7 and 8 again and B
+  acknowledges through 8. Without it, A sends a close command, B acknowledges
+  the close, and every command in packets 6, 7 and 8 fails along with the
+  connection.
+steps:
+  - scene: "With retransmission"
+    caption: >-
+      Packet 5 arrives and is accepted. B expects 6 next. A holds a copy of
+      every packet it has sent.
+    lit: [block-keep-endpoint-b]
+    travel: arrow-keep-5
+    token: "packet 5"
+    state: &k1
+      label: "Both ends"
+      fresh: true
+      fields: [[B expects, "6"], [A holds copies of, "5, 6, 7, 8"], [Commands failed, "none"]]
+  - caption: >-
+      Packet 6 is lost. Neither end knows yet.
+    travel: arrow-keep-6
+    token: "packet 6"
+    state: *k1
+  - caption: >-
+      Packet 7 arrives where 6 was expected. B drops it and returns a NACK
+      naming 6. Packet 8 is dropped the same way.
+    lit: [block-keep-endpoint-b]
+    travel: [arrow-keep-7, arrow-keep-8, arrow-keep-nack]
+    token: [{label: "packet 7", wire: true}, {label: "packet 8", wire: true}, {label: "NACK: 6", wire: true}]
+    state: *k1
+  - caption: >-
+      A goes back to 6 and sends everything from there again. Packets 7 and 8
+      were undamaged the first time, and they cross the network twice.
+    lit: [block-keep-endpoint-a]
+    travel: [arrow-keep-6-again, arrow-keep-7-again, arrow-keep-8-again]
+    token: [{label: "packet 6", wire: true}, {label: "packet 7", wire: true}, {label: "packet 8", wire: true}]
+    state:
+      label: "Both ends"
+      fields: [[B expects, "9"], [A holds copies of, "6, 7, 8"], [Commands failed, "none"]]
+  - caption: >-
+      One ACK covers all three. The accelerator saw a delay and nothing else.
+    lit: [block-keep-endpoint-a]
+    travel: arrow-keep-ack
+    token: "ACK 8"
+    state:
+      label: "Both ends"
+      fields: [[B expects, "9"], [A holds copies of, "none"], [Commands failed, "none"]]
+  - scene: "Without retransmission"
+    caption: >-
+      The same four packets and the same loss. This time A kept no copies.
+    travel: [arrow-drop-5, arrow-drop-6, arrow-drop-7, arrow-drop-8]
+    token: [{label: "packet 5", wire: true}, {label: "packet 6", wire: true}, {label: "packet 7", wire: true}, {label: "packet 8", wire: true}]
+    state: &d1
+      label: "Both ends"
+      fresh: true
+      fields: [[B expects, "6"], [A holds copies of, "none"], [Commands failed, "none"]]
+  - caption: >-
+      B behaves as before: it drops 7 and 8 and says it expected 6.
+    lit: [block-drop-endpoint-b]
+    travel: arrow-drop-nack
+    token: "NACK: 6"
+    state: *d1
+  - predict: >-
+      A has nothing to send again. Could it open a new connection and carry on
+      from packet 9?
+    caption: >-
+      Not without losing the commands in 6, 7 and 8. The connection must be
+      closed in error. A opened it, so A sends the close command, which B
+      accepts although it is out of order.
+    lit: [block-drop-endpoint-a]
+    travel: arrow-drop-close
+    token: "close"
+    state: *d1
+  - caption: >-
+      B acknowledges the close. The commands in packets 6, 7 and 8 complete in
+      error, and so does anything A sent after them. The command in packet 5 is
+      safe. What to do about the rest is left to whatever issued them.
+    lit: [block-drop-endpoint-a]
+    travel: arrow-drop-ack
+    token: "ACK of the close"
+    state:
+      label: "Both ends"
+      fields: [[B expects, "connection closed"], [A holds copies of, "none"], [Commands failed, "all in 6, 7, 8"]]

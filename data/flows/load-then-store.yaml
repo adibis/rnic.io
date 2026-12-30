@@ -1,0 +1,72 @@
+title: "A load that returns the value of a later store"
+diagram: flows/load-then-store
+play: "Play the reordering"
+description: >-
+  Endpoint A sends a load of address X and then a store to it. The load's
+  answer is lost. The store is carried out, the load is sent again, and it
+  returns the new value.
+steps:
+  - caption: >-
+      X holds 5. The accelerator issues a load of X and then a store of 9 to X,
+      without waiting for the load. They travel in two packets.
+    lit: [block-issue]
+    state: &a
+      label: "Address X"
+      fields:
+        - [Value at B, "5"]
+        - [The load should return, "5"]
+        - [The load has returned, "nothing yet"]
+  - caption: >-
+      The load arrives first and reads 5.
+    lit: [block-read]
+    travel: arrow-load
+    token: "packet 20: load X"
+    state: *a
+  - caption: >-
+      The ACK that carries the data is lost. B did not keep the data, because
+      a load can always be repeated.
+    travel: arrow-data
+    token: "ACK 20, data 5"
+    state: *a
+  - caption: >-
+      The store is next in order. B accepts it and writes 9.
+    lit: [block-write]
+    travel: arrow-store
+    token: "packet 21: store X"
+    state: &b
+      label: "Address X"
+      fields:
+        - [Value at B, "9"]
+        - [The load should return, "5"]
+        - [The load has returned, "nothing yet"]
+  - caption: >-
+      The store's ACK arrives. ACKs come back in order, so A can tell that the
+      load's answer was lost.
+    lit: [block-missing]
+    travel: arrow-ack-store
+    token: "ACK 21"
+    state: *b
+  - predict: >-
+      A sends the load again, with its original number. B has already carried
+      out packet 20 once. What will it do?
+    caption: >-
+      It carries it out again. For a store the duplicate would be dropped and
+      acknowledged. For a load, reading again is how lost data is recovered,
+      and X holds 9.
+    lit: [block-read-again]
+    travel: arrow-load-again
+    token: "packet 20: load X"
+    state: *b
+  - caption: >-
+      The load returns 9, the value of a store issued after it. Turning
+      retransmission off, keeping each load's answer at B, or not issuing the
+      store until the load returns would each have prevented this.
+    lit: [block-wrong]
+    travel: arrow-data-again
+    token: "ACK 20, data 9"
+    state:
+      label: "Address X"
+      fields:
+        - [Value at B, "9"]
+        - [The load should return, "5"]
+        - [The load has returned, "9"]

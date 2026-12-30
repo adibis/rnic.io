@@ -474,8 +474,10 @@
     });
 
     this.roleEl.hidden = !sc.role || !!step.recap;
-    this.roleEl.textContent = sc.role ? sc.role + " adapter" : "";
-    this.roleEl.setAttribute("data-role", (sc.role || "").toLowerCase());
+    // A flow whose roles are not adapters names its own unit, or "" for none.
+    var unit = this.flow.data.unit === undefined ? "adapter" : this.flow.data.unit;
+    this.roleEl.textContent = sc.role ? (sc.role + " " + unit).trim() : "";
+    this.roleEl.setAttribute("data-role", roleKey(sc.role || ""));
     this.sceneEl.textContent = sc.title;
     this.countEl.textContent = "Step " + (i + 1) + " of " + f.steps.length;
     this.condEl.hidden = !step.condition;
@@ -522,13 +524,16 @@
     this.ribbon.innerHTML = "";
     // A flow may list an outer layer (IP, for an ECN mark) among its
     // headers; its chip then stays in place instead of appearing twice.
-    var outer = ["Eth", "IP", "UDP 4791"];
+    // The layers default to RoCEv2's; a flow on another fabric names its own.
+    var layers = this.flow.data.layers || {};
+    var outer = layers.outer || ["Eth", "IP", "UDP 4791"];
+    var trailer = layers.trailer || ["ICRC"];
     var named = pkt.headers.map(function (h) { return h.name; });
-    outer.concat(named.filter(function (n) { return outer.indexOf(n) < 0; }), ["ICRC"])
+    outer.concat(named.filter(function (n) { return outer.indexOf(n) < 0; }), trailer)
       .forEach(function (n, k, all) {
         var c = el("span", "th-chip", n);
-        if (k < 3 || k === all.length - 1) c.classList.add("is-outer");
-        if (k < 3 && named.indexOf(n) >= 0) c.classList.add("has-fields");
+        if (k < outer.length || k >= all.length - trailer.length) c.classList.add("is-outer");
+        if (k < outer.length && named.indexOf(n) >= 0) c.classList.add("has-fields");
         this.ribbon.appendChild(c);
       }, this);
     this.fields.innerHTML = "";
@@ -610,7 +615,7 @@
       var b = this.bbox([g.querySelector("rect") || g]);
       var w = kind.length * 8 + 16;
       var badge = svgEl("g", {
-        "class": "flow-recap-badge is-" + kind,
+        "class": "flow-recap-badge is-" + roleKey(kind),
         transform: "translate(" + (b.x + b.w - w + 8) + "," + (b.y - 10) + ")",
       });
       badge.appendChild(svgEl("rect", { width: w, height: 18, rx: 9 }));
@@ -809,6 +814,10 @@
   };
 
   // ------------------------------------------------------------------ boot
+
+  function roleKey(role) {
+    return role.toLowerCase().replace(/\s+/g, "-");
+  }
 
   // A step's travel is one arrow id or a list of arrows taken at once.
   function travels(step) {

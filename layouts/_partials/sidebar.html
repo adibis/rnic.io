@@ -24,6 +24,11 @@
   `sidebar.exclude` can't do this job -- it's checked by both render paths
   and would remove a page from the mobile menu too.
 
+  3. A section with `ownBook: true` in its front matter is a book of its
+  own, parallel to RDMA: inside it the desktop tree is rooted at that
+  section instead of the home page. Pair it with sidebar.hideFromTree so
+  the RDMA book's tree does not list it.
+
   Every other line here is unchanged from the theme default. */ -}}
 
 {{- $context := .context -}}
@@ -32,6 +37,7 @@
 {{- $displayPlaceholder := .displayPlaceholder | default false -}}
 
 {{- $navRoot := cond (eq site.Home.Type "docs") site.Home $context.FirstSection -}}
+{{- with $context.FirstSection }}{{ if .Params.ownBook }}{{ $navRoot = . }}{{ end }}{{ end -}}
 {{- $pageURL := $context.RelPermalink -}}
 
 {{- if .context.Params.sidebar.hide -}}

@@ -127,6 +127,11 @@ menu:
       pageRef: /pcie/
       parent: RDMA
       weight: 12
+    - name: Scale-Up
+      pageRef: /scale-up/
+      weight: 1
+      params:
+        tab: true
     - name: Blog
       pageRef: /blog
       weight: 2

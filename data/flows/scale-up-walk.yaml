@@ -1,0 +1,138 @@
+title: "One store through the whole endpoint, and its answer back"
+diagram: scale-up/00-master-diagram
+play: "Play the store"
+description: >-
+  A store followed through the endpoint's blocks: out through the transmit path
+  of accelerator A, in through the receive path of accelerator B, and back as an
+  operational ACK. The same drawing stands for both endpoints; the badge says
+  which one you are on.
+unit: ""
+steps:
+  - scene: "Send path"
+    role: "Endpoint A"
+    caption: >-
+      A core stores to an address that belongs to another accelerator. The store
+      arrives over the on-chip bus with its data. No descriptor, no doorbell.
+    lit: [block-cores, block-interface]
+    travel: arrow-cores__interface
+    token: "store"
+    chapter: /scale-up/the-command-interface
+  - caption: >-
+      The interface turns it into a wire request and puts it in the queue for
+      its destination and traffic class.
+    lit: [block-interface, block-queues]
+    travel: arrow-interface__queues
+    token: "request"
+    chapter: /scale-up/the-command-interface
+  - caption: >-
+      The port frees up, and the scheduler takes this store with everything
+      waiting beside it, up to 16 commands.
+    lit: [block-queues, block-packer]
+    travel: arrow-queues__packer
+    token: "up to 16"
+    chapter: /scale-up/packing-small-transactions
+  - caption: >-
+      The packed requests go to Reliability TX. This endpoint has both optional
+      blocks, so it also records which commands are in the packet and keeps a
+      copy of their data.
+    lit: [block-packer, block-rel-tx, block-op-state, block-retransmit]
+    travel: [arrow-packer__rel-tx, arrow-packer__op-state, arrow-packer__retransmit]
+    token: ["requests", "record", "copy"]
+    parallel:
+      - "Requests go on to Reliability TX"
+      - "Record goes to the command state"
+      - "Copy goes to the retransmit buffer"
+    chapter: /scale-up/reliability-without-a-replay-buffer
+  - caption: >-
+      The connection to accelerator B supplies the next sequence number. If
+      there is no connection, one is opened by this packet.
+    lit: [block-rel-tx, block-connections]
+    travel: arrow-rel-tx__connections
+    token: "next number?"
+    chapter: /scale-up/connections-between-accelerators
+  - caption: >-
+      The port adds the Ethernet and ESUN headers and sends the packet when PFC
+      or credits allow. If the link uses retry, it also keeps its own copy
+      until the switch has the frame.
+    lit: [block-port]
+    travel: [arrow-rel-tx__port]
+    token: [{label: "packet", wire: true}]
+    chapter: /scale-up/the-scale-up-fabric
+  - scene: "Receive path"
+    role: "Endpoint B"
+    caption: >-
+      One switch later, the same drawing stands for accelerator B. The port
+      checks the frame and passes it to Reliability RX.
+    lit: [block-port, block-rel-rx]
+    travel: [arrow-port__rel-rx]
+    token: [{label: "packet", wire: true}]
+    chapter: /scale-up/the-receive-path
+  - caption: >-
+      The sequence number must be the next one expected on this connection. Any
+      higher number means a loss, and draws a NACK.
+    lit: [block-rel-rx, block-connections]
+    travel: arrow-rel-rx__connections
+    token: "expected?"
+    chapter: /scale-up/reliability-without-a-replay-buffer
+  - caption: >-
+      The packet is split back into its commands. B notes that they are pending,
+      because the ACK has to wait for all of them.
+    lit: [block-unpack, block-op-state]
+    travel: [arrow-rel-rx__unpack, arrow-unpack__op-state, arrow-unpack__interface]
+    token: ["requests", "pending", "store"]
+    chapter: /scale-up/the-receive-path
+  - caption: >-
+      The store goes onto accelerator B's own bus as an ordinary write. Any
+      protection beyond the job identifier is applied there.
+    lit: [block-interface, block-cores]
+    travel: arrow-interface__cores
+    token: "store"
+    chapter: /scale-up/job-ids-and-memory-protection
+  - predict: >-
+      The packet has arrived intact and in order. Is it time to acknowledge it?
+    caption: >-
+      Not with operational ACKs. Endpoint B waits until the accelerator has
+      answered every command in the packet.
+    lit: [block-cores, block-interface, block-op-state]
+    travel: [arrow-cores__interface, arrow-interface__op-state]
+    token: ["done", "done"]
+    chapter: /scale-up/what-an-acknowledgement-means
+  - caption: >-
+      The last answer releases the ACK, which is one number. If B has a packet of its own going to A, the number
+      rides in that packet's header.
+    lit: [block-connections, block-rel-tx, block-port]
+    travel: [arrow-op-state__connections, arrow-connections__rel-tx, arrow-rel-tx__port]
+    token: ["all done", "ACK", {label: "ACK", wire: true}]
+    chapter: /scale-up/what-an-acknowledgement-means
+  - scene: "Answer"
+    role: "Endpoint A"
+    caption: >-
+      Back at A, the number says that the far accelerator has answered for
+      this packet and everything before it.
+    lit: [block-rel-rx, block-connections]
+    travel: [arrow-port__rel-rx, arrow-rel-rx__connections]
+    token: [{label: "ACK", wire: true}, "ACK"]
+    chapter: /scale-up/what-an-acknowledgement-means
+  - caption: >-
+      The copy is freed, and the commands the packet carried are looked up.
+    lit: [block-retransmit, block-op-state]
+    travel: [arrow-connections__retransmit, arrow-connections__op-state]
+    token: ["free", "done"]
+    parallel:
+      - "Retransmit buffer frees the copy"
+      - "Command state finds the commands"
+    chapter: /scale-up/reliability-without-a-replay-buffer
+  - caption: >-
+      Endpoint A completes the store on its own bus. The core receives an
+      ordinary write response and never learns that a network was involved.
+    lit: [block-interface, block-cores]
+    travel: [arrow-op-state__interface, arrow-interface__cores]
+    token: ["done", "done"]
+    chapter: /scale-up/what-an-acknowledgement-means
+  - scene: "Recap"
+    recap: true
+    caption: >-
+      Both endpoints used the same blocks. The optional ones were the retransmit
+      buffer and the command state. An endpoint built without them would still
+      deliver this store. It could not repair a loss by itself, and the answer
+      would need a packet of its own.

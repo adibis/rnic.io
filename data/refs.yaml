@@ -363,7 +363,115 @@ rdmamojo-async-event:
   year: 2012
   url: "https://www.rdmamojo.com/2012/08/11/ibv_get_async_event/"
 
+# ---------------------------------------------------------------- scale-up
+sue-t-v1:
+  kind: spec
+  authors: "Open Compute Project"
+  title: "SUE-T: Base Specification"
+  venue: "Version 1.0.0"
+  year: 2026
+  url: "https://www.opencompute.org/wp-content/uploads/2026/10/Scale-Up-Ethernet-Transport-SUE-T-Base-Specification-v1.0.0.pdf"
+
+uec-v11:
+  kind: spec
+  authors: "Ultra Ethernet Consortium"
+  title: "Ultra Ethernet Specification"
+  venue: "Version 1.1"
+  year: 2026
+  url: "https://ultraethernet.org/wp-content/uploads/sites/20/2026/10/UE-Specification-1.1.pdf"
+
+esun-ieee-overview:
+  kind: doc
+  authors: "M. Wadekar and P. Moralia"
+  title: "ESUN 1.0 Overview"
+  venue: "OCP liaison presentation to IEEE 802.1 / 802.3"
+  year: 2026
+  url: "https://www.ieee802.org/3/minutes/may26/incoming/ESUN1.0%20%20Overview%20to%20IEEE%20Workshop%20April%202026.pdf"
+
+esun-v1:
+  kind: spec
+  authors: "M. Wadekar and R. Sankaran"
+  title: "OCP ESUN: Network Operator Requirements, Base Specification"
+  venue: "Open Compute Project, Revision 1.0"
+  year: 2026
+  url: "https://www.opencompute.org/documents/ocp-esun-network-operator-requirements-base-specification-rev-1-0-final-pdf"
+
+meta-ocp26:
+  kind: doc
+  authors: "R. Sunkad and O. Baldonado"
+  title: "OCP Summit 2026: Powering AI with Open Innovations in Scale-Up, Scale-Out, and Scale-Across Networks"
+  venue: "Engineering at Meta"
+  year: 2026
+  url: "https://engineering.fb.com/2026/10/12/open-source/ocp-summit-2026-powering-ai-with-open-innovations-in-scale-up-scale-out-and-scale-across-networks/"
+
+nvidia-nvlink:
+  kind: doc
+  authors: "NVIDIA"
+  title: "NVIDIA NVLink and NVLink Switch"
+  venue: "NVIDIA product page"
+  year: 2026
+  url: "https://www.nvidia.com/en-us/data-center/nvlink/"
+
+nvidia-nvlink-fusion:
+  kind: doc
+  authors: "NVIDIA"
+  title: "Scaling AI Inference Performance and Flexibility with NVIDIA NVLink and NVLink Fusion"
+  venue: "NVIDIA Technical Blog"
+  year: 2025
+  url: "https://developer.nvidia.com/blog/scaling-ai-inference-performance-and-flexibility-with-nvidia-nvlink-and-nvlink-fusion/"
+
+ualink-spec:
+  kind: doc
+  authors: "UALink Consortium"
+  title: "UALink Specifications"
+  venue: "UALink Consortium"
+  year: 2026
+  url: "https://ualinkconsortium.org/specification/"
+
+guo-sigcomm16:
+  kind: paper
+  authors: "C. Guo, H. Wu, Z. Deng, G. Soni, J. Ye, J. Padhye, and M. Lipshteyn"
+  title: "RDMA over Commodity Ethernet at Scale"
+  venue: "Proc. ACM SIGCOMM"
+  year: 2016
+  doi: "10.1145/2934872.2934908"
+  url: "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/11/rdma_sigcomm2016.pdf"
+
+gangidi-sigcomm24:
+  kind: paper
+  authors: "A. Gangidi, R. Miao, S. Zheng, S. J. Bondu, G. Goes, H. Morsy, R. Puri, M. Riftadi, A. J. Shetty, J. Yang, S. Zhang, M. J. Fernandez, S. Gandham, and H. Zeng"
+  title: "RDMA over Ethernet for Distributed AI Training at Meta Scale"
+  venue: "Proc. ACM SIGCOMM"
+  year: 2024
+  doi: "10.1145/3651890.3672233"
+  url: "https://engineering.fb.com/wp-content/uploads/2024/08/sigcomm24-final246.pdf"
+
 # ---------------------------------------------------------------- standards
+rfc2992:
+  kind: spec
+  authors: "C. Hopps"
+  title: "Analysis of an Equal-Cost Multi-Path Algorithm"
+  venue: "RFC 2992, IETF"
+  year: 2000
+  url: "https://www.rfc-editor.org/rfc/rfc2992"
+
+rfc3168:
+  kind: spec
+  authors: "K. Ramakrishnan, S. Floyd, and D. Black"
+  title: "The Addition of Explicit Congestion Notification (ECN) to IP"
+  venue: "RFC 3168, IETF"
+  year: 2001
+  url: "https://www.rfc-editor.org/rfc/rfc3168"
+
+ieee-8021qbb:
+  kind: spec
+  authors: "IEEE"
+  title: "IEEE 802.1Qbb-2011, Amendment 17: Priority-based Flow Control"
+  venue: "IEEE Standards Association"
+  year: 2011
+  doi: "10.1109/IEEESTD.2011.6032693"
+  url: "https://doi.org/10.1109/IEEESTD.2011.6032693"
+
 ibta-vol1:
   kind: spec
   authors: "InfiniBand Trade Association"

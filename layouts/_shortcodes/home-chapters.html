@@ -1,0 +1,17 @@
+{{- /* One book's chapters for the home page, numbered in reading order. Each
+  chapter's line is its own homeSummary. Argument: the section's path. */ -}}
+{{- $section := site.GetPage (.Get 0) -}}
+{{- if not $section }}{{ errorf "%s: no section %q" .Position (.Get 0) }}{{ end -}}
+<ol class="rnic-home-parts not-prose">
+{{- range $i, $p := $section.RegularPages.ByWeight }}
+  <li>
+    <a href="{{ $p.RelPermalink }}">
+      <span class="rnic-home-num">{{ printf "%02d" (add $i 1) }}</span>
+      <span class="rnic-home-part-body">
+        <span class="rnic-home-part-title">{{ $p.Title }}</span>
+        <span class="rnic-home-part-desc">{{ $p.Params.homeSummary }}</span>
+      </span>
+    </a>
+  </li>
+{{- end }}
+</ol>

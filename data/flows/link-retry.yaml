@@ -1,0 +1,91 @@
+title: "One damaged frame, repaired on the link"
+diagram: flows/link-retry
+play: "Play the repair"
+description: >-
+  An endpoint sends frames 20, 21 and 22 to a switch. Frame 21 is damaged on
+  the cable. The switch sends one NACK, drops 22, and accepts both when the
+  endpoint replays them from its link replay buffer.
+steps:
+  - caption: >-
+      The port numbers each frame and keeps a copy. The number travels in the
+      preamble, so it takes no bytes from the frame.
+    lit: [block-send]
+    state: &s0
+      label: "The link"
+      fields:
+        - [Switch expects, "20"]
+        - [Replay buffer holds, "20, 21, 22"]
+        - [Credits used, "3 frames' worth"]
+    chapter: /scale-up/the-scale-up-fabric
+  - caption: >-
+      Frame 20 arrives intact and is passed on. The switch does not
+      acknowledge it at once, because one later ACK can cover several frames.
+    lit: [block-ok-20]
+    travel: arrow-f20
+    token: "frame 20"
+    state: &s1
+      label: "The link"
+      fields:
+        - [Switch expects, "21"]
+        - [Replay buffer holds, "20, 21, 22"]
+        - [Credits used, "3 frames' worth"]
+  - caption: >-
+      Frame 21 has more bit errors than the link's error correction can fix.
+      Its checksum fails and the switch drops it.
+    lit: [block-bad-21]
+    travel: arrow-f21
+    token: "frame 21"
+    state: *s1
+  - predict: >-
+      Frame 22 is already on the cable, and it is undamaged. Will the switch
+      keep it?
+    caption: >-
+      No. The switch sends one NACK, which names the last good frame, and
+      drops everything until 21 arrives. Keeping 22 would mean passing frames
+      on out of order.
+    lit: [block-drop-22]
+    travel: [arrow-nack, arrow-f22]
+    token: [{label: "NACK 20", wire: true}, {label: "frame 22", wire: true}]
+    parallel:
+      - "NACK heading to the endpoint"
+      - "Frame 22 heading to the switch"
+    state: *s1
+  - caption: >-
+      The NACK also acknowledges frame 20, so its copy is freed. The port
+      stops sending new frames and replays what is left.
+    lit: [block-replay]
+    state:
+      label: "The link"
+      fields:
+        - [Switch expects, "21"]
+        - [Replay buffer holds, "21, 22"]
+        - [Credits used, "3 frames' worth"]
+  - predict: >-
+      If the link uses credits, do the two replayed frames use up more of them?
+    caption: >-
+      No. They were counted when they were first sent, and the switch did not
+      count the copies it dropped. Counting them again would leave the two
+      ends disagreeing about how much buffer is free.
+    lit: [block-ok-22]
+    travel: [arrow-r21, arrow-r22]
+    token: [{label: "frame 21", wire: true}, {label: "frame 22", wire: true}]
+    state: &s3
+      label: "The link"
+      fields:
+        - [Switch expects, "23"]
+        - [Replay buffer holds, "21, 22"]
+        - [Credits used, "3 frames' worth"]
+  - caption: >-
+      The next ACK covers both frames, and the copies are freed. Nothing above
+      the link saw a gap. The two frames were late by about one link round
+      trip.
+    lit: [block-free]
+    travel: arrow-ack
+    token: "ACK 22"
+    state:
+      label: "The link"
+      fields:
+        - [Switch expects, "23"]
+        - [Replay buffer holds, "empty"]
+        - [Credits used, "until the switch drains them"]
+    chapter: /scale-up/reliability-without-a-replay-buffer

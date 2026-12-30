@@ -1,0 +1,83 @@
+title: "Three stores that wait together leave together"
+diagram: scale-up/06-packing-small-transactions-block
+play: "Play the packing"
+description: >-
+  Four 256-byte stores arrive while the port is busy: 1, 3 and 4 for
+  accelerator B, and 2 for C. They are sorted into one queue per destination.
+  The scheduler takes all three waiting for B and sends them as one 834-byte
+  packet: 14 bytes of Ethernet header, 4 of ESUN, 12 of RODL, a 12-byte request
+  header and 256 bytes of data for store 1, an 8-byte request header and 256
+  bytes of data each for stores 3 and 4, a 4-byte CRC and a 4-byte frame check
+  sequence. Store 2 leaves in a packet of its own.
+steps:
+  - caption: >-
+      Store 1 arrives while the port is sending something else. It goes into
+      the queue for its destination, accelerator B.
+    lit: [block-in-1, block-q-1]
+    travel: arrow-in
+    token: "store 1"
+    state:
+      label: "Queues"
+      fields: [[To B, "1"], [To C, "empty"], [Port, "busy"]]
+  - caption: >-
+      Store 2 is for C, so it goes into a different queue. It can never share
+      a packet with store 1.
+    lit: [block-in-2, block-q-2]
+    travel: arrow-in
+    token: "store 2"
+    state:
+      label: "Queues"
+      fields: [[To B, "1"], [To C, "2"], [Port, "busy"]]
+  - caption: >-
+      Stores 3 and 4 are for B and join store 1. Nothing was held back to make
+      this happen. They are together because the port was busy.
+    lit: [block-in-3, block-in-4, block-q-3, block-q-4]
+    travel: arrow-in
+    token: "stores 3, 4"
+    state: &full
+      label: "Queues"
+      fields: [[To B, "1, 3, 4"], [To C, "2"], [Port, "busy"]]
+  - predict: >-
+      The port is free and the scheduler picks B's queue. A packet can hold 16
+      commands and there are three. Does it wait for more?
+    caption: >-
+      No. It takes the three that are there. Waiting would leave the port idle
+      and delay store 1 for the sake of stores that may never come.
+    lit: [block-sched, block-q-1, block-q-3, block-q-4]
+    travel: arrow-sched
+    token: "1, 3, 4"
+    state: &after
+      label: "Queues"
+      fields: [[To B, "empty"], [To C, "2"], [Port, "sending to B"]]
+  - caption: >-
+      The packet pays for its outer headers and checksums once: 38 bytes,
+      whatever it carries.
+    lit: [block-f-ethernet, block-f-esun, block-f-rodl, block-f-crc, block-f-fcs]
+    state:
+      label: "Packet for B"
+      fresh: true
+      fields: [[Shared bytes, "38"], [Request headers, "0"], [Data, "0"], [Total, "38"]]
+  - caption: >-
+      The first request needs a full address, so its header is 12 bytes.
+    lit: [block-f-req-1, block-f-data-1]
+    state:
+      label: "Packet for B"
+      fields: [[Shared bytes, "38"], [Request headers, "12"], [Data, "256"], [Total, "306"]]
+  - caption: >-
+      Stores 3 and 4 give their address as an offset from the request before,
+      which shortens their headers to 8 bytes. If an offset did not fit in 32
+      bits, that request would use 12 bytes again.
+    lit: [block-f-req-3, block-f-data-3, block-f-req-4, block-f-data-4]
+    state:
+      label: "Packet for B"
+      fields: [[Shared bytes, "38"], [Request headers, "28"], [Data, "768"], [Total, "834"]]
+  - caption: >-
+      The port is free again and C's queue holds one store. It leaves alone,
+      with 50 bytes of overhead for its 256 bytes of data.
+    lit: [block-sched, block-q-2]
+    travel: arrow-sched
+    token: "store 2"
+    state:
+      label: "Packet for C"
+      fresh: true
+      fields: [[Shared bytes, "38"], [Request headers, "12"], [Data, "256"], [Total, "306"]]

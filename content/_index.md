@@ -34,6 +34,15 @@ metaDescription: "A datasheet-depth guide to RDMA NIC hardware: RoCEv2, Queue Pa
 {{< home-parts >}}
 </section>
 
+<section class="rnic-home-section not-prose">
+<div class="rnic-home-label-row">
+<h2 class="rnic-home-label">Scale-up</h2>
+<p class="rnic-home-sublabel">The other network: <a href="scale-up/">the endpoint that joins accelerators inside a rack</a>, measured against the RNIC</p>
+</div>
+
+{{< home-chapters "/scale-up" >}}
+</section>
+
 <section class="rnic-home-band rnic-home-bleed not-prose">
 <div class="rnic-home-inner">
 <div class="rnic-home-label-row">

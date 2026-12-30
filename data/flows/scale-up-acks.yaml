@@ -1,0 +1,87 @@
+title: "One store, two meanings of ACK"
+diagram: scale-up/10-what-an-acknowledgement-means-block
+play: "Play both modes"
+description: >-
+  One store from cores A to memory B, shown twice. With a delivery ACK, endpoint
+  B acknowledges packet 7 on arrival. Memory B then reports done, and endpoint B
+  sends that report back as a command in its own packet 3, which endpoint A
+  acknowledges in turn. With an operational ACK, endpoint B waits for memory B
+  to report done and only then acknowledges packet 7. Endpoint A remembered the
+  store, so it answers the cores from the ACK alone.
+steps:
+  - scene: "Delivery ACK"
+    caption: >-
+      The cores issue a store. Endpoint A puts it in packet 7 and sends it. It
+      keeps no record of which core asked.
+    lit: [block-del-endpoint-a]
+    travel: [arrow-del-store, arrow-del-packet]
+    token: ["store", {label: "packet 7", wire: true}]
+    state: &d0
+      label: "Who remembers the store"
+      fresh: true
+      fields: [[Endpoint A, "nothing about the command"], [Endpoint B, "nothing"], [Cores A, "waiting"]]
+  - caption: >-
+      Endpoint B hands the store to its accelerator and acknowledges the packet.
+    lit: [block-del-endpoint-b]
+    travel: [arrow-del-write, arrow-del-ack]
+    token: ["store", {label: "ACK 7", wire: true}]
+    state: *d0
+  - predict: >-
+      ACK 7 is back at endpoint A. Can it tell the cores that the store is done?
+    caption: >-
+      No. The ACK says only that the packet was delivered. The accelerator's own
+      answer comes later, and endpoint B sends it as a new command in a packet
+      of its own, in the response traffic class and so on another connection.
+    lit: [block-del-endpoint-b]
+    travel: [arrow-del-done, arrow-del-reply]
+    token: ["done", {label: "packet 3", wire: true}]
+    state: *d0
+  - caption: >-
+      Endpoint A passes the answer to the accelerator, which matches it to the
+      store. Packet 3 needs an ACK too.
+    lit: [block-del-cores-a]
+    travel: [arrow-del-complete, arrow-del-ack-back]
+    token: ["done", {label: "ACK 3", wire: true}]
+    state:
+      label: "Who remembers the store"
+      fields: [[Endpoint A, "nothing about the command"], [Endpoint B, "nothing"], [Cores A, "done"]]
+  - scene: "Operational ACK"
+    caption: >-
+      The same store. This time endpoint A writes down which command went into
+      packet 7.
+    lit: [block-op-endpoint-a]
+    travel: [arrow-op-store, arrow-op-packet]
+    token: ["store", {label: "packet 7", wire: true}]
+    state:
+      label: "Who remembers the store"
+      fresh: true
+      fields: [[Endpoint A, "the store, under packet 7"], [Endpoint B, "nothing"], [Cores A, "waiting"]]
+  - caption: >-
+      Endpoint B hands over the store and holds its ACK back. It remembers that
+      packet 7 is waiting for an answer.
+    lit: [block-op-endpoint-b]
+    travel: arrow-op-write
+    token: "store"
+    state: &p1
+      label: "Who remembers the store"
+      fields: [[Endpoint A, "the store, under packet 7"], [Endpoint B, "packet 7 is pending"], [Cores A, "waiting"]]
+  - caption: >-
+      The accelerator answers. Every command in packet 7 has succeeded, so
+      endpoint B sends the ACK. If a packet held sixteen stores, the slowest
+      would decide when.
+    lit: [block-op-endpoint-b]
+    travel: [arrow-op-done, arrow-op-ack]
+    token: ["done", {label: "ACK 7", wire: true}]
+    state:
+      label: "Who remembers the store"
+      fields: [[Endpoint A, "the store, under packet 7"], [Endpoint B, "nothing"], [Cores A, "waiting"]]
+  - caption: >-
+      Endpoint A looks up packet 7, finds the store and answers the cores
+      itself. One packet and one ACK crossed the network, half of what the
+      delivery ACK needed.
+    lit: [block-op-cores-a]
+    travel: arrow-op-complete
+    token: "done"
+    state:
+      label: "Who remembers the store"
+      fields: [[Endpoint A, "nothing"], [Endpoint B, "nothing"], [Cores A, "done"]]
