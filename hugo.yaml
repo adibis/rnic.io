@@ -133,13 +133,13 @@ menu:
       params:
         tab: true
     - name: Blog
-      pageRef: /blog
+      pageRef: /blog/
       weight: 2
     - name: About
-      pageRef: /about
+      pageRef: /about/
       weight: 3
     - name: Verboce
-      pageRef: /verboce
+      pageRef: /verboce/
       weight: 4
       params:
         highlight: true
