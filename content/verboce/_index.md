@@ -1,7 +1,7 @@
 ---
 title: Verboce
 type: verboce
-seoTitle: "Verboce: a RoCEv2 simulator in your browser"
+seoTitle: "RoCEv2 Simulator in Your Browser: Verboce"
 metaDescription: "Step RoCEv2 transfers through two NICs and a switch in your browser. Lose a packet, fill the queue, and watch go-back-N, PFC, ECN and DCQCN respond."
 sidebar:
   hideFromTree: true
