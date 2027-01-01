@@ -3,7 +3,7 @@ title: rnic.io
 type: docs
 layout: hextra-home
 seoTitle: "RNIC: RDMA NIC Architecture, Block by Block"
-metaDescription: "A datasheet-depth guide to RDMA NIC hardware: RoCEv2, Queue Pairs, memory registration, reliability, congestion control and DMA, with playable walks."
+metaDescription: "An open-source, datasheet-depth guide to RDMA NIC hardware, from RoCEv2 and Queue Pairs to reliability, DMA and scale-up fabrics, with playable walks."
 ---
 
 <div class="rnic-home-hero rnic-home-bleed not-prose">
