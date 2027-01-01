@@ -43,3 +43,7 @@ body:has(.vb-page) .rnic-tab-row { display: none; }
 body:has(.vb-page, .vb-landing) .hextra-footer > div:has(.hextra-theme-toggle),
 body:has(.vb-page, .vb-landing) .hextra-footer > div:has(.hextra-theme-toggle) + hr { display: none; }
 .vb-page .rs-home::before { content: "\2190\00a0"; }
+.vb-program { margin: 1rem 0 0; }
+.vb-program summary { cursor: pointer; font-weight: 600; }
+.vb-program pre { margin-top: .5rem; padding: .9rem 1rem; }
+.vb-program pre code { background: none; border: 0; padding: 0; font-size: .85rem; }

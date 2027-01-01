@@ -25,6 +25,15 @@
     <h1>{{ $ex.title }}</h1>
     <div class="content">
       <p>{{ $ex.watch }}</p>
+      {{- /* The program as plain text, so the page says what it runs without
+        JavaScript: for readers without it, and for search engines, which
+        otherwise see only the paragraph above. */}}
+      {{- with printf "static/%sexamples/%s.roce" $dir $ex.file | readFile }}
+      <details class="vb-program">
+        <summary>The program</summary>
+        <pre><code>{{ . }}</code></pre>
+      </details>
+      {{- end }}
       <h2>In the book</h2>
       <ul>
         {{- range $chapters }}
