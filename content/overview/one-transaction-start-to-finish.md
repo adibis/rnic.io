@@ -8,7 +8,7 @@ description: "Every mechanism in this book gets its own chapter, in isolation. T
 prev: /overview/operation-catalog/atomics
 next: /overview/one-all-reduce
 metaDescription: "One RoCEv2 RDMA Write with Immediate traced through both NICs, packet by packet and block by block, with the chapter that covers each stage."
-seoTitle: "One RDMA Write, Start to Finish"
+seoTitle: "RDMA Write with Immediate, Start to Finish"
 ---
 
 The articles before this one built the pieces separately: what RDMA demands of hardware that a conventional NIC never had to provide ([What Is RDMA](../what-is-rdma)), the exact byte layout of a RoCEv2 packet ([What Is RoCEv2](../what-is-rocev2)), why that layout carries an IP/UDP header at all ([RoCEv1 → RoCEv2](../rocev1-to-rocev2)), and every operation a Queue Pair can issue, each walked across both hosts on its own page ([The Operation Catalog](../operation-catalog)). None of them followed one operation through every stage of the hardware, front to back, or said which part of this book owns each stage. This article does exactly that — one RDMA Write with Immediate, from an application posting a Work Queue Element to the completion landing back in that same application's Completion Queue — and names, at every stage, which later part of this book owns that stage in depth. Nothing here is explained fully; that's deliberate. This article is a map, not a chapter.
