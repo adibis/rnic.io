@@ -364,3 +364,10 @@ pre.rnic-cite-text {
 .rnic-nav-pill:hover { background: rgb(67 56 202 / .14); }
 .dark .rnic-nav-pill, body:has(.rnic-home-hero) .rnic-nav-pill { border-color: #a5b4fc; color: #a5b4fc !important; background: rgb(165 180 252 / .1); }
 .dark .rnic-nav-pill:hover, body:has(.rnic-home-hero) .rnic-nav-pill:hover { background: rgb(165 180 252 / .2); }
+
+/* Chapter → Verboce pointer, under the chapter title. */
+.rnic-verboce-try { display: flex; flex-wrap: wrap; gap: .25rem .6rem; align-items: baseline; margin: 0 0 1.5rem; padding: .55rem .85rem; border-left: 3px solid #4338ca; background: rgb(67 56 202 / .06); border-radius: 0 .35rem .35rem 0; font-size: .92rem; }
+.rnic-verboce-try > span:first-child { font-weight: 600; }
+.rnic-verboce-try a { color: #4338ca; text-decoration: underline; text-underline-offset: 3px; }
+.dark .rnic-verboce-try { border-color: #a5b4fc; background: rgb(165 180 252 / .08); }
+.dark .rnic-verboce-try a { color: #a5b4fc; }

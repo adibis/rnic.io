@@ -1,0 +1,31 @@
+{{- /* A pointer from a chapter to the Verboce examples that show its
+  mechanism running. data/verboce.yaml lists, for each example, the
+  chapters that explain it; this reads that list backwards, so an example
+  and its chapters always link both ways without a second list to keep in
+  step. Examples appear in the simulator's own order. */ -}}
+{{- if and (eq .Kind "page") (ne .Section "verboce") }}
+{{- $here := strings.TrimSuffix "/" .RelPermalink }}
+{{- $data := hugo.Data.verboce }}
+{{- $found := slice }}
+{{- range (printf "static/verboce/%s/examples/examples.json" $data.release | readFile | transform.Unmarshal) }}
+  {{- range .examples }}
+    {{- if in (index $data.chapters .file) $here }}{{ $found = $found | append . }}{{ end }}
+  {{- end }}
+{{- end }}
+{{- with $found }}
+<p class="rnic-verboce-try not-prose">
+  <span>Step through it in Verboce:</span>
+  {{- range $i, $e := . }}{{ if $i }}<span aria-hidden="true">·</span>{{ end }}
+  <a href="{{ printf "/verboce/%s/" $e.file | relURL }}" data-vb-try="{{ $e.file }}">{{ $e.title }}</a>
+  {{- end }}
+</p>
+<script>
+  // Which chapters send readers into the simulator, for the site's analytics.
+  document.querySelectorAll("[data-vb-try]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      if (typeof window.gtag === "function") window.gtag("event", "vb_try_from_chapter", { example: a.dataset.vbTry, chapter: {{ $here }} });
+    });
+  });
+</script>
+{{- end }}
+{{- end }}
