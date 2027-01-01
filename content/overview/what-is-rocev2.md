@@ -8,7 +8,7 @@ description: "A RoCEv2 packet looks like an ordinary UDP datagram to everything 
 prev: /overview/what-is-rdma
 next: /overview/rocev1-to-rocev2
 metaDescription: "What RoCEv2 is: an ordinary UDP datagram to the network, carrying InfiniBand transport headers to UDP port 4791. The packet layout, header by header."
-seoTitle: "What Is RoCEv2? The Packet Format"
+seoTitle: "RoCEv2 Packet Format, Header by Header"
 ---
 
 [What Is RDMA](/overview/what-is-rdma) named four things a normal NIC never had to do: bypass the kernel on the data path, enforce memory protection in hardware instead of the OS, run a reliability protocol in hardware instead of a software TCP stack, and let a remote adapter touch memory without waking the remote CPU. None of that says anything yet about what actually goes out on the wire. RoCEv2 — RDMA over Converged Ethernet, version 2 — is the concrete protocol this book uses throughout: the wire format that carries every one of those capabilities as actual bytes at fixed offsets. This chapter stays at overview depth, naming every structure precisely enough to place this book's later deep dives against it. It doesn't yet explain how a receiver validates a PSN or how a destination QP gets looked up — those chapters own that.
