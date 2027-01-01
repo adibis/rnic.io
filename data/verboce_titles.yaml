@@ -1,0 +1,19 @@
+# Search titles for the Verboce example pages, keyed by example file. An
+# example's own title names the scenario ("A lost packet"); searchers type
+# the mechanism it shows, so these lead with that. An example missing here
+# falls back to its own title.
+write: "One RDMA WRITE, packet by packet, in a RoCEv2 simulator"
+send: "An RDMA SEND and the receive queue, in a RoCEv2 simulator"
+immediate: "RDMA WRITE with Immediate, in a RoCEv2 simulator"
+fence: "A fence and an unsignaled RDMA READ, in a RoCEv2 simulator"
+lost-packet: "Go-back-N after a lost packet, in a RoCEv2 simulator"
+lost-ack: "A lost ACK and the retry timeout, in a RoCEv2 simulator"
+read: "A lost RDMA READ response, in a RoCEv2 simulator"
+small-replay: "Replay buffer size vs throughput, in a RoCEv2 simulator"
+overflow: "Switch buffer drops without PFC or ECN, in a RoCEv2 simulator"
+pause: "PFC pause at XOFF and XON, in a RoCEv2 simulator"
+headroom: "PFC headroom too small, in a RoCEv2 simulator"
+congestion: "ECN marking, CNPs and DCQCN, in a RoCEv2 simulator"
+burst: "ECN marking from other hosts' burst, in a RoCEv2 simulator"
+receiver-not-ready: "RNR NAK with no receive posted, in a RoCEv2 simulator"
+refused-key: "Remote access error on a refused key, in a RoCEv2 simulator"

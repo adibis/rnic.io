@@ -11,7 +11,7 @@
       "weight" $n
       "params" (dict
         "example" .file
-        "seoTitle" (printf "%s, in the Verboce RoCEv2 simulator" .title)
+        "seoTitle" (or (index hugo.Data.verboce_titles .file) (printf "%s, in the Verboce RoCEv2 simulator" .title))
         "metaDescription" (printf "%s Step through it in your browser." .summary)
         "sidebar" (dict "exclude" true))
       "content" (dict "mediaType" "text/markdown" "value" "")) }}
