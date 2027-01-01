@@ -19,7 +19,7 @@ A Send Queue's WQEs live in a ring in host memory -- a fixed-size, circular buff
 
 ![The master RNIC block diagram with Host Memory / Descriptor Rings and WQE Fetch / TX Scheduler both highlighted -- this chapter covers the ring itself and the doorbell that tells the fetch stage it has new work.](/images/tx/02-the-send-queue-ring-locator.svg)
 
-[The WQE and the Send Queue Descriptor](../the-wqe-and-the-send-queue-descriptor) covered what one entry contains. This chapter covers the structure holding every entry for one Send Queue, and how hardware learns a new one exists.
+[The WQE and the Send Queue Descriptor](/tx/the-wqe-and-the-send-queue-descriptor) covered what one entry contains. This chapter covers the structure holding every entry for one Send Queue, and how hardware learns a new one exists.
 
 ## Block diagram
 

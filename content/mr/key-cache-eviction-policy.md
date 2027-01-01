@@ -13,7 +13,7 @@ seoTitle: "RDMA Key Cache Eviction Policy"
 
 ## Overview
 
-[Key Caching](../key-caching) established that translations are cached on-chip in front of the Key Table, beside the context cache [Queue Pair Management](/qp/)'s QP contexts live in and drawing on the same small SRAM budget, with a measured miss cost once a workload touches more regions than fit. [Shared-MR Arbitration](../shared-mr-arbitration) covered what happens when multiple QPs reference one live entry at the same time. This chapter asks what happens when an entry has to leave that cache. Ordinary capacity pressure needs a policy to pick a victim, exactly as the QP Cache did. Deregistration adds a second departure the QP Cache never had -- a key retired out from under its cached copy -- and, measured on real hardware, a third effect that's easy to mistake for it: a neighbour's deregistrations degrading *your* translation hit rate.
+[Key Caching](/mr/key-caching) established that translations are cached on-chip in front of the Key Table, beside the context cache [Queue Pair Management](/qp/)'s QP contexts live in and drawing on the same small SRAM budget, with a measured miss cost once a workload touches more regions than fit. [Shared-MR Arbitration](/mr/shared-mr-arbitration) covered what happens when multiple QPs reference one live entry at the same time. This chapter asks what happens when an entry has to leave that cache. Ordinary capacity pressure needs a policy to pick a victim, exactly as the QP Cache did. Deregistration adds a second departure the QP Cache never had -- a key retired out from under its cached copy -- and, measured on real hardware, a third effect that's easy to mistake for it: a neighbour's deregistrations degrading *your* translation hit rate.
 
 ## Locator
 
@@ -45,7 +45,7 @@ Beyond the deregistration measurements, this chapter shares [Queue Pair Manageme
 > [!TIP] Why
 > A plausible reason to give deregistration high priority sits on the driver's side of the boundary: a deregistration call blocks the application until the adapter has stopped DMA to the key, and only then are the pages behind it unpinned and returned to the OS {{< cite "linux-mlx5-dereg-order" >}}. Servicing it quickly keeps that control path fast and bounds how long freed memory stays pinned. The cost lands elsewhere, on tenants whose operations wait behind it -- the same isolation-versus-latency tradeoff every shared scheduler faces, and one Kong et al.'s measurements show can be paid in half a link's bandwidth.
 
-The next chapter turns to what hardware actually runs these mechanisms, and asks whether retiring keys changes where the answer should sit on the fixed-function/programmable/software-driven spectrum [Hardware-Assisted Key Cache Eviction](../hardware-assisted-key-cache-eviction) opens with.
+The next chapter turns to what hardware actually runs these mechanisms, and asks whether retiring keys changes where the answer should sit on the fixed-function/programmable/software-driven spectrum [Hardware-Assisted Key Cache Eviction](/mr/hardware-assisted-key-cache-eviction) opens with.
 
 ## References
 

@@ -11,7 +11,7 @@ metaDescription: "A ring all-reduce over four hosts and a switch, broken into th
 seoTitle: "Ring All-Reduce over RDMA, Step by Step"
 ---
 
-[One Transaction, Start to Finish](../one-transaction-start-to-finish) followed one operation between two hosts. Much of the traffic a modern RNIC carries is not shaped like that. A training job on many GPUs ends each step with an all-reduce: every GPU holds a buffer of gradients, and every GPU needs the element-wise sum of all of them. Nothing in an all-reduce is new hardware. It is ordinary RDMA WRITEs and receive completions, issued by a library in a fixed pattern across many Queue Pairs at once. This article walks one all-reduce over four hosts on a single switch and names the chapter that owns each piece.
+[One Transaction, Start to Finish](/overview/one-transaction-start-to-finish) followed one operation between two hosts. Much of the traffic a modern RNIC carries is not shaped like that. A training job on many GPUs ends each step with an all-reduce: every GPU holds a buffer of gradients, and every GPU needs the element-wise sum of all of them. Nothing in an all-reduce is new hardware. It is ordinary RDMA WRITEs and receive completions, issued by a library in a fixed pattern across many Queue Pairs at once. This article walks one all-reduce over four hosts on a single switch and names the chapter that owns each piece.
 
 ## The ring
 

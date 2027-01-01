@@ -19,7 +19,7 @@ Many QPs sharing one adapter can all have traffic ready to send at the same mome
 
 ![The master RNIC block diagram with WQE Fetch / TX Scheduler and QP Cache both highlighted -- this chapter is the scheduler consulting per-QP state to decide whose WQE gets serviced next.](/images/tx/06-multi-qp-tx-scheduling-locator.svg)
 
-[Single-QP Pipeline Stalls](../single-qp-pipeline-stalls) measured what happens with no scheduling policy actively protecting one QP from another's traffic. This chapter is the policy question that measurement motivates: whichever QPs have a WQE ready to send at the same instant, something has to decide whose gets fetched and built next.
+[Single-QP Pipeline Stalls](/tx/single-qp-pipeline-stalls) measured what happens with no scheduling policy actively protecting one QP from another's traffic. This chapter is the policy question that measurement motivates: whichever QPs have a WQE ready to send at the same instant, something has to decide whose gets fetched and built next.
 
 ## Block diagram
 

@@ -27,7 +27,7 @@ Removing the kernel from the data path removes the thing that used to check ever
 
 ## Reliable delivery moves from a software stack into the adapter's own retry engine
 
-For a Reliable Connection (RC) Queue Pair, the adapter tracks its own packet sequence numbers, generates and consumes its own acknowledgements, and retries on its own — the job a software TCP stack normally does, run instead as a hardware state machine per connection. This isn't inference from the API shape alone: the wire header ([What Is RoCEv2](../what-is-rocev2)) carries a PSN field on every packet, and a QP's own configuration (`timeout`, `retry_cnt`, `rnr_retry` — [QP Context](/qp/qp-context)) only makes sense if something in the adapter is actively running a timer and a retry count against them {{< cite "rdmacore-qp-attr-retry" >}}. [Reliability Engine](/reliability/) is that state machine, and [Queue Pair Management](/qp/)'s [Single-QP Error Handling](/qp/single-qp-error-handling) and [Multi-QP Error Arbitration](/qp/multi-qp-error-arbitration) chapters cover what happens when it gives up.
+For a Reliable Connection (RC) Queue Pair, the adapter tracks its own packet sequence numbers, generates and consumes its own acknowledgements, and retries on its own — the job a software TCP stack normally does, run instead as a hardware state machine per connection. This isn't inference from the API shape alone: the wire header ([What Is RoCEv2](/overview/what-is-rocev2)) carries a PSN field on every packet, and a QP's own configuration (`timeout`, `retry_cnt`, `rnr_retry` — [QP Context](/qp/qp-context)) only makes sense if something in the adapter is actively running a timer and a retry count against them {{< cite "rdmacore-qp-attr-retry" >}}. [Reliability Engine](/reliability/) is that state machine, and [Queue Pair Management](/qp/)'s [Single-QP Error Handling](/qp/single-qp-error-handling) and [Multi-QP Error Arbitration](/qp/multi-qp-error-arbitration) chapters cover what happens when it gives up.
 
 ## The remote CPU is optional
 
@@ -36,7 +36,7 @@ Two-sided operations — SEND and RECEIVE — still involve both ends' software:
 > [!NOTE] Concept
 > A plain RDMA WRITE consumes no Receive Request at all. The remote CPU can be asleep, busy, or entirely uninvolved, and the data still arrives — that's the capability the "R" in RDMA is actually naming.
 
-Four capabilities, one underlying fact: work that used to happen in an operating system, once per operation, on both ends of a connection, now has to happen in hardware, on every packet, with no software checkpoint to fall back on if something goes wrong. [What Is RoCEv2](../what-is-rocev2) puts a concrete wire format underneath all four — the header fields, byte offsets, and packet types that carry a Work Request from one adapter's SQ to another's RQ and back again as an acknowledgement.
+Four capabilities, one underlying fact: work that used to happen in an operating system, once per operation, on both ends of a connection, now has to happen in hardware, on every packet, with no software checkpoint to fall back on if something goes wrong. [What Is RoCEv2](/overview/what-is-rocev2) puts a concrete wire format underneath all four — the header fields, byte offsets, and packet types that carry a Work Request from one adapter's SQ to another's RQ and back again as an acknowledgement.
 
 ## References
 
