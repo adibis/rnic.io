@@ -39,7 +39,9 @@
 {{- range $i, $p := $crumbs }}
   {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "name" ($p.LinkTitle) "item" $p.Permalink) }}
 {{- end }}
-{{- $author := dict "@type" "Person" "name" site.Params.author.name "url" "https://chipdv.io/" }}
+{{- /* sameAs ties the byline to the author's other public profiles, so a
+     search engine can treat it as one known person rather than a bare name. */ -}}
+{{- $author := dict "@type" "Person" "name" site.Params.author.name "url" "https://chipdv.io/" "sameAs" (slice "https://github.com/adibis" "https://www.linkedin.com/in/adityashevade") }}
 {{- $main := dict
   "@context" "https://schema.org"
   "@type" (cond (eq .Kind "section") "CollectionPage" (cond (eq .Section "blog") "BlogPosting" "TechArticle"))
