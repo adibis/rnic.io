@@ -73,3 +73,11 @@
 <meta name="citation_doi" content="{{ . }}" />
 {{- end }}
 {{- end }}
+
+{{- /* The About page describes the author, so it declares the author as a
+     Person and links the author's other public profiles. Search engines use this to treat
+     the byline, the profiles and both sites as one person. */ -}}
+{{- if eq .RelPermalink "/about/" }}
+{{- $person := dict "@type" "Person" "name" site.Params.author.name "url" .Permalink "jobTitle" "Design verification engineer" "sameAs" (slice "https://github.com/adibis" "https://www.linkedin.com/in/adityashevade" "https://chipdv.io/about/") }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "ProfilePage" "mainEntity" $person | jsonify | safeJS }}</script>
+{{- end }}
